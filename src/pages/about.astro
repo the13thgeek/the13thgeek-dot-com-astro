@@ -57,133 +57,148 @@ import '../styles/about.scss';
 					<li>cosplayer</li>
 				</ul>
 			</div>
-		</div>
-
-
-		
-		
+		</div>		
 	</SectionContainer>
 
 	<SectionContainer className='profile-background' noTopMargin>
 		<SectionHeading headingType='h2' sectionNumber={3} slot="heading">Background</SectionHeading>
-	</SectionContainer>
-
-	<SectionContainer className='profile-body'>
-		<div class="contents">
-			<div class="heading">
-				<div class="photo">1</div>
-				<div class="name">
-					<h2>Aldreich <small>/ˈɔːldrɪtʃ/</small></h2>
-					<p><span>Aldreich is a Toronto-based developer who codes with creativity, and surprisingly not always glued to his screen.<sup>1</sup>  He likes poutine, binging NBC comedies and staring up at the CN Tower.</span></p>
+		<div class="background-struct">
+			<div class="col">
+				<div class="box work-history tech">
+					<h3>work.history<span>(tech)</span></h3>
+					<ul>
+						<li>
+							<h4>YuJa Canada</h4>
+							<p>Web Developer &amp; Designer - UI &amp; Modernization Lead</p>
+							<p class="location">Toronto, ON</p>
+							<p class="tenure">2025 - present</p>
+						</li>
+						<li>
+							<h4>Online Business Systems <small>(acquired by CGI in 2025)</small></h4>
+							<p>Software Developer - Digital Transformation &amp; AMS</p>
+							<p class="location">Toronto, ON</p>
+							<p class="tenure">2021 - 2024</p>
+						</li>
+						<li>
+							<h4>Artis REIT <small>(merged into RFA Financial, Inc in 2026)</small></h4>
+							<p>Full-Stack Web Developer - Marketing &amp; Creative</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2014 - 2021</p>
+						</li>
+						<li>
+							<h4>Web Wizards, Inc</h4>
+							<p>Web Developer</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2011 - 2013</p>
+						</li>
+						<li>
+							<h4>Tsukiden Global Solutions, Inc</h4>
+							<p>Design Engineer II - 2nd Business Unit</p>
+							<p class="location">Manila, Philippines</p>
+							<p class="tenure">2008 - 2011</p>
+					</ul>
+				</div>
+				<div class="box work-history nontech">
+					<h3>work.history<span>(non-tech)</span></h3>
+					<ul>
+						<li>
+							<h4>Downtown Community Safety Partnership</h4>
+							<p>CONNECT Team Member</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2020 - 2022</p>
+						</li>
+						<li>
+							<h4>Downtown Winnipeg BIZ</h4>
+							<p>Downtown Watch Ambassador</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2017 - 2020</p>
+						</li>
+					</ul>
 				</div>
 			</div>
-			<div class="intro">
-				<SectionHeading headingType='h2' sectionNumber={2}>Intro</SectionHeading>
-				<p>He likes video games too, though nothing makes him question his life choices more than a spiny shell in Mario Kart. He claims he's allergic to them but somehow always seems to attract them.</p>
-				<p>With over 10 years in web development, Aldreich has worked with design and consulting firms to redesign corporate websites and modernize legacy systems. He has a knack for creating interactive experiences and bringing mockups to life. He maintains an ever-growing "special set of skills" that include PHP, WordPress and a healthy dose of Javascript with React and AstroJS.</p>
-				<p>When he's not coding or fixing something, Aldreich dabbles in streaming his video games, travelling, action figure photography, cosplaying at comic cons and learning Japanese.<sup>2</sup>  He's currently upskilling in UX Design, Node.js and REST APIs, and applying what he's learned to his current projects.</p>
-				<p>Aldreich personally believes that web development is the art of trying to please everybody— and just like Barney Stinson, he'd say, "Challenge accepted!"</p>
-				<p class="footnote">1. (boldly) assuming video games don't count<br>2. He passed JLPT N5 level (Elementary), working towards N4</p>
+			<div class="col">
+				<div class="box skills">
+					<h3>skills.tech<span>()</span></h3>
+					<h4>Frontend</h4>
+					<ul>
+						<li>React · AstroJS · TypeScript</li>
+						<li>JavaScript ES6+ · Vite</li>
+						<li>SASS/SCSS · Responsive Design</li>
+						<li>Figma/Adobe XD to Production</li>
+					</ul>
+					<h4>Backend &amp; CMS</h4>
+					<ul>
+						<li>NodeJS · Express · PHP</li>
+						<li>MySQL · WordPress</li>
+						<li>RESTful API Integration</li>
+					</ul>
+					<h4>Tools &amp; Workflows</h4>
+					<ul>
+						<li>GitHub Actions · CI/CD</li>
+						<li>GitHub Copilot · AI-assisted dev</li>
+						<li>Fly.io · AWS · Agile/Scrum</li>
+					</ul>
+					<h4>A11y</h4>
+						<ul>
+							<li>WCAG 2.1 / 2.2 Compliance</li>
+							<li>Accessibility Remediation</li>
+							<li>Legacy UX Optimization</li>
+						</ul>
+				</div>
+				<div class="box skills people">
+					<h3>skills.people<span>()</span></h3>
+					<ul class="people">
+						<li>Empathy</li>
+						<li>Attention to Detail</li>
+						<li>Mentoring</li>
+						<li>Problem-Solving</li>
+						<li>Communication</li>
+						<li>Collaboration</li>
+						<li>Stakeholder comms</li>
+						<li>Customer Service</li>					
+					</ul>
+				</div>
 			</div>
-			<div class="background">
-				<SectionHeading headingType='h2' sectionNumber={3}>Background</SectionHeading>
-				<div class="data">
-					<div class="item">
-						<h3>work.history<span>(tech)</span></h3>
-						<hr class="sub-divider">
-						<p><b>YuJa Canada</b><br>
-						<span class="job-type f">F</span> Web Designer &amp; Developer<br>
-						Marketing<br><em>2025 (present)</em></p>
-						<p><b>Online Business Systems</b><br>
-						<span class="job-type f">F</span> Software Engineer<br>
-						Digital Transformation<br><em>2021 - 2024</em></p>
-						<p><b>Artis REIT</b><br>
-						<span class="job-type f">F</span> Full-Stack Web Developer
-						<br>Marketing &amp; Creative<br><em>2014 - 2021</em></p>
-						<p><b>Web Wizards, Inc</b><br>
-						<span class="job-type f">F</span> Web Developer<br>
-						<em>2011 - 2013</em></p>
-						<p><b>Tsukiden Global Solutions, Inc</b><br>
-						<span class="job-type f">F</span> Design Engineer II<br>
-						2nd Business Unit<br>
-						<em>2008 - 2011</em></p>
-						
-						<h3>work.history<span>(non-tech)</span></h3>
-						<hr class="sub-divider">
-						<p><b>Downtown Community Safety Partnership</b><br>
-						<span class="job-type p">P</span> CONNECT Team Member<br>
-						<em>2020 - 2022</em></p>
-						<p><b>Downtown Winnipeg BIZ</b><br>
-						<span class="job-type p">P</span> Downtown Watch Ambassador<br>
-						<em>2017 - 2020</em></p>
-						<p class="legend"><small><span class="job-type f">F</span> Full-time<br>
-						<span class="job-type p">P</span> Part-time</small></p>
-					</div>
-					<div class="item">
-						<h3>skills.tech<span>()</span></h3>
-						<hr class="sub-divider">
-						<p>HTML<br>
-						CSS/SASS<br>
-						JavaScript<br>
-						jQuery<br>
-						React<br>
-						AstroJS<br>
-						PHP<br>
-						NodeJS<br>
-						Express<br>
-						SQL/mySQL<br>
-						WordPress<br>
-						Git<br>
-						Figma<br>
-						Photoshop<br>
-						After Effects<br>
-						Microsoft Office</p>
-						
-						<h3>skills.people<span>()</span></h3>
-						<hr class="sub-divider">
-						<p>Attention to Detail
-						<br>Empathy
-						<br>Collaboration
-						<br>Communication
-						<br>Customer Service
-						<br>Problem-Solving</p>
-					</div>
-					<div class="item">
-						<h3>volunteer<span>()</span></h3>
-						<hr class="sub-divider">
-						<p><b>The Momentum Centre</b><br>
-						Board Member<br>
-						<em>2018 - 2022</em></p>
-						<p><b>Downtown Winnipeg BIZ</b><br>
-						Downtown Watch Volunteer/Customer Service Team<br>
-						<em>2014 - 2017</em></p>
-						<p><b>Bike Week Winnipeg</b><br>
-						Pit Stop Personnel<br>
-						<em>2014 - 2017</em></p>
-
-						<h3>education<span>()</span></h3>
-						<hr class="sub-divider">
-						<p><b>Polytechnic University of the Philippines</b>
-						<br>Bachelor of Science, Information Technology<br>
-						<em>March 2008</em></p>
-					</div>
+			<div class="col">
+				<div class="box volunteer">
+					<h3>volunteer<span>()</span></h3>
+					<ul>
+						<li>
+							<h4>The Momentum Centre</h4>
+							<p>Board Member</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2018 - 2022</p>
+						</li>
+						<li>
+							<h4>Downtown Winnipeg BIZ</h4>
+							<p>Downtown Watch Volunteer / Customer Service Team</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2014 - 2017</p>
+						</li>
+						<li>
+							<h4>Bike Week Winnipeg</h4>
+							<p>Pit Stop Personnel</p>
+							<p class="location">Winnipeg, MB</p>
+							<p class="tenure">2014 - 2017</p>
+						</li>
+					</ul>
+				</div>
+				<div class="box education">
+					<h3>education<span>()</span></h3>
+					<ul>
+						<li>
+							<h4>Polytechnic University of the Philippines</h4>
+							<p>Bachelor of Science, Information Technology</p>
+							<p class="location">Manila, Philippines</p>
+							<p class="tenure">March 2008</p>
+						</li>
+					</ul>
+					
 				</div>
 			</div>
 		</div>
-		<div class="tag-cloud">
-			<ul>
-				<li>web dev</li>
-				<li>cosplayer</li>
-				<li>storyteller</li>
-				<li>moviegoer</li>
-				<li>avgeek</li>
-				<li>traveller</li>
-				<li>sitcom buff</li>
-				<li>gamer</li>
-				<li>cosplayer</li>
-			</ul>
-		</div>
 	</SectionContainer>
+
 	<SectionContainer className='profile-irl'>
 		<SectionHeading headingType='h2' sectionNumber={4} slot="heading">I.R.L.</SectionHeading>
 		<div slot="heading" class="tabs-list" role="tablist" aria-label="Select a language">
@@ -221,7 +236,7 @@ import '../styles/about.scss';
 			<p>During Aldreich's university days when BBCode forums were popular, he frequently posted and shared C-language tips and hacks for his fellow IT freshmen. He initially wanted to use the handle "13thgeek"— because thirteen is his lucky number and "geek" being an IT undergrad at the time. However, the forum system didn't allow usernames to start with a digit, so he added "the" to bypass the restriction. This workaround not only solved the issue but also gave the handle a more distinct and definitive tone!</p>
 			<p><strong>the13thgeek</strong>'s visual identity balances structure with playful expression. Its core is composed of the rounded typography that rests above a paint splatter which depicts <em>dynamic creativity</em>. The logo leans at a humble five degrees, a subtle reminder that ideas are rarely born perfectly straight. It adds personality, depicts steady growth and the enthusiasm to explore beyond the norms.</p>
 			<p>The logo adapts to seasons, events and creative phases. It can be spooky for Halloween, shiny for the holidays or themed for a special stream event; each variant maintains the same recognizable elements. This flexible, modular structure invites fresh ideas and interpretations while preserving the brand's core identity.</p>
-			<p>The result is a cohesive yet evolving mark that is grounded but never static, expressive yet intentional. It reflects myself who embrace change, find joy in experimentation and celebrate the journey, its milestones and the destination.</p>
+			<p>The result is a cohesive yet evolving mark that is grounded but never static, expressive yet intentional. It reflects Aldreich who embraces change, finds joy in experimentation and celebrates the journey, its milestones and the destination.</p>
 		</div>
 		<div class="brand-sample"></div>
 	</SectionContainer>
@@ -236,7 +251,7 @@ import '../styles/about.scss';
   const panels = document.querySelectorAll('[role="tabpanel"]');
 
   // Switch to a specific tab
-  function switchTab(newTab) {
+  function switchTab(newTab: any) {
     // Deactivate all tabs and panels
     tabs.forEach(tab => {
       tab.setAttribute('aria-selected', 'false');
@@ -257,8 +272,8 @@ import '../styles/about.scss';
 
     const panelId = newTab.getAttribute('aria-controls');
     const panel = document.getElementById(panelId);
-    panel.classList.add('active');
-    panel.removeAttribute('hidden');
+    panel?.classList.add('active');
+    panel?.removeAttribute('hidden');
   }
 
   // Add click event listeners to tabs
