@@ -2,9 +2,16 @@
 import './ConnectCard.scss';
 import SectionHeading from './SectionHeading.astro';
 import Icon from './Icon.astro';
+
+interface ConnectProps {
+  sectionNumber: number
+}
+
+const { sectionNumber = 5 } = Astro.props;
+
 ---
 <div class="connect-card">
-  <SectionHeading isStyled sectionNumber={5} headingType='h2'>Let's Connect</SectionHeading>
+  <SectionHeading isStyled sectionNumber={sectionNumber} headingType='h2'>Let's Connect</SectionHeading>
   <hr>
   <a href="#" data-user="hello" data-domain="the13thgeek.com" class="email-link">[email protected]</a>
   <ul class="socials">

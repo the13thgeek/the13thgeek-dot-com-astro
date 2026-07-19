@@ -479,16 +479,13 @@
         grid-template-columns: 1fr;
         gap: 0;
 
-        &>div {
-            @include tile(true);
-        }
-
         @include respond(md) {
             grid-template-columns: 3fr 2fr;
         }
     }
 
     .brand-content {
+        @include tile(true);
         background-color: #fff;
         color: #444;
         display: flex;
@@ -502,8 +499,10 @@
     }
 
     .brand-sample {
-        @include tile();
-        background-color: var(--light);
+        @include tile(false);
+        background-color: var(--deep);
+        display: flex;
+        align-items: center;
     }
 
     h2, h3 {
