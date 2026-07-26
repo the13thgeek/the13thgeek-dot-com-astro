@@ -28,7 +28,7 @@ const projects = await getAllProjects();
         <article class="project-card">
             <img src={project.data.image} alt={project.data.title} />
             <h2>
-            <a href={`/projects/${project.slug}`}>
+            <a href={`/projects/${project.id}`}>
                 {project.data.title}
             </a>
             </h2>

@@ -10,12 +10,12 @@ interface Props {
 const { note } = Astro.props;
 
 // Unique IDs for accessibility
-const cardId = `note-${note.slug}`;
+const cardId = `note-${note.id}`;
 const excerptId = `${cardId}-excerpt`;
 ---
 
 <a class="field-note-card"
-  href={`/field-notes/${note.slug}/`}
+  href={`/field-notes/${note.id}/`}
   style={note.data.featuredImage ? `background-image: url(${note.data.featuredImage})` : ''}
   aria-describedby={note.data.excerpt ? excerptId : undefined}
 >

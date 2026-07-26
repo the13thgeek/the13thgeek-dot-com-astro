@@ -7,6 +7,7 @@ import ShareButtons from '../../components/ShareButtons.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import SectionContainer from '../../components/SectionContainer.astro';
 import HeadingCard from '../../components/HeadingCard.astro';
+import { render } from 'astro:content';
 
 export const getStaticPaths = (async () => {
   const sortedNotes = await getAllFieldNotes();
@@ -16,14 +17,14 @@ export const getStaticPaths = (async () => {
     const nextNote = index > 0 ? sortedNotes[index - 1] : null;
     
     return {
-      params: { slug: note.slug },
+      params: { slug: note.id },
       props: { note, prevNote, nextNote }
     };
   });
 }) satisfies GetStaticPaths;
 
 const { note, prevNote, nextNote } = Astro.props;
-const { Content } = await note.render();
+const { Content } = await render(note);
 
 // Prepare OpenGraph data
 const ogTitle = `${note.data.title} • the13thgeek`;
@@ -43,7 +44,7 @@ const ogKeywords = [
   description={ogDescription}
   keywords={ogKeywords}
   ogImage={ogImage}
-  path={`/field-notes/${note.slug}/`}
+  path={`/field-notes/${note.id}/`}
 >
 
   <article class="field-note">
@@ -60,7 +61,7 @@ const ogKeywords = [
             <h1>{note.data.title}</h1>
             <p><time datetime={note.data.pubDate.toISOString()}>
               {formatDate(note.data.pubDate)}
-            </time>
+            </time></p>
           </div>
         </div>
         <div class="blog-author">
@@ -138,7 +139,7 @@ const ogKeywords = [
 
           <div class="share">
             <h2>Share this note</h2>
-            <ShareButtons url={`https://the13thgeek.com/field-notes/${note.slug}/`} title={note.data.title} />
+            <ShareButtons url={`https://the13thgeek.com/field-notes/${note.id}/`} title={note.data.title} />
           </div>  
 
 
@@ -148,19 +149,20 @@ const ogKeywords = [
       <footer class="note-footer">
         <nav class="post-navigation">
           {prevNote && (
-            <a href={`/field-notes/${prevNote.slug}/`} class="nav-link prev" rel="prev">
+            <a href={`/field-notes/${prevNote.id}/`} class="nav-link prev" rel="prev">
               <span class="nav-label">← Previous</span>
               <span class="nav-title">{prevNote.data.title}</span>
             </a>
           )}
           {nextNote && (
-            <a href={`/field-notes/${nextNote.slug}/`} class="nav-link next" rel="next">
+            <a href={`/field-notes/${nextNote.id}/`} class="nav-link next" rel="next">
               <span class="nav-label">Next →</span>
               <span class="nav-title">{nextNote.data.title}</span>
             </a>
           )}
+          <a href="/field-notes/" class="nav-link back">← Return to field notes</a>
         </nav>
-        <a href="/field-notes/" class="back-link">← Back to all field notes</a>
+        
       </footer>
     </div>
   </article>

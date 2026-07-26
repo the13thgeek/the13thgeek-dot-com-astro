@@ -316,7 +316,7 @@ body[data-section="field-notes"] {
                 }
                 p {
                     font-size: 1rem;
-                    line-height: 1.6rem;
+                    line-height: 1.8rem;
                 }
             }
 
@@ -486,5 +486,59 @@ body[data-section="field-notes"] {
         //     max-width: 750px;
         //     margin: 0 auto;
         // }
+    }
+
+    nav.post-navigation {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+
+        .nav-link {
+            @include tile(true);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+
+            &.prev, &.next {
+                background-color: var(--light);
+            }
+
+            &.prev {
+                order: 1;
+            }
+            &.next {
+                order: 2;
+            }
+            &.back {
+                background-color: #fff;
+                order: 3;
+                grid-column: 1 / span 2;
+            }            
+        }
+
+        @include respond(md) {
+            grid-template-columns: 1fr 1fr 1fr;
+
+            .nav-link {
+                &.prev {
+                    grid-row: 1;
+                    grid-column: 1;
+                }
+                &.next {
+                    grid-row: 1;
+                    grid-column: 3;
+                    order: 3;
+                    align-items: end;
+                }
+                &.back {
+                    grid-column: 2;
+                    grid-row: 1;
+                    order: 2;
+                    align-items: center;
+                    justify-content: center;
+                }
+            }
+        }
     }
 }

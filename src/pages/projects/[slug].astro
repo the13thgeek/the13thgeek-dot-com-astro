@@ -6,19 +6,20 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import SectionContainer from '../../components/SectionContainer.astro';
 import ProjectBento from "../../components/ProjectBento.astro";
 import { getAllProjects, getBentoItemsWithTech } from '../../lib/projects';
+import { render } from "astro:content";
 import '../../styles/projects.scss';
 
 export const getStaticPaths = ( async () => {
     const projects = await getAllProjects();
 
     return projects.map((project) => ({
-        params: { slug: project.slug },
+        params: { slug: project.id },
         props: { project }
     }));
 }) satisfies GetStaticPaths;
 
 const { project } = Astro.props;
-const { Content } = await project.render();
+const { Content } = await render(project);
 const bentoItems = getBentoItemsWithTech(project);
 ---
 
@@ -28,7 +29,7 @@ const bentoItems = getBentoItemsWithTech(project);
   section="projects"
   description={project.data.description}
   ogImage={project.data.image}
-  path={`/projects/${project.slug}/`}
+  path={`/projects/${project.id}/`}
 >
     <SectionContainer>	
 		<HeadingCard>
