@@ -1,6 +1,18 @@
 @use '../styles/variables' as *;
 @use '../styles/mixins' as *;
 
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
 section.mainframe {
   .mf-content {
     @include tile(true);
@@ -15,6 +27,90 @@ section.mainframe {
     }
     @include respond(lg) {
         grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+
+  .top5 {
+    
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+
+      li {
+        background-color: #000;
+        padding: 3px;
+        transform: skewX(-13deg);
+        box-sizing: border-box;
+
+        &:nth-child(1) {
+          background: conic-gradient(
+            from var(--angle),
+            #ff0040, #ff8c00, #ffe600, #00ff85, #00c2ff, #7000ff, #ff0040
+          );
+          animation: spin 1s linear infinite;
+        }
+        &:nth-child(2) {
+          background-color: #00f;
+        }
+      }
+    }
+
+    .nameplate {
+      background-color: #fff;
+      color: #000;
+      aspect-ratio: 4/1.25;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .design {
+      height: 100%;
+      width: 100%;
+      background-color: #cf0;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+      padding: 0 10px;
+      align-items: center;
+      background-color: #212121;
+      font-size: 0.85rem;
+
+      & > * {
+        transform: skewX(13deg);
+        margin: 0;
+      }
+    }
+    .level {
+      display: flex;
+      color: #bbb;
+      font-weight: bold;
+      padding: 5px;
+    }
+    .username {
+      font-weight: 500;
+      color: #fff;
+      padding: 5px;
+    }
+    hr {
+      align-self: center;
+      border: none;
+      border-left: #fff 1px solid;
+      height: 13px;
+      width: 0px;
+    }
+    .title {
+      color: orange;
+      font-weight: bold;
+      margin-left: auto;
     }
   }
 }
