@@ -53,8 +53,8 @@ const Mainframe = () => {
       }
     };
 
-    fetchRanking("exp", 45);
-    fetchRanking("checkins_last", 55);
+    fetchRanking("exp", 5);
+    fetchRanking("checkins_last", 5);
 
   },[]);
 
