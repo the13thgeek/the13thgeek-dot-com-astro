@@ -1,0 +1,84 @@
+---
+// Home hero: dictionary-entry intro, the "peek" photo, and the two definitions ticket.
+// {#Name} is a placeholder on purpose (LAUNCH CHECKLIST: swap in the real name and IPA).
+const peekCells = Array.from({ length: 30 }, (_, i) => ({
+  // Deterministic "random" values so every build renders the same markup
+  opacity: (0.7 + ((i * 37) % 21) / 100).toFixed(2),
+  delay: (((i * 53) % 62) / 10 + 0.9).toFixed(1),
+}));
+---
+<div class="tg-bento home-hero" style="grid-auto-rows:96px">
+  <div class="tg-hero tg-hero--home s-8 r-3">
+    <h1 class="tg-hero__title">
+      <span class="tg-heading__num" aria-hidden="true">01</span>
+      <span>Hello,<br />I'm <em><span aria-hidden="true">&#123;</span>#Name<span aria-hidden="true">&#125;</span></em>.</span>
+    </h1>
+    <p class="tg-hero__sub">Web experience creator, a.k.a. @the13thgeek</p>
+    <p class="home-hero__role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</p>
+    <!-- Résumé PDF not uploaded yet: point this at it once it's in public/ -->
+    <a class="home-hero__avail" href="/profile">Open to work &middot; Résumé</a>
+  </div>
+
+  <div class="tg-tile tg-tile--media home-peek s-4 r-5" role="img" aria-label="Photo of #Name, revealed as you play with the tiles"
+    style="background-image:url(/assets/home/hero-profile-photo.jpg)">
+    <div class="home-peek__grid" aria-hidden="true">
+      {peekCells.map((c) => <i style={`opacity:${c.opacity};animation-delay:${c.delay}s`}></i>)}
+    </div>
+  </div>
+
+  <div class="tg-ticket tg-ticket--duo home-defs s-8 r-2" role="group" aria-label="Definitions">
+    <div class="tg-ticket__half">
+      <h2 class="h3">#Name</h2>
+      <span class="meta">[ˈ#neɪm] &middot; <i>noun</i></span>
+      <p>A versatile full-stack developer who blends design and code, building cohesive, user-friendly experiences from the database to the interface.</p>
+    </div>
+    <div class="tg-ticket__half">
+      <h2 class="h3">the13thgeek</h2>
+      <span class="meta">[ðə ˈθɜːrˌtiːnθ ɡiːk] &middot; <i>noun</i></span>
+      <p>A variety streamer known for quirky humour and spontaneous bursts of helium-infused voice.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Hovering (or tapping) a tile flips it away for a few seconds to reveal the photo underneath
+  document.querySelectorAll<HTMLElement>('.home-peek__grid i').forEach((cell) => {
+    const flip = () => {
+      if (cell.classList.contains('off')) return;
+      cell.classList.add('off');
+      setTimeout(() => cell.classList.remove('off'), 3500);
+    };
+    cell.addEventListener('mouseenter', flip);
+    cell.addEventListener('touchstart', flip, { passive: true });
+  });
+</script>
+
+<style lang="scss">
+  .home-hero { margin-top: var(--space-1); }
+  .home-hero .tg-hero { min-height: 0; }
+  .home-hero__role { font-size: 1rem; font-weight: 600; opacity: .75; margin-top: 14px; }
+  .home-hero__avail {
+    display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 14px;
+    background: var(--accent); color: var(--on-accent); font: 700 .95rem/1 var(--font-sans);
+    text-decoration: none; padding: 12px 18px; border-radius: var(--radius-pill);
+  }
+  .home-defs .tg-ticket__half { justify-content: center; }
+  .home-defs .meta { color: inherit; opacity: .8; }
+  .home-defs p { font-size: .95rem; }
+
+  .home-peek { overflow: hidden; background-position: center; background-size: cover; }
+  .home-peek__grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(10, 1fr); }
+  .home-peek__grid i { background: var(--accent); transition: transform .5s; animation: peek-sparkle 8s ease-in-out infinite; }
+  .home-peek__grid i:global(.off) { transform: scaleX(.0001); }
+  @keyframes peek-sparkle { 0%, 100% { background-color: var(--accent); } 4% { background-color: #fff; } 10% { background-color: var(--accent); } }
+  @media (prefers-reduced-motion: reduce) { .home-peek__grid i { animation: none; transition: none; } }
+
+  @media (max-width: 47.99rem) {
+    .home-hero { grid-auto-rows: auto !important; }
+    .home-hero .tg-hero__title { font-size: 2.5rem; }
+    .home-hero .tg-hero__sub { font-size: 1.25rem; }
+    .home-peek { aspect-ratio: 1; }
+    .home-defs { grid-template-columns: 1fr; }
+    .home-defs::after { display: none; }
+  }
+</style>
