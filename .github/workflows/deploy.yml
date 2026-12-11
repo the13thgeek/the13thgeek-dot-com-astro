@@ -23,13 +23,11 @@ jobs:
 
       - name: Install, build, and upload your site
         uses: withastro/action@v3
+        with:
+          node-version: 22  # Astro 7 needs Node 22.12 or newer; the action defaults to 20
         env:
           PUBLIC_CLOUD_API_KEY: ${{ secrets.PUBLIC_CLOUD_API_KEY }}
           PUBLIC_CLOUD_URL: ${{ secrets.PUBLIC_CLOUD_URL }}
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
 
   deploy:
     needs: build
