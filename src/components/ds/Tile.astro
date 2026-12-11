@@ -1,0 +1,28 @@
+---
+// The one bento primitive. Place tiles inside <Bento> and size them with span (columns of 12) and rows.
+//   variant: surface (default) | accent | light | deep | chrome | media | flush
+//   image:   background image for variant="media" (keep text in the slot; a scrim is added for contrast)
+interface Props {
+  variant?: 'surface' | 'accent' | 'light' | 'deep' | 'chrome' | 'media' | 'flush';
+  span?: 2 | 3 | 4 | 5 | 6 | 7 | 8 | 12;
+  rows?: 2 | 3 | 4 | 5 | 6;
+  image?: string;
+  href?: string;
+  as?: 'div' | 'article' | 'section' | 'aside' | 'li';
+  class?: string;
+  [key: string]: any;
+}
+const { variant = 'surface', span, rows, image, href, as = 'div', class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : as;
+const classes = [
+  'tg-tile',
+  variant !== 'surface' && `tg-tile--${variant}`,
+  span && `s-${span}`,
+  rows && `r-${rows}`,
+  className,
+];
+const style = image ? `background-image:url(${image})` : undefined;
+---
+<Tag class:list={classes} href={href} style={style} {...rest}>
+  {variant === 'media' ? <div class="tg-tile__body"><slot /></div> : <slot />}
+</Tag>

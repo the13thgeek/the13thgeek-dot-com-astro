@@ -1,0 +1,6 @@
+---
+// 12-column bento grid. Children are <Tile span={n} rows={n}>. Collapses to one column on phones.
+interface Props { rowHeight?: string; class?: string; as?: 'div' | 'ul'; }
+const { rowHeight, class: className, as: Tag = 'div' } = Astro.props;
+---
+<Tag class:list={['tg-bento', className]} style={rowHeight ? `grid-auto-rows:${rowHeight}` : undefined}><slot /></Tag>

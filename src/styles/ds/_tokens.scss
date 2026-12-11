@@ -1,0 +1,76 @@
+// Design tokens: the single source for colour, spacing, radius and type.
+// Mirrors tokens.json in the design system. Change values here, not in components.
+//
+// Each section sets data-theme on <body> (home, profile, projects, field-notes, twitch).
+// Components only ever use the semantic names (--accent, --on-accent, --deep, --light),
+// so they recolour automatically per section.
+
+:root,
+[data-theme="home"] {
+  // Brand hues
+  --gold: #ffc300;
+  --red: #d62839;   // darkened from #e63946 for AA contrast with white text
+  --cyan: #00bcd4;
+  --green: #2e7d32;
+  --violet: #9146ff;
+
+  // Semantic: section accent and its partners
+  --accent: var(--gold);
+  --on-accent: #212121;
+  --deep: #332200;
+  --light: #fff2b8;
+
+  // Neutrals
+  --ink: #212121;
+  --ink-muted: #555555;
+  --surface-page: #f4f4f4;
+  --surface: #ffffff;
+  --surface-sunken: #eeeeee;
+  --chrome: #000000;
+  --on-chrome: #dddddd;
+  --line: #dddddd;
+}
+
+// On dark accents the heading bar sits under the letters instead of behind them.
+[data-theme="profile"]     { --bar-bottom: 0px; --accent: var(--red);    --on-accent: #ffffff; --deep: #660b10; --light: #ffccd1; }
+[data-theme="projects"]    {                    --accent: var(--cyan);   --on-accent: #212121; --deep: #004f57; --light: #c8f5fa; }
+[data-theme="field-notes"] { --bar-bottom: 0px; --accent: var(--green);  --on-accent: #ffffff; --deep: #1b5e20; --light: #d4f4e0; }
+[data-theme="twitch"]      { --bar-bottom: 0px; --accent: var(--violet); --on-accent: #ffffff; --deep: #1e0f3a; --light: #e6dbff; }
+
+:root {
+  // Spacing: golden-ratio scale
+  --space-0: 0.618rem;
+  --space-1: 1rem;
+  --space-2: 1.618rem;
+  --space-3: 2.618rem;
+  --space-4: 4.236rem;
+
+  // Radii: six, no others
+  --radius-chip: 4px;
+  --radius-control: 8px;
+  --radius-sm: 10px;
+  --radius-md: 15px;
+  --radius-lg: 25px;
+  --radius-pill: 999px;
+
+  // Type
+  --font-sans: Raleway, system-ui, sans-serif;
+  --font-dot: Doto, ui-monospace, monospace;
+  --font-jp: "Noto Sans JP", sans-serif;
+
+  // Layout
+  --container: 1200px;
+  --gutter: 40px;
+}
+
+// Breakpoints (SCSS only: CSS custom properties can't be used inside @media)
+$bp-md: 48rem;   // 768px
+$bp-lg: 62rem;   // 992px
+$bp-xl: 80rem;   // 1280px
+
+@mixin below($bp) {
+  @media (max-width: calc(#{$bp} - 0.01rem)) { @content; }
+}
+@mixin above($bp) {
+  @media (min-width: $bp) { @content; }
+}

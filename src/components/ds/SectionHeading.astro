@@ -1,0 +1,26 @@
+---
+// Numbered section heading: the rotated Doto counter + title (the site's signature).
+// Counters restart at 01 on every page and are hidden from screen readers.
+// `styled` adds the accent bar (body h2s); page h1s stay unstyled.
+interface Props {
+  num?: number | string;
+  level?: 1 | 2 | 3;
+  styled?: boolean;
+  srText?: string;   // plain-language name when the visible title is code-flavoured, e.g. work("tech")
+  class?: string;
+}
+const { num, level = 2, styled = true, srText, class: className } = Astro.props;
+const H = `h${level}`;
+const n = typeof num === 'number' ? String(num).padStart(2, '0') : num;
+---
+<H class:list={['tg-heading', styled && 'tg-heading--styled', className]}>
+  {n && <span class="tg-heading__num" aria-hidden="true">{n}</span>}
+  {srText ? (
+    <>
+      <span class="tg-heading__text" aria-hidden="true"><slot /></span>
+      <span class="tg-sr">{srText}</span>
+    </>
+  ) : (
+    <span class="tg-heading__text"><slot /></span>
+  )}
+</H>

@@ -1,0 +1,6 @@
+---
+// Small label chip: categories, tech stack, status.
+interface Props { variant?: 'default' | 'outline' | 'live'; as?: 'span' | 'li'; class?: string; }
+const { variant = 'default', as: Tag = 'span', class: className } = Astro.props;
+---
+<Tag class:list={['tg-tag', variant !== 'default' && `tg-tag--${variant}`, className]}><slot /></Tag>

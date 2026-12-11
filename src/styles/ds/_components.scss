@@ -1,0 +1,196 @@
+// Components: the shared visual vocabulary from the design system.
+// Ported from the design system's bundle.css; every value comes from tokens.
+// Astro components in src/components/ds/ output these class names.
+@use 'tokens' as *;
+
+/* Tile: the one bento primitive (was @mixin tile + ad-hoc cards) */
+.tg-tile { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: var(--space-3); background: var(--surface); color: var(--ink); display: flex; flex-direction: column; gap: var(--space-0); min-height: 120px; }
+.tg-tile--accent { background: var(--accent); color: var(--on-accent); }
+.tg-tile--light { background: var(--light); color: var(--ink); }
+.tg-tile--deep { background: var(--deep); color: #ffffff; }
+.tg-tile--chrome { background: var(--chrome); color: var(--on-chrome); }
+.tg-tile--media { padding: 0; background: var(--chrome) center / cover no-repeat; color: #ffffff; justify-content: flex-end; }
+.tg-tile--media .tg-tile__body { display: flex; flex-direction: column; gap: 4px; padding: var(--space-4) var(--space-2) var(--space-2); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6) 40%, rgba(0,0,0,.88)); }
+.tg-tile--flush { padding: 0; }
+.tg-tile__body > .tg-tag { align-self: flex-start; }
+.tg-tile__label { font-size: .9rem; font-weight: 700; opacity: .8; }
+.tg-tile__stat { font-family: var(--font-dot); font-weight: 800; font-size: 3rem; line-height: 1; }
+
+/* BentoGrid: 12 columns, spans by modifier (was ad-hoc grids per page) */
+.tg-bento { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 120px; gap: var(--space-1); }
+.tg-bento > .s-2 { grid-column: span 2; } .tg-bento > .s-3 { grid-column: span 3; } .tg-bento > .s-4 { grid-column: span 4; } .tg-bento > .s-5 { grid-column: span 5; }
+.tg-bento > .s-6 { grid-column: span 6; } .tg-bento > .s-7 { grid-column: span 7; } .tg-bento > .s-8 { grid-column: span 8; } .tg-bento > .s-12 { grid-column: span 12; }
+@media (max-width: 47.99rem) { .tg-bento > * { grid-column: span 12 !important; } }
+.tg-bento > .r-2 { grid-row: span 2; } .tg-bento > .r-3 { grid-row: span 3; } .tg-bento > .r-4 { grid-row: span 4; } .tg-bento > .r-5 { grid-row: span 5; } .tg-bento > .r-6 { grid-row: span 6; }
+
+/* Section: number + title + optional CTA (was SectionContainer + SectionHeading) */
+.tg-section { padding: var(--space-3) 0; }
+.tg-section__head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: var(--space-2); }
+/* Rotated counter: the number sits in its own grid column, set vertically with writing-mode (a real vertical box,
+   not a visual transform), and is exactly one first-line tall, so it pins to the top-left however the title wraps. */
+.tg-heading, .tg-hero__title { display: grid; grid-template-columns: auto 1fr; column-gap: .35em; align-items: start; line-height: var(--lh); }
+.tg-heading { --lh: 1.2; --num: .6; position: relative; display: inline-grid; font-size: 2.618rem; font-weight: 700; }
+.tg-heading__num { font-family: var(--font-dot); font-weight: 800; font-size: calc(var(--num) * 1em); line-height: 1; writing-mode: vertical-rl; transform: rotate(180deg); height: calc(var(--lh) * 1em / var(--num)); text-align: center; opacity: .8; }
+.tg-heading__text { position: relative; z-index: 0; padding: 0 5px; justify-self: start; }
+.tg-heading--styled .tg-heading__text::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--bar-bottom, 6px); height: 10px; background: var(--accent); z-index: -1; }
+.tg-more { font-size: .9rem; font-weight: 500; color: var(--deep); text-decoration: none; }
+.tg-more::after { content: " >>"; letter-spacing: -2px; opacity: .6; }
+
+/* Hero: one component, two variants (was SectionHero, SectionHero2, HeadingCard) */
+.tg-hero { border-radius: var(--radius-lg); padding: var(--space-3); background: var(--accent); color: var(--on-accent); }
+.tg-hero__title { --lh: 1.1; --num: .45; font-size: 4rem; font-weight: 800; }
+.tg-hero__sub { font-size: 2rem; font-weight: 300; padding-left: 1.6em; opacity: .9; }
+.tg-hero--home { background: var(--chrome); color: #ffffff; min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
+.tg-hero--home .tg-hero__title { --num: .5; font-size: 3.5rem; }
+.tg-hero--home .tg-hero__title em { font-style: normal; color: var(--accent); }
+.tg-hero--home .tg-hero__sub { padding-left: 0; font-size: 1.618rem; }
+
+/* Button (was BtnCallToAction, Link, share buttons) */
+.tg-btn { display: inline-flex; align-items: center; gap: var(--space-0); font: 600 .8rem/1 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: var(--radius-control); border: 1px solid transparent; cursor: pointer; }
+.tg-btn--primary { background: var(--accent); color: var(--on-accent); border-bottom: 3px solid var(--deep); }
+.tg-btn--secondary { background: transparent; color: var(--ink); border-color: var(--ink); }
+.tg-btn--ghost { background: transparent; color: var(--deep); padding-left: 0; padding-right: 0; }
+.tg-btn--icon { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: var(--radius-pill); background: transparent; color: var(--on-accent); border: 2px solid currentColor; }
+.tg-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Tag (was category-list li, tech-tag, skills chips) */
+.tg-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.tg-tag { display: inline-block; font-size: .7rem; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; padding: 2px 10px; border-radius: var(--radius-chip); background: var(--light); color: var(--ink); }
+.tg-tag--outline { background: transparent; border: 1px solid currentColor; }
+.tg-tag--live { background: var(--red); color: #ffffff; border-radius: var(--radius-pill); font-weight: 700; }
+
+/* MediaCard (was FieldNoteCard, project cards, ClipItem) */
+.tg-card { display: flex; flex-direction: column; border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); color: var(--ink); text-decoration: none; height: 100%; }
+.tg-card__media { aspect-ratio: 16/9; background: var(--deep) center / cover; position: relative; }
+.tg-card__body { padding: var(--space-2); display: flex; flex-direction: column; gap: var(--space-0); flex: 1; }
+.tg-card__title { font-size: 1.618rem; font-weight: 700; line-height: 1.2; }
+.tg-card__rule { width: 50px; border: 0; border-top: 2px solid var(--accent); margin: 0; }
+.tg-card__meta { font-size: .8rem; font-weight: 500; color: var(--ink-muted); }
+.tg-card--row { flex-direction: row; }
+.tg-card--row .tg-card__media { aspect-ratio: auto; width: 40%; }
+
+
+/* Breadcrumb: child pages only, links back to the parent section */
+.tg-crumbs { display: flex; align-items: center; gap: 8px; list-style: none; padding: 0; margin: 0; font: 600 .9rem/1 var(--font-sans); }
+.tg-crumbs a { color: var(--deep); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--radius-control); background: var(--light); }
+.tg-crumbs li + li::before { content: "/"; color: var(--ink-muted); margin-right: 8px; }
+.tg-crumbs [aria-current] { color: var(--ink-muted); }
+
+/* Prose: long-form text inside a surface tile (posts, project write-ups) */
+.tg-prose { font-size: 1.125rem; line-height: 1.75; max-width: 68ch; }
+.tg-prose > * + * { margin-top: 1.1em; }
+.tg-prose h2, .tg-prose h3 { font-weight: 700; line-height: 1.2; margin-top: 1.8em; }
+.tg-prose h3 { font-size: 1.618rem; }
+.tg-prose a { color: var(--deep); text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.tg-prose blockquote { margin: 1.4em 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); background: var(--light); font-size: 1.3rem; font-weight: 600; }
+.tg-prose mark { background: var(--light); color: var(--ink); padding: 0 4px; border-radius: var(--radius-chip); }
+.tg-prose code { font-size: .9em; background: var(--surface-sunken); padding: 1px 6px; border-radius: var(--radius-chip); }
+.tg-prose ul, .tg-prose ol { padding-left: 1.2em; }
+.tg-prose li::marker { color: var(--deep); font-weight: 700; }
+.tg-prose img { border-radius: var(--radius-md); max-width: 100%; }
+
+/* Band: a full-bleed shaded section; the grid inside is unchanged */
+.tg-band { width: 100%; padding: var(--space-4) 0; }
+.tg-band__inner { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.tg-band--deep { background: var(--deep); color: #ffffff; }
+.tg-band--chrome { background: var(--chrome); color: var(--on-chrome); }
+.tg-band--light { background: var(--light); color: var(--ink); }
+.tg-band--deep .tg-heading, .tg-band--chrome .tg-heading { color: #ffffff; }
+.tg-band--deep .tg-tile:not([class*="tg-tile--"]) { background: rgba(255,255,255,.08); color: #ffffff; }
+.tg-band--light .tg-tile--light { background: var(--surface); }
+
+/* Rail: a horizontal scroller that starts on the container's left edge and bleeds off the right of the viewport */
+.tg-rail { --rail-inset: max(40px, calc((100% - 1120px) / 2)); width: 100%; }
+.tg-rail__head { max-width: 1200px; margin: 0 auto var(--space-2); padding: 0 40px; display: flex; align-items: flex-end; justify-content: space-between; }
+.tg-rail__track { display: flex; gap: var(--space-1); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-inset); padding: 4px var(--rail-inset) var(--space-1); scrollbar-width: none; }
+.tg-rail__track::-webkit-scrollbar { display: none; }
+.tg-rail__track > * { flex: 0 0 auto; scroll-snap-align: start; }
+.tg-rail__track > .w-3 { width: calc((1120px - 3 * 16px) / 4); }
+.tg-rail__track > .w-4 { width: calc((1120px - 2 * 16px) / 3); }
+.tg-rail__track > .w-6 { width: calc((1120px - 16px) / 2); }
+.tg-rail__nav { display: flex; gap: 8px; }
+.tg-rail__btn { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 2px solid currentColor; background: transparent; color: inherit; font: 700 1rem/1 var(--font-sans); cursor: pointer; }
+.tg-rail__btn:disabled { opacity: .35; cursor: default; }
+@media (max-width: 47.99rem) { .tg-rail__track > [class*="w-"] { width: 80%; } }
+
+/* Ticket: one tile split into two related parts by a perforation (PostNav, paired facts) */
+.tg-ticket { --notch: 14px; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-radius: var(--radius-lg); position: relative; overflow: hidden;
+  -webkit-mask: radial-gradient(circle var(--notch) at 50% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 50% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 50% 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 50% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.tg-ticket::after { content: ""; position: absolute; left: 50%; top: calc(var(--notch) + 8px); bottom: calc(var(--notch) + 8px); border-left: 2px dashed var(--line); }
+.tg-ticket__half { display: flex; flex-direction: column; gap: 6px; padding: var(--space-2) var(--space-3); color: var(--ink); text-decoration: none; transition: background .2s; }
+a.tg-ticket__half:hover { background: var(--light); }
+.tg-ticket__half--next { text-align: right; align-items: flex-end; }
+.tg-ticket__dir { font: 700 .9rem/1 var(--font-sans); color: var(--deep); }
+.tg-ticket__title { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.tg-ticket__half--empty { color: var(--ink-muted); justify-content: center; }
+.tg-ticket__half--empty:hover { background: transparent; }
+/* Ticket, duo: each half takes its own tone (accent | light); the perforation stays */
+.tg-ticket--duo { background: var(--light); }
+.tg-ticket--duo::after { border-color: rgba(0,0,0,.28); }
+.tg-ticket--duo > .tg-ticket__half:first-child { background: var(--accent); color: var(--on-accent); }
+.tg-ticket--duo > .tg-ticket__half:last-child { background: var(--light); color: var(--ink); }
+/* Ticket, stacked: halves on top of each other, notches left and right */
+.tg-ticket--stacked { grid-template-columns: 1fr; grid-template-rows: 1fr auto;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 var(--cut, 62%), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% var(--cut, 62%), #0000 98%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 0 var(--cut, 62%), #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle var(--notch) at 100% var(--cut, 62%), #0000 98%, #000) right / 51% 100% no-repeat; }
+.tg-ticket--stacked::after { left: calc(var(--notch) + 8px); right: calc(var(--notch) + 8px); top: var(--cut, 62%); bottom: auto; border-left: 0; border-top: 2px dashed var(--line); }
+
+
+/* Buttons on an accent tile: secondary inverts to on-accent */
+.tg-tile--accent .tg-btn--secondary { color: var(--on-accent); border-color: var(--on-accent); }
+.tg-btn__meta { font-weight: 500; letter-spacing: 0; text-transform: none; }
+/* Let's Connect: direct actions (email, résumé file) vs. find me elsewhere (external profiles) */
+.tg-connect { display: grid; grid-template-columns: 1fr; gap: var(--space-2, 24px); align-items: end; }
+.tg-connect__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.tg-connect__elsewhere { border-left: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent); padding-left: var(--space-2, 24px); }
+.tg-connect__label { margin: 0; font-size: .85rem; font-weight: 600; opacity: .85; }
+.tg-connect .socials { margin-top: 10px; }
+@media (max-width: 760px) { .tg-connect { grid-template-columns: 1fr; } .tg-connect__elsewhere { border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--on-accent) 35%, transparent); padding-top: 16px; } }
+
+/* Prose: more elements */
+.tg-prose figure { margin: 1.6em 0; }
+.tg-prose figure img { display: block; width: 100%; }
+.tg-prose figcaption { margin-top: 8px; font-size: .9rem; line-height: 1.5; color: var(--ink-muted); }
+.tg-prose pre { margin: 1.4em 0; padding: var(--space-2); border-radius: var(--radius-md); background: var(--chrome, #1d1d1f); color: #f4f4f4; font-size: .9rem; line-height: 1.6; overflow-x: auto; tab-size: 2; }
+.tg-prose pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+.tg-prose pre[data-lang]::before { content: attr(data-lang); display: block; margin-bottom: 8px; font: 700 .75rem/1 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; color: var(--light); opacity: .8; }
+.tg-prose ol { list-style: none; counter-reset: step; padding-left: 0; }
+.tg-prose ol > li { counter-increment: step; position: relative; padding-left: 2.2em; }
+.tg-prose ol > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .1em; font: 800 .95em/1.6 var(--font-dot); color: var(--deep); }
+.tg-prose blockquote cite { display: block; margin-top: 8px; font-size: .9rem; font-weight: 500; font-style: normal; }
+.tg-prose kbd { font: 600 .85em/1 var(--font-sans); padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: var(--radius-chip); background: var(--surface); }
+.tg-prose .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; }
+.tg-prose .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.tg-prose .cap { margin-top: 8px; font-size: .9rem; color: var(--ink-muted); }
+.tg-prose .embed { aspect-ratio: 16/9; border-radius: var(--radius-md); overflow: hidden; background: var(--chrome, #000); }
+.tg-prose .embed .ph { height: 100%; display: grid; place-items: center; color: #ddd; font-weight: 600; }
+.tg-prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.tg-prose caption { text-align: left; font-size: .9rem; color: var(--ink-muted); margin-bottom: 8px; }
+.tg-prose th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--accent); padding: 8px 12px 8px 0; }
+.tg-prose td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; }
+.tg-prose hr { border: 0; height: 0; border-top: 2px dashed var(--line); margin: 2em 0; }
+.tg-prose .notes { font-size: .9rem; color: var(--ink-muted); }
+.tg-prose h2 { font-size: 2rem; }
+
+
+/* Channel emotes: decorative (alt=""), max one per page */
+.tg-emote{display:block;height:auto;pointer-events:none;user-select:none}
+.tg-tile:has(> .tg-emote--peek){position:relative;overflow:hidden}
+.tg-emote--peek{position:absolute;right:var(--space-3,40px);bottom:0;width:var(--emote-size,170px);transform:translateY(8%);transition:transform .3s ease}
+.tg-tile:hover > .tg-emote--peek{transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.tg-emote--peek{transition:none}}
+@media (max-width:760px){.tg-emote--peek{--emote-size:96px;right:16px}}
+.tg-toast{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:12px 0 0;padding:6px 14px 6px 6px;border-radius:var(--radius-pill,999px);background:var(--ink,#111);color:#fff;font-weight:700;font-size:.9rem}
+.tg-toast .tg-emote{width:32px}
+
+/* Logo: exact paths from the brand SVG, coloured by tokens */
+.tg-logo { width: 160px; height: 60px; display: block; flex: none; }
+.tg-logo .g1 { fill: var(--ink); }
+.tg-logo .g2 { fill: var(--on-accent); }
+.tg-logo .g3 { fill: var(--accent); }
+/* On dark grounds the wordmark goes white */
+.tg-logo--on-dark .g1 { fill: #fff; }
+/* Reverse lockup for accent grounds: the splat takes on-accent, "13th" is knocked out in the accent */
+.tg-logo--reverse .g3 { fill: var(--on-accent); }
+.tg-logo--reverse .g2 { fill: var(--accent); }
