@@ -28,6 +28,8 @@ jobs:
         env:
           PUBLIC_CLOUD_API_KEY: ${{ secrets.PUBLIC_CLOUD_API_KEY }}
           PUBLIC_CLOUD_URL: ${{ secrets.PUBLIC_CLOUD_URL }}
+          # Preview build: keep it out of search results. LAUNCH CHECKLIST: remove this line.
+          PUBLIC_NOINDEX: 'true'
 
   deploy:
     needs: build
