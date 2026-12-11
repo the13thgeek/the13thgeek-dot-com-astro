@@ -1,6 +1,10 @@
 // Site-wide settings in one place, so header, footer and SEO never disagree.
 // LAUNCH CHECKLIST: confirm ownerName and the version before going live.
 
+// Split so the address isn't sitting in the HTML for scrapers; joined by a small script in BaseLayout.
+// Exported on its own so that script bundles only these two strings, not the whole site object.
+export const email = { user: 'hello', domain: 'the13thgeek.com' };
+
 export const site = {
   url: 'https://the13thgeek.com',
   handle: '@the13thgeek',
@@ -8,8 +12,7 @@ export const site = {
   role: 'Full-stack developer & designer',
   tagline: 'Full-stack developer & designer in Toronto. Streams on Twitch, writes Field Notes, still afraid of blue shells.',
   since: 2011,
-  // Split so the address isn't sitting in the HTML for scrapers; joined by a small script.
-  email: { user: 'hello', domain: 'the13thgeek.com' },
+  email,
 };
 
 // Main navigation. `hue` is each section's colour dot; `theme` matches data-theme on <body>.

@@ -81,8 +81,8 @@ const image = new URL(ogImage, siteURL + '/').toString();
 
   <script>
     // Join split email addresses (data-email) so the address isn't plain text in the HTML.
-    import { site } from '../config/site';
-    const address = `${site.email.user}@${site.email.domain}`;
+    import { email } from '../config/site';
+    const address = `${email.user}@${email.domain}`;
     document.querySelectorAll<HTMLAnchorElement>('[data-email]').forEach((a) => {
       a.href = `mailto:${address}`;
     });
