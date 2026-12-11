@@ -23,7 +23,8 @@ const {
 	path = "/"
 }: LayoutProps = Astro.props;
 
-const siteURL = (import.meta.env.VITE_SITE_URL || Astro.site || 'https://the13thgeek.com').replace(/\/$/, '');
+// Astro.site is a URL object, not a string, so convert it before calling .replace()
+const siteURL = String(import.meta.env.VITE_SITE_URL || Astro.site || 'https://the13thgeek.com').replace(/\/$/, '');
 const canonicalURL = siteURL + path;
 ---
 <!DOCTYPE html>
