@@ -52,3 +52,7 @@ button { font: inherit; cursor: pointer; }
     transition-duration: .01ms !important;
   }
 }
+
+// Type utilities from the design system: style any element as a card heading or small meta line
+.h3 { font-family: var(--font-sans); font-size: 1.618rem; line-height: 1.2; font-weight: 700; }
+.meta { font-family: var(--font-sans); font-size: .8rem; line-height: 1.4; font-weight: 500; }

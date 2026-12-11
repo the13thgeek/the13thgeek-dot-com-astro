@@ -1,76 +1,144 @@
 ---
-import GlobalLayout from '../layouts/GlobalLayout.astro';
-import SectionHomeAbout from '../components/SectionHomeAbout.astro';
-import SectionHero from '../components/SectionHero.astro';
-import SectionHero2 from '../components/SectionHero2.astro';
-import SectionContainer from '../components/SectionContainer.astro';
-import ProjectsGrid from '../components/ProjectsGrid.tsx';
-import SectionHomeBlog from '../components/SectionHomeBlog.astro';
-import SectionHomeGaming from '../components/SectionHomeGaming.astro';
-import ProjectsList from '../components/ProjectsList.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ConnectCard from '../components/ConnectCard.astro';
+// Home: bento mosaic. Sections are numbered 01-05 (01 is the hero).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Bento from '../components/ds/Bento.astro';
+import Section from '../components/ds/Section.astro';
+import Tag from '../components/ds/Tag.astro';
+import Button from '../components/ds/Button.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import projects from '../data/projects.json';
+import { getLatestFieldNotes, formatDate } from '../lib/fieldNotes';
 
+// Featured projects on Home: one big case-study card, two small row cards
+const byId = (id: string) => projects.find((p) => p.id === id)!;
+const homeProjects = {
+  lead: { ...byId('themainframe'), tag: 'Case study', blurb: 'A loyalty and progression platform for my Twitch community.' },
+  side: [
+    { ...byId('pmc-planner'), blurb: 'Schedules for Power Morphicon' },
+    { ...byId('the13thgeek'), blurb: 'This site, v2 in Astro' },
+  ],
+};
 
+// Latest Field Notes: newest as a big photo tile, the next two as cards with a 2-line excerpt
+const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
 ---
+<BaseLayout
+  title="the13thgeek™"
+  description="Full-stack developer and designer building cohesive, accessible web experiences. Also a variety streamer."
+  theme="home">
 
-<GlobalLayout 
-	title="the13thgeek&trade;" 
-	path="/" 
-	section="home"
-	description="Welcome to the personal website of the13thgeek, a developer and tech enthusiast."
-	keywords="the13thgeek, astro, blog, developer, software engineer, tech">
-	
-    <SectionHero2 />
+  <div class="tg-container">
+    <HomeHero />
 
-    <SectionContainer ctaText='More projects' ctaHref='/projects/'>
-		<SectionHeading sectionNumber={2} headingType='h2' slot="heading">Projects</SectionHeading>
-			<!-- <ProjectsGrid /> -->
-			<!-- <ProjectsGrid client:load /> -->
-			 <ProjectsList></ProjectsList>
-    </SectionContainer>
+    <Section num={2} title="Projects" more={{ href: '/projects/', label: 'more projects' }}>
+      <Bento rowHeight="96px">
+        <a class="tg-card home-lead s-7 r-4" href={`/projects/${homeProjects.lead.id}/`} style="--accent:var(--cyan)">
+          <div class="tg-card__media home-lead__media" style={`background-image:url(/assets/home/${homeProjects.lead.img})`}></div>
+          <div class="tg-card__body home-lead__body">
+            <Tag>{homeProjects.lead.tag}</Tag>
+            <h3 class="tg-card__title">{homeProjects.lead.title}</h3>
+            <p>{homeProjects.lead.blurb}</p>
+          </div>
+        </a>
+        {homeProjects.side.map((p) => (
+          <a class="tg-card tg-card--row s-5 r-2" href={`/projects/${p.id}/`}>
+            <div class="tg-card__media" style={`background-image:url(/assets/home/${p.img})`}></div>
+            <div class="tg-card__body">
+              <h3 class="tg-card__title home-small-title">{p.title}</h3>
+              <p class="meta">{p.blurb}</p>
+            </div>
+          </a>
+        ))}
+      </Bento>
+    </Section>
 
-	<!-- <SectionContainer noTopMargin sectionTitle="Field Notes" sectionNumber="3" className="blog">
-		<SectionHomeBlog />
-	</SectionContainer> -->
+    <Section num={3} title="Field Notes" more={{ href: '/field-notes/', label: 'more entries' }} class="home-tight">
+      <Bento rowHeight="96px">
+        {leadNote && (
+          <a class="tg-tile tg-tile--media s-6 r-3 home-note-lead" href={`/field-notes/${leadNote.id}/`}
+            style={leadNote.data.featuredImage ? `background-image:url(${leadNote.data.featuredImage})` : undefined}>
+            <div class="tg-tile__body">
+              {leadNote.data.categories[0] && <Tag>{leadNote.data.categories[0]}</Tag>}
+              <h3 class="h3">{leadNote.data.title}</h3>
+              <time class="meta" datetime={leadNote.data.pubDate.toISOString()}>{formatDate(leadNote.data.pubDate, 'medium')}</time>
+            </div>
+          </a>
+        )}
+        {otherNotes.map((note) => (
+          <a class="tg-card s-3 r-3 home-note" href={`/field-notes/${note.id}/`}>
+            <div class="tg-card__media home-note__media"
+              style={note.data.featuredImage ? `background-image:url(${note.data.featuredImage})` : undefined}></div>
+            <div class="tg-card__body home-note__body">
+              {note.data.categories[0] && <Tag>{note.data.categories[0]}</Tag>}
+              <h3 class="tg-card__title home-small-title">{note.data.title}</h3>
+              {note.data.excerpt && <p class="home-note__excerpt">{note.data.excerpt}</p>}
+              <time class="tg-card__meta home-note__date" datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate, 'medium')}</time>
+            </div>
+          </a>
+        ))}
+      </Bento>
+    </Section>
 
-	<SectionContainer noTopMargin className="blog" ctaText='More entries' ctaHref='/field-notes/'>
-		<SectionHeading sectionNumber={3} headingType='h2' slot="heading">Field Notes</SectionHeading>
-		<SectionHomeBlog count={3} showExcerpt={true} showTags={true} />
-	</SectionContainer>
+    <!-- Offline state of the Twitch section. The live state (snapshot + "Join the stream")
+         becomes a React island when the Twitch page is rebuilt; keep these spans so nothing jumps. -->
+    <Section num={4} title="Twitch" more={{ href: '/twitch/', label: 'more on Twitch' }} class="home-tight">
+      <Bento rowHeight="96px">
+        <div class="tg-tile tg-tile--media s-8 r-3" role="img" aria-label="A collage of games I often stream"
+          style="background-image:url(/assets/home/gaming-default.jpg)"></div>
+        <a class="tg-tile tg-tile--accent s-4 r-3 home-play" href="/twitch/">
+          <div>
+            <h3 class="h3">Let's Play!</h3>
+            <p>Do you like co-op, horror, building and rhythm games and enjoy watching someone be so bad at them? Come by my channel and hang out!</p>
+          </div>
+          <span class="tg-btn tg-btn--secondary home-play__btn">Channel info <span aria-hidden="true">&rarr;</span></span>
+        </a>
+      </Bento>
+    </Section>
 
-	<SectionContainer className="gaming">
-		<SectionHeading sectionNumber={4} headingType='h2' slot="heading">Gaming</SectionHeading>
-		<SectionHomeGaming />
-	</SectionContainer>
+    <Section num={5} title="Let's Connect">
+      <div class="tg-tile tg-tile--accent tg-connect">
+        <img class="tg-emote tg-emote--peek" src="/assets/global/emotes/emote-hi.png" alt="" width="150" height="150" loading="lazy" />
+        <div class="tg-connect__main">
+          <p class="h3">hello@the13thgeek.com</p>
+          <div class="tg-connect__actions">
+            <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
+            <!-- Résumé (PDF) button goes here once the file is in public/ -->
+          </div>
+        </div>
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
 
-	<SectionContainer className="connect">
-		<ConnectCard sectionNumber={5} />
-	</SectionContainer>
-	
-</GlobalLayout>
+<style lang="scss">
+  :global(.tg-section.home-tight) { padding-top: 0; }
+  .home-small-title { font-size: 1.2rem; margin: 0; }
 
-<!-- <style lang="scss">
+  .home-lead__media { aspect-ratio: auto; flex: 1; }
+  .home-lead__body { flex: 0; }
+  .home-lead__body :global(.tg-tag) { align-self: start; }
 
-/*
-.bento {
-	display: grid;
-	grid-template-columns: 1fr 3fr;
-	grid-auto-rows: minmax(100px, auto);
-	gap: 1rem;
-	list-style: none;
-	margin: 0;
-	padding: 0;
+  .home-note-lead { text-decoration: none; }
+  .home-note__media { aspect-ratio: auto; flex: 0 0 38%; }
+  .home-note__body { gap: 6px; }
+  .home-note__body :global(.tg-tag) { align-self: start; }
+  .home-note__excerpt {
+    margin: 0; font-size: .92rem; line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .home-note__date { margin: auto 0 0; }
 
-	li {
-		background: #eee;
-    padding: 1rem;
-    border-radius: 0.5rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-	}
-} */
+  .home-play { text-decoration: none; justify-content: space-between; }
+  .home-play p { margin-top: 8px; }
+  .home-play__btn { align-self: start; color: var(--on-accent); border-color: var(--on-accent); }
 
-</style> -->
+  .tg-connect { min-height: 0; }
+
+  // Phones: let tiles size to their content instead of fixed bento rows
+  @media (max-width: 47.99rem) {
+    :global(.tg-bento) { grid-auto-rows: auto !important; }
+    .home-lead__media, .home-note__media { aspect-ratio: 16 / 9; flex: none; }
+    .home-note-lead { min-height: 280px; }
+    .tg-tile--media[role="img"] { aspect-ratio: 16 / 9; }
+  }
+</style>

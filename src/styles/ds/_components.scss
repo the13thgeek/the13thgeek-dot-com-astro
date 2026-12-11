@@ -194,3 +194,12 @@ a.tg-ticket__half:hover { background: var(--light); }
 /* Reverse lockup for accent grounds: the splat takes on-accent, "13th" is knocked out in the accent */
 .tg-logo--reverse .g3 { fill: var(--on-accent); }
 .tg-logo--reverse .g2 { fill: var(--accent); }
+
+// Phones: section "more" link drops under the heading instead of squeezing it;
+// long email addresses wrap; the peeking emote shrinks so it clears the buttons
+@media (max-width: 47.99rem) {
+  .tg-section__head { flex-wrap: wrap; gap: 8px 16px; }
+  .tg-connect .h3 { font-size: 1.25rem; overflow-wrap: anywhere; }
+  .tg-connect { padding-bottom: calc(var(--space-2) + 90px); }
+  .tg-emote--peek { --emote-size: 110px; right: var(--space-2); }
+}
