@@ -1,0 +1,63 @@
+---
+// Global header. Desktop: logo + nav row. Phones: logo + "Menu" pill that opens a full-screen sheet
+// with the same links, the current page marked, and direct actions (Email me, Résumé) at the bottom.
+// Add data-live to .tg-header (e.g. from the OnAir island) to show the red live dot and "Live" pill.
+import Logo from './Logo.astro';
+import Button from './Button.astro';
+import { nav } from '../../config/site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
+---
+<header class="tg-header tg-container" data-header>
+  <div class="tg-header__bar">
+    <a class="tg-header__logo" href="/"><Logo label="the13thgeek, home" /></a>
+
+    <button class="tg-header__menu" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-open>
+      <span class="tg-header__dot" aria-hidden="true"></span>
+      Menu
+      <span class="tg-sr" data-live-sr hidden>(live on Twitch now)</span>
+    </button>
+
+    <nav class="tg-nav" id="site-nav" aria-label="Main">
+      <div class="tg-nav__head">
+        <a href="/" class="tg-header__logo"><Logo label="the13thgeek, home" /></a>
+        <button class="tg-header__menu" type="button" data-menu-close>Close</button>
+      </div>
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} style={`--hue:${item.hue}`} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+              {item.theme === 'twitch' && <span class="tg-nav__live">Live</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="tg-nav__actions">
+        <Button href="#" icon="email" data-email>Email me</Button>
+        <!-- Résumé button goes here once the PDF is in public/ -->
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile menu: open/close, Escape to close, focus moves into the sheet and back.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const openBtn = header?.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = header?.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  function setOpen(open: boolean) {
+    if (!header || !openBtn) return;
+    header.toggleAttribute('data-open', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    (open ? closeBtn : openBtn)?.focus();
+  }
+
+  openBtn?.addEventListener('click', () => setOpen(true));
+  closeBtn?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header?.hasAttribute('data-open')) setOpen(false);
+  });
+</script>

@@ -1,0 +1,41 @@
+---
+// One button component for links and actions.
+// Icon rule: a leading icon says what you get (brand logo, download arrow);
+// a trailing arrow says where you go (→ internal, ↗ external, which also adds sr-only "opens in a new tab").
+import Icon from '../Icon.astro';
+
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost' | 'icon';
+  icon?: string;          // sprite id for a leading icon
+  external?: boolean;     // opens in a new tab, shows ↗
+  arrow?: boolean;        // internal link, shows →
+  download?: boolean | string;
+  label?: string;         // required for variant="icon" (the accessible name)
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: any;
+}
+
+const {
+  href, variant = 'primary', icon, external = false, arrow = false, download,
+  label, type = 'button', class: className, ...rest
+} = Astro.props;
+
+const classes = ['tg-btn', `tg-btn--${variant}`, className];
+const linkAttrs = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+{href ? (
+  <a href={href} class:list={classes} aria-label={variant === 'icon' ? label : undefined} download={download} {...linkAttrs} {...rest}>
+    {icon && <Icon id={icon} width="20" height="20" decorative />}
+    {variant !== 'icon' && <slot />}
+    {external && variant !== 'icon' && <span aria-hidden="true">&#8599;</span>}
+    {external && <span class="tg-sr">(opens in a new tab)</span>}
+    {arrow && !external && <span aria-hidden="true">&rarr;</span>}
+  </a>
+) : (
+  <button type={type} class:list={classes} aria-label={variant === 'icon' ? label : undefined} {...rest}>
+    {icon && <Icon id={icon} width="20" height="20" decorative />}
+    {variant !== 'icon' && <slot />}
+  </button>
+)}

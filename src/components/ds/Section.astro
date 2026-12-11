@@ -1,0 +1,20 @@
+---
+// A page section: numbered heading, optional "more" link, then content.
+import SectionHeading from './SectionHeading.astro';
+interface Props {
+  num?: number;
+  title: string;
+  srText?: string;
+  more?: { href: string; label: string };
+  id?: string;
+  class?: string;
+}
+const { num, title, srText, more, id, class: className } = Astro.props;
+---
+<section class:list={['tg-section', className]} id={id}>
+  <div class="tg-section__head">
+    <SectionHeading num={num} srText={srText}>{title}</SectionHeading>
+    {more && <a class="tg-more" href={more.href}>{more.label}</a>}
+  </div>
+  <slot />
+</section>

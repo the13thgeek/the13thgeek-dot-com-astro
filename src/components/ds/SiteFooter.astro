@@ -1,0 +1,45 @@
+---
+// Global footer: logo + short bio, section links, socials ("Elsewhere"), back to top, legal line.
+import Logo from './Logo.astro';
+import Icon from '../Icon.astro';
+import { site, nav, socials } from '../../config/site';
+
+const version = import.meta.env.PUBLIC_SITE_VERSION ?? import.meta.env.VITE_SITE_VERSION ?? '2.0.0';
+const year = new Date().getFullYear();
+---
+<footer class="tg-footer">
+  <div class="tg-footer__inner">
+    <div>
+      <Logo tone="on-dark" />
+      <p class="tg-footer__tag">{site.tagline}</p>
+    </div>
+
+    <nav class="tg-footer__nav" aria-label="Footer">
+      <p class="tg-footer__label">Explore</p>
+      <ul>
+        {nav.map((item) => <li><a href={item.href} style={`--hue:${item.hue}`}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <p class="tg-footer__label">Elsewhere</p>
+      <ul class="tg-footer__socials">
+        {socials.map((s) => (
+          <li>
+            <a class="tg-btn tg-btn--icon" href={s.href}
+               {...(s.internal ? {} : { target: '_blank', rel: 'noopener noreferrer me' })}
+               aria-label={s.internal ? s.label : `${s.label} (opens in a new tab)`}>
+              <Icon id={s.icon} width="20" height="20" decorative />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="tg-footer__top" href="#top"><span aria-hidden="true">&uarr;</span>Back to top</a>
+    </div>
+  </div>
+
+  <div class="tg-footer__legal">
+    <span>&copy; {site.since}&ndash;{year} {site.ownerName} // {site.handle} &middot; Built with Astro &middot; <a href="/accessibility">Accessibility</a></span>
+    <span class="tg-footer__ver">v{version}</span>
+  </div>
+</footer>

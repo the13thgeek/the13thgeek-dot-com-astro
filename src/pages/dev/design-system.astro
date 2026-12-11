@@ -1,0 +1,91 @@
+---
+// Living reference for the new design system while we rebuild. Not linked anywhere, noindex.
+// Switch the theme with ?theme=profile (or projects, field-notes, twitch) to check every section colour.
+// Delete this page (or keep it out of the build) before launch.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Bento from '../../components/ds/Bento.astro';
+import Tile from '../../components/ds/Tile.astro';
+import Section from '../../components/ds/Section.astro';
+import SectionHeading from '../../components/ds/SectionHeading.astro';
+import Button from '../../components/ds/Button.astro';
+import Tag from '../../components/ds/Tag.astro';
+import Logo from '../../components/ds/Logo.astro';
+import { nav } from '../../config/site';
+
+const swatches = ['gold', 'red', 'cyan', 'green', 'violet'];
+const roles = ['accent', 'deep', 'light', 'ink', 'surface', 'chrome'];
+---
+<BaseLayout title="Design system" theme="home" noindex>
+  <div class="tg-container">
+    <div class="tg-hero" style="margin-top:var(--space-1)">
+      <h1 class="tg-hero__title"><span class="tg-heading__num" aria-hidden="true">01</span><span>Design system</span></h1>
+      <p class="tg-hero__sub">Tokens and components for the rebuild</p>
+    </div>
+
+    <p style="margin-top:var(--space-1)">Preview a section colour:
+      {nav.map((n) => <> <a href={`?theme=${n.theme}`} data-theme-link={n.theme}>{n.label}</a></>)}
+    </p>
+
+    <Section num={2} title="Colour">
+      <Bento rowHeight="auto">
+        {swatches.map((c) => (
+          <Tile span={2} style={`background:var(--${c});color:${c === 'gold' || c === 'cyan' ? '#212121' : '#fff'};min-height:110px`}>
+            <b>{c}</b>
+          </Tile>
+        ))}
+        <Tile span={2} variant="chrome"><b>chrome</b></Tile>
+        {roles.map((r) => (
+          <Tile span={2} style={`background:var(--${r});color:${['deep','ink','chrome'].includes(r) ? '#fff' : 'var(--ink)'};min-height:90px;border:1px solid var(--line)`}>
+            <span class="tg-tile__label">--{r}</span>
+          </Tile>
+        ))}
+      </Bento>
+    </Section>
+
+    <Section num={3} title="Tiles and bento" more={{ href: '#', label: 'more link' }}>
+      <Bento>
+        <Tile span={7} rows={3} variant="accent"><h3 class="h3">Accent tile</h3><p>Section colour with on-accent text.</p><div><Button variant="secondary" href="#" arrow>Secondary</Button></div></Tile>
+        <Tile span={5} rows={3} variant="media" image="/assets/global/seo-card-main.jpg"><Tag>Media</Tag><h3 class="h3">Media tile</h3><span class="meta">With a scrim for contrast</span></Tile>
+        <Tile span={4} rows={2}><span class="tg-tile__label">Surface</span><p>The default tile.</p></Tile>
+        <Tile span={4} rows={2} variant="light"><span class="tg-tile__label">Light</span><p>Soft section tint.</p></Tile>
+        <Tile span={4} rows={2} variant="deep"><span class="tg-tile__label">Deep</span><span class="tg-tile__stat">42</span></Tile>
+      </Bento>
+    </Section>
+
+    <Section num={4} title="Buttons and tags">
+      <Bento rowHeight="auto">
+        <Tile span={12}>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <Button href="#" arrow>Primary</Button>
+            <Button href="#" variant="secondary" external>External</Button>
+            <Button href="#" variant="ghost" arrow>Ghost</Button>
+            <Button href="#" variant="secondary" icon="github" external>GitHub</Button>
+            <Button href="#" variant="icon" icon="twitch" label="Twitch" external />
+          </div>
+          <ul class="tg-tags" style="margin-top:var(--space-1)">
+            <Tag as="li">Default</Tag><Tag as="li" variant="outline">Outline</Tag><Tag as="li" variant="live">Live</Tag>
+          </ul>
+        </Tile>
+      </Bento>
+    </Section>
+
+    <Section num={5} title="Headings and logo">
+      <Bento rowHeight="auto">
+        <Tile span={6}>
+          <SectionHeading num={6} styled>Styled h2</SectionHeading>
+          <SectionHeading num="07" level={3} styled={false}>Unstyled h3</SectionHeading>
+          <SectionHeading num={8} srText="Work, tech">work("tech")</SectionHeading>
+        </Tile>
+        <Tile span={2} style="align-items:center;justify-content:center"><Logo /></Tile>
+        <Tile span={2} variant="chrome" style="align-items:center;justify-content:center"><Logo tone="on-dark" /></Tile>
+        <Tile span={2} variant="accent" style="align-items:center;justify-content:center"><Logo tone="reverse" /></Tile>
+      </Bento>
+    </Section>
+  </div>
+
+  <script>
+    // Preview helper: ?theme=twitch recolours the page and marks the link.
+    const t = new URLSearchParams(location.search).get('theme');
+    if (t) document.body.dataset.theme = t;
+  </script>
+</BaseLayout>
