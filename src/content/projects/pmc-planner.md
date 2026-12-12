@@ -81,7 +81,7 @@ caseStudy:
           - { name: GitHub Pages, note: One searchable table }
       - label: "Since Sep 2024: v2"
         steps:
-          - { name: Schedule updates, note: "Official site, and later PMC staff" }
+          - { name: Schedule updates, note: "Official site, then a direct line from PMC" }
           - { name: Sanity Studio, note: "Guests, panels, photo ops, by year", hub: true }
           - { name: React app, note: "Fetches on load, no redeploy" }
           - { name: Attendees, note: "On their phones, on the floor" }
@@ -121,7 +121,7 @@ caseStudy:
 
 ### A schedule you couldn't search
 
-Power Morphicon is the big Power Rangers and tokusatsu convention, every two years in Pasadena. The official site was kept up to date, but the schedule itself was a column of JPEG images, one per room and day, and the photo ops lived in an embedded PDF viewer that didn't always load on phones.
+Power Morphicon is the big Power Rangers and tokusatsu convention, every two years in Pasadena, and I've been going since 2018. The official site was kept up to date, but the schedule itself was a column of JPEG images, one per room and day, and the photo ops lived in an embedded PDF viewer that didn't always load on phones.
 
 That meant pinch, zoom and pan across a dozen images to answer "when is that panel?". Font sizes changed from table to table, find-on-page couldn't see any of it, and a screen reader got nothing at all. Everyone in my group chat had the same complaint.
 
@@ -158,7 +158,7 @@ I relaunched in June 2026 with the confirmed guests and filled in panels and pho
 
 ### Convention weekend
 
-Schedules move a lot in the last week. PMC staff reached out, and we coordinated on schedule changes so the Planner stayed accurate. I pushed updates every day from Day Zero to the wrap-up, and some schedule changes reached the Planner before the official site.
+Schedules move a lot in the last week. Power Morphicon reached out and offered me a direct line for schedule info, and we coordinated so the Planner stayed accurate. I couldn't make it to PMC 2026 myself, so I ran the whole weekend from Toronto: updates every day from Day Zero to the wrap-up, and some schedule changes reached the Planner before the official site.
 
 It mattered on the floor, too. One attendee told me the Planner was the only way they found out about a Lightspeed Rescue group photo op, because it wasn't listed on the official site.
 
