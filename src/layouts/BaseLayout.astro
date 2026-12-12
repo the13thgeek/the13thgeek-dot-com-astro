@@ -57,14 +57,16 @@ const image = new URL(ogImage, siteURL + '/').toString();
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Noto+Sans+JP:wght@400;700&family=Raleway:ital,wght@0,300..800;1,400&display=swap" />
 
-  <!-- Old site used hash URLs (/#/about). Send those to the real paths before anything renders. -->
+  <!-- Old site used hash URLs (/#/about, /#/field-notes/hello-world). The part after # never reaches
+       the server, so GitHub Pages can't redirect it: this runs first in the browser and swaps the URL
+       (location.replace keeps the old one out of the Back history). Post slugs are unchanged from v1. -->
   <script is:inline>
     (function () {
       var h = location.hash;
       if (h.indexOf('#/') !== 0) return;
       var p = h.slice(1).replace(/\/$/, '') || '/';
       if (p === '/about') p = '/profile';
-      location.replace(p);
+      location.replace(p === '/' ? '/' : p + '/'); // trailing slash = the final address, no extra hop
     })();
   </script>
 
