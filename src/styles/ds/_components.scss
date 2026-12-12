@@ -44,6 +44,12 @@
 .tg-hero--home .tg-hero__title { --num: .5; font-size: 3.5rem; }
 .tg-hero--home .tg-hero__title em { font-style: normal; color: var(--accent); }
 .tg-hero--home .tg-hero__sub { padding-left: 0; font-size: 1.618rem; }
+/* Gradient text (carried over from v1's textgradient mixin): accent to the theme's light tint.
+   The text itself is made transparent so the gradient behind it shows through the letter shapes.
+   In Windows high-contrast mode (forced-colors) backgrounds are dropped, so fall back to normal text. */
+.tg-text-gradient { background: linear-gradient(90deg, var(--accent), var(--light)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (forced-colors: active) { .tg-text-gradient { background: none; -webkit-text-fill-color: currentColor; } }
+.tg-hero__sub .tg-text-gradient { font-weight: 600; }
 /* Home hero: every line of text starts on one left edge. The 01 hangs outside that edge like a tab:
    the title drops the two-column grid, and the number is taken out of the flow (position: absolute) and
    parked just left of the title (right: 100%), inside the card's padding. */
