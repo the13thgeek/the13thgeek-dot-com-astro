@@ -243,6 +243,14 @@ const irlTabs = [
   .pf-col { display: flex; flex-direction: column; gap: 16px; }
   .pf-tags { margin-top: 8px; }
 
+  // Tablet: two columns instead of three. The cards flow top-to-bottom like a newspaper
+  // (CSS columns), and `display: contents` lets the six cards ignore their three wrappers.
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .pf-bg { display: block; columns: 2; column-gap: var(--space-1); }
+    .pf-col { display: contents; }
+    .pf-col > :global(*) { break-inside: avoid; margin-bottom: var(--space-1); }
+  }
+
   .pf-irl-photo { min-height: 480px; background-position: 80% 50%; }
   .pf-irl { gap: 14px; padding: var(--space-3); }
   .pf-tabs { display: flex; gap: 6px; background: var(--surface-sunken); padding: 4px; border-radius: var(--radius-pill); align-self: flex-start; }
