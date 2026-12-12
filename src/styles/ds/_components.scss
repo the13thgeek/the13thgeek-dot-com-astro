@@ -139,6 +139,8 @@
 .tg-ticket::after { content: ""; position: absolute; left: 50%; top: calc(var(--notch) + 8px); bottom: calc(var(--notch) + 8px); border-left: 2px dashed var(--line); }
 .tg-ticket__half { display: flex; flex-direction: column; gap: 6px; padding: var(--space-2) var(--space-3); color: var(--ink); text-decoration: none; transition: background .2s; }
 a.tg-ticket__half:hover { background: var(--light); }
+// The ticket's notch mask clips anything drawn outside it, so the focus ring is drawn inside each half
+a.tg-ticket__half:focus-visible { outline-offset: -6px; border-radius: var(--radius-lg); background: var(--light); }
 .tg-ticket__half--next { text-align: right; align-items: flex-end; }
 .tg-ticket__dir { font: 700 .9rem/1 var(--font-sans); color: var(--deep); }
 .tg-ticket__title { font-size: 1.25rem; font-weight: 700; line-height: 1.2; }

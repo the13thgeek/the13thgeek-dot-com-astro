@@ -19,6 +19,12 @@ button { font: inherit; cursor: pointer; }
 
 // One visible focus style everywhere
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+// <main> has tabindex="-1" only so the skip link can move focus to it; it never needs a ring
+// (Chrome can also focus it on PgUp/PgDn or a click, which drew a stray black line)
+main[tabindex="-1"]:focus { outline: none; }
+// On dark surfaces the ring turns white so it stays visible
+.tg-footer :focus-visible, .tg-footer .tg-btn:focus-visible,
+.tg-band--deep :focus-visible, .tg-band--chrome :focus-visible { outline-color: #fff; }
 
 // Page container
 .tg-container {
