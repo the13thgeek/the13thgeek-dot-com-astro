@@ -1,0 +1,165 @@
+---
+// Accessibility statement, as in the DS card LayoutA11y. Home colours (like the 404), linked from the
+// footer's legal line rather than the main nav. Copy is a draft: the [bracketed] bits are placeholders
+// to fill in at launch (see the launch checklist).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ds/Section.astro';
+import Button from '../components/ds/Button.astro';
+
+// Fill these in at launch. Kept up here so they're easy to find.
+const LAST_REVIEWED = '[Launch date]';
+const REPLY_TIME = '[X business days]';
+
+// A small shape for the "What I've built in" tiles. The page loops over this list instead of
+// repeating the same tile markup six times.
+interface Feature {
+  title: string;
+  body: string;
+}
+
+const features: Feature[] = [
+  { title: 'Colour & contrast', body: 'Text meets at least 4.5:1 against its background. I darkened the site red to get there. Colour is never the only way something is marked.' },
+  { title: 'Motion', body: 'Animations switch off when your device asks for reduced motion. Video loops and the live feed have their own pause buttons.' },
+  { title: 'Keyboard & focus', body: 'Everything works with a keyboard, in a sensible order, with a visible focus ring. Buttons and links are at least 44px tall.' },
+  { title: 'Screen readers', body: 'Pages use real headings, landmarks and lists. Decorative pieces like the section counters are hidden, and icon buttons have text labels.' },
+  { title: 'Images & media', body: 'Images that carry meaning have alt text. Text over photos sits on a scrim so it stays readable.' },
+  { title: 'Language & reading', body: 'Pages declare their language, and language options use names, not flags. Copy is kept plain, and text can grow to 200% without breaking the layout.' },
+];
+
+// Known gaps: [bold lead, the rest]. A tuple type: always exactly two strings, in that order.
+const gaps: [string, string][] = [
+  ['Older Field Notes.', 'Some posts from before v2 are missing alt text or captions. I\'m working back through them.'],
+  ['Live snapshots.', 'Stream snapshots get a general description ("live snapshot, taken 5 minutes ago"), not what\'s on screen.'],
+  ['Pixel font.', 'Doto is hard to read, so I only use it for short labels, numbers and decoration, and pair it with plain text where it matters.'],
+];
+
+const byHand = [
+  'Keyboard only, no mouse',
+  'Screen readers: NVDA on Windows and VoiceOver on macOS and iOS',
+  'Zoom to 200% and a 320px-wide screen',
+  'Reduced motion and high-contrast settings on',
+];
+const withTools = [
+  'axe DevTools and WAVE on every page template',
+  'Lighthouse accessibility audits before each release',
+  'Contrast checks on every colour token',
+];
+---
+<BaseLayout
+  title="Accessibility"
+  description="How the13thgeek.com is built to be usable by more people, what's still missing, and how to report a problem."
+  theme="home">
+
+  <div class="tg-container">
+    <div class="tg-hero">
+      <h1 class="tg-hero__title"><span class="tg-heading__num" aria-hidden="true">01</span>Accessibility</h1>
+      <p class="tg-hero__sub">Building a site more people can use</p>
+    </div>
+
+    <div class="tg-bento a11y-top">
+      <div class="tg-tile tg-tile--accent s-8 a11y-intro">
+        <p class="a11y-intro__lead">Accessibility is a big part of my work, and this site is where I practise it first. I aim to meet WCAG&nbsp;2.2 Level&nbsp;AA on every page. When I miss, I want to hear about it.</p>
+        <p>This statement covers the13thgeek.com. It doesn't cover Twitch, Discord or the other sites I link to.</p>
+      </div>
+      <div class="tg-tile tg-tile--light s-4 a11y-glance">
+        <h2 class="tg-tile__label">At a glance</h2>
+        <dl class="glance">
+          <dt>Standard</dt><dd>WCAG 2.2 AA</dd>
+          <dt>Status</dt><dd>Partially conformant</dd>
+          <dt>Last reviewed</dt><dd>{LAST_REVIEWED}</dd>
+        </dl>
+        <a class="tg-btn tg-btn--primary a11y-glance__btn" href="#report">Report a problem <span aria-hidden="true">&darr;</span></a>
+      </div>
+    </div>
+
+    <Section num={2} title="What I've built in">
+      <ul class="tg-bento a11y-list">
+        {features.map((f) => (
+          <li class="tg-tile s-4 a11y-card">
+            <h3 class="a11y-card__title">{f.title}</h3>
+            <p>{f.body}</p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+
+    <Section num={3} title="Known gaps" class="a11y-tight">
+      <div class="tg-bento a11y-auto">
+        <div class="tg-tile s-8 a11y-card">
+          <p>I'm a team of one, so some things are still in progress:</p>
+          <ul class="gaps">
+            {gaps.map(([lead, rest]) => <li><b>{lead}</b> {rest}</li>)}
+          </ul>
+        </div>
+        <div class="tg-tile tg-tile--light s-4 a11y-card">
+          <h3 class="a11y-card__title">Third-party content</h3>
+          <p>Twitch players, YouTube embeds and Discord widgets come from those services. I can't fix their controls, but I always link to the original so you can use the platform's own app or settings.</p>
+        </div>
+      </div>
+    </Section>
+
+    <Section num={4} title="How I test" class="a11y-tight">
+      <div class="tg-bento a11y-auto">
+        <div class="tg-tile s-6 a11y-card">
+          <h3 class="tg-tile__label">By hand</h3>
+          <ul class="tick">{byHand.map((t) => <li>{t}</li>)}</ul>
+        </div>
+        <div class="tg-tile s-6 a11y-card">
+          <h3 class="tg-tile__label">With tools</h3>
+          <ul class="tick">{withTools.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </Section>
+
+    <Section num={5} title="Found a problem?" id="report" class="a11y-tight">
+      <div class="tg-tile tg-tile--accent tg-connect">
+        <div class="tg-connect__main">
+          <h3 class="h3">Tell me what got in your way</h3>
+          <p class="a11y-report__text">Let me know the page, what happened, and what you were using (browser, device, assistive tech). I read every message and will reply within {REPLY_TIME}.</p>
+          <div class="tg-connect__actions">
+            <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
+          </div>
+        </div>
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .a11y-top { margin-top: var(--space-1); grid-auto-rows: auto; }
+  .a11y-list, .a11y-auto { grid-auto-rows: auto; }
+  .a11y-list { list-style: none; padding: 0; margin: 0; }
+  :global(.tg-section.a11y-tight) { padding-top: 0; }
+
+  .a11y-intro { gap: 14px; justify-content: center; padding: var(--space-3); }
+  .a11y-intro__lead { font-size: 1.35rem; font-weight: 600; }
+
+  .a11y-glance { gap: 14px; }
+  .a11y-glance h2 { margin: 0; }
+  .a11y-glance__btn { align-self: start; margin-top: auto; }
+  .glance { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; margin: 6px 0 0; }
+  .glance dt { font-weight: 700; font-size: .9rem; opacity: .8; }
+  .glance dd { margin: 0; font-weight: 700; }
+
+  .a11y-card { gap: 10px; }
+  .a11y-card p, .a11y-intro p, .a11y-report__text { line-height: 1.6; margin: 0; }
+  .a11y-card__title { font-size: 1.25rem; margin: 0; }
+  .a11y-card h3.tg-tile__label { margin: 0; }
+
+  .gaps { margin: 0; padding-left: 1.2em; }
+  .gaps li { line-height: 1.6; margin-bottom: 8px; }
+  .gaps li:last-child { margin-bottom: 0; }
+
+  .tick { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .tick li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; line-height: 1.5; }
+  .tick li::before { content: ""; width: 8px; height: 8px; margin-top: .55em; border-radius: 50%; background: var(--accent); }
+
+  .tg-connect { min-height: 0; }
+  .a11y-report__text { max-width: 62ch; margin-top: 8px; }
+
+  @media (max-width: 47.99rem) {
+    .a11y-intro { padding: var(--space-2); }
+    .a11y-intro__lead { font-size: 1.15rem; }
+    .tg-connect { padding-bottom: var(--space-2); } /* no peeking emote here, so no extra room for one */
+  }
+</style>
