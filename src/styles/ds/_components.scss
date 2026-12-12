@@ -221,6 +221,7 @@ a.tg-ticket__half:focus-visible { outline-offset: -6px; border-radius: var(--rad
 // long email addresses wrap; the peeking emote shrinks so it clears the buttons
 @media (max-width: 47.99rem) {
   .tg-section__head { flex-wrap: wrap; gap: 8px 16px; }
+  .tg-heading { font-size: 2rem; max-width: 100%; } /* long titles wrap instead of pushing the page sideways */
   .tg-connect .h3 { font-size: 1.25rem; overflow-wrap: anywhere; }
   .tg-connect { padding-bottom: calc(var(--space-2) + 90px); }
   .tg-emote--peek { --emote-size: 110px; right: var(--space-2); }
@@ -228,6 +229,9 @@ a.tg-ticket__half:focus-visible { outline-offset: -6px; border-radius: var(--rad
 
 // Phones: page heroes shrink so the subtitle doesn't wrap one word per line
 @media (max-width: 47.99rem) {
-  .tg-hero:not(.tg-hero--home) .tg-hero__title { font-size: 2.75rem; }
+  .tg-hero:not(.tg-hero--home) { padding: var(--space-2); }
+  /* Scales with the screen (9vw), never below 2rem or above 2.75rem, so long one-word titles
+     like "Accessibility" still fit a 320px phone. hyphens is the last-resort safety net. */
+  .tg-hero:not(.tg-hero--home) .tg-hero__title { font-size: clamp(2rem, 9vw, 2.75rem); hyphens: auto; }
   .tg-hero:not(.tg-hero--home) .tg-hero__sub { font-size: 1.25rem; padding-left: 0; margin-top: 8px; }
 }
