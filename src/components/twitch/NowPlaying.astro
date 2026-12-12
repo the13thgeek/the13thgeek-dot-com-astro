@@ -1,5 +1,5 @@
 ---
-// 01 Now playing (offline hero): an Apple-style slideshow of the games in rotation.
+// 01 The lineup (offline hero; component keeps its NowPlaying name): an Apple-style slideshow of the games in rotation.
 // Data: src/data/nowplaying.json (only games with show_game: true). Swiper drives the slides;
 // the pill dots, counter and pause button are ours. Starts paused under prefers-reduced-motion.
 import games from '../../data/nowplaying.json';
@@ -19,9 +19,9 @@ const slides = (games as Game[]).filter((g) => g.show_game);
 const when = (s: string) => { const slot = parseSchedule(s); return slot ? { slot, label: shortLabel(slot) } : null; };
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
-<section class="np" id="now-playing" aria-roledescription="carousel" aria-label="Now playing">
+<section class="np" id="now-playing" aria-roledescription="carousel" aria-label="The lineup">
   <div class="np__head">
-    <h1 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">01</span><span class="tg-heading__text">Now playing</span></h1>
+    <h1 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">01</span><span class="tg-heading__text">The lineup</span></h1>
     <p class="np__counter" aria-hidden="true"><span data-np-current>01</span><small>/{pad(slides.length)}</small></p>
   </div>
 
