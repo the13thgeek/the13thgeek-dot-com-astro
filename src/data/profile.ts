@@ -6,12 +6,13 @@ export interface HistoryItem {
   role: string;
   place: string;
   years: string;
+  note?: string; // optional, e.g. what the company is called now
 }
 
 export const workTech: HistoryItem[] = [
   { org: 'YuJa Canada', role: 'Web Developer & Designer, UI & Modernization Lead (sole web developer)', place: 'Toronto, ON', years: '2025-NOW' },
-  { org: 'Online Business Systems', role: 'Software Developer, Digital Transformation & AMS', place: 'Toronto, ON', years: '2021-2024' },
-  { org: 'Artis REIT', role: 'Full-Stack Web Developer, Marketing & Creative', place: 'Winnipeg, MB', years: '2014-2021' },
+  { org: 'Online Business Systems', note: 'Now part of CGI', role: 'Software Developer, Digital Transformation & AMS', place: 'Toronto, ON', years: '2021-2024' },
+  { org: 'Artis REIT', note: 'Now RFA Financial', role: 'Full-Stack Web Developer, Marketing & Creative', place: 'Winnipeg, MB', years: '2014-2021' },
   { org: 'Web Wizards, Inc', role: 'Web Developer', place: 'Winnipeg, MB', years: '2011-2013' },
   { org: 'Tsukiden Global Solutions, Inc', role: 'Design Engineer II', place: 'Manila, PH', years: '2008-2011' },
 ];
