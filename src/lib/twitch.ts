@@ -93,9 +93,11 @@ export async function getClips(): Promise<Clip[]> {
   return (await cloudPost<Clip[]>('/twitch/live-clips')) ?? [];
 }
 
-export async function getRanking(): Promise<RankItem[]> {
-  if (mockMode()) return (await mock()).ranking;
-  return (await cloudPost<RankItem[]>('/mainframe/ranking', { rank_type: 'exp', items_to_show: 5 })) ?? [];
+/** Top 5 by EXP. [] = theCloud answered but nobody was active this past month; null = theCloud unreachable. */
+export async function getRanking(): Promise<RankItem[] | null> {
+  const m = mockMode();
+  if (m) return (await mock()).ranking;
+  return cloudPost<RankItem[]>('/mainframe/ranking', { rank_type: 'exp', items_to_show: 5 });
 }
 
 /** Minutes ago of each snapshot theCloud keeps. 0 is the current frame (the screen tile). */

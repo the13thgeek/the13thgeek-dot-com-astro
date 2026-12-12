@@ -64,13 +64,16 @@ function showLive(live: LiveStream) {
 
 // ---------- 02 theMainframe ranking ----------
 
-function showRanking(rows: RankItem[]) {
+function showRanking(rows: RankItem[] | null) {
   const list = $('[data-ranking]');
   if (!list) return;
-  if (!rows.length) {
+  // null: couldn't reach theCloud. []: it answered, but the ranking only counts viewers active in the past month
+  if (!rows?.length) {
     list.innerHTML = '';
     const note = $('[data-ranking-note]');
-    if (note) note.textContent = 'The leaderboard is taking a break. See it on theMainframe.';
+    if (note) note.textContent = rows
+      ? 'No operatives on the board yet this month. Chat on stream to get on it!'
+      : 'The leaderboard is taking a break. See it on theMainframe.';
     return;
   }
   list.innerHTML = rows.slice(0, 5).map((r, i) =>
