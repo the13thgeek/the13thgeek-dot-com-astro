@@ -172,8 +172,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     .np__slide { width: calc(100vw - 40px); aspect-ratio: 4 / 5; }
     .np__body { left: var(--space-2); right: var(--space-2); bottom: var(--space-2); }
     .np__slide::after { background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.1) 100%); }
-    .np__logo { max-width: 180px; max-height: 70px; margin-bottom: var(--space-0); } /* less on phones: 4:5 slides have little headroom */
+    .np__logo { max-width: 180px; max-height: 70px; }
     .np__title { font-size: 1.5rem; }
-    .np__body p { font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    /* No room for the description on phones: hide it visually, screen readers still get it */
+    .np__body p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 </style>
