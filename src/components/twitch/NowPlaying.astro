@@ -3,6 +3,7 @@
 // Data: src/data/nowplaying.json (only games with show_game: true). Swiper drives the slides;
 // the pill dots, counter and pause button are ours. Starts paused under prefers-reduced-motion.
 import games from '../../data/nowplaying.json';
+import { parseSchedule, shortLabel } from '../../lib/schedule';
 
 interface Game {
   game_id: string;
@@ -14,12 +15,8 @@ interface Game {
 }
 const slides = (games as Game[]).filter((g) => g.show_game);
 
-// "Fridays @ 8pm EST" -> "FRI 8PM" for the Doto schedule slot
-const shortSchedule = (s: string) => {
-  const day = s.slice(0, 3).toUpperCase();
-  const time = /(\d{1,2}(:\d{2})?\s?[ap]m)/i.exec(s)?.[1]?.replace(/\s/g, '').toUpperCase() ?? '';
-  return `${day} ${time}`.trim();
-};
+// "Fridays @ 8pm EST" -> "FRI 8PM ET" in the HTML; the script below switches it to the visitor's time zone
+const when = (s: string) => { const slot = parseSchedule(s); return slot ? { slot, label: shortLabel(slot) } : null; };
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="np" id="now-playing" aria-roledescription="carousel" aria-label="Now playing">
@@ -37,7 +34,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <img class="np__logo" src={`/assets/twitch/now-playing/logo-${g.game_id}.png`} alt={g.game_title} loading={i === 0 ? 'eager' : 'lazy'} />
             <div class="np__when">
               <span class="tg-tag np__tag">{g.schedule ? 'Weekly series' : 'Regular rotation'}</span>
-              {g.schedule && <b>{shortSchedule(g.schedule)}<span class="tg-sr"> ({g.schedule})</span></b>}
+              {g.schedule && when(g.schedule) && (
+                <b data-slot={JSON.stringify(when(g.schedule)!.slot)}><span data-slot-label>{when(g.schedule)!.label}</span> <small data-slot-zone>ET</small><span class="tg-sr" data-slot-sr> (Toronto time)</span></b>
+              )}
             </div>
             <h2 class="np__title">{g.stream_title}</h2>
             <p>{g.description}</p>
@@ -63,6 +62,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
   import Swiper from 'swiper';
   import { Autoplay } from 'swiper/modules';
   import 'swiper/css';
+  import { localLabel, type WeeklySlot } from '../../lib/schedule';
+
+  // Show each weekly slot in the visitor's own time zone ("FRI 8PM ET" -> "SAT 9AM GMT+8")
+  document.querySelectorAll<HTMLElement>('#now-playing [data-slot]').forEach((el) => {
+    const t = localLabel(JSON.parse(el.dataset.slot!) as WeeklySlot);
+    el.querySelector('[data-slot-label]')!.textContent = t.short;
+    el.querySelector('[data-slot-zone]')!.textContent = t.sameAsStream ? 'ET' : t.zone;
+    el.querySelector('[data-slot-sr]')!.textContent = ` (${t.long}, your time)`;
+    if (!t.sameAsStream) el.title = 'Shown in your time zone';
+  });
 
   const root = document.getElementById('now-playing');
   if (root) {
@@ -128,6 +137,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .np__logo { margin-bottom: var(--space-1); max-width: 260px; max-height: 110px; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
   .np__when { display: flex; align-items: center; gap: 10px; }
   .np__when b { font: 800 1.4rem/1 var(--font-dot); }
+  .np__when small { font: 700 .75rem/1 var(--font-sans); letter-spacing: 1px; opacity: .85; margin-left: 2px; }
   .np__tag { background: var(--violet); color: #fff; }
   .np__title { font-size: 2rem; line-height: 1.1; font-weight: 800; color: #fff; }
   .np__body p { font-size: 1.05rem; opacity: .92; }
