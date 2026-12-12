@@ -1,10 +1,10 @@
 [
   {
     "game_id": "pwashsim2",
-    "game_title": "Powerwash Simulator 2",
+    "game_title": "PowerWash Simulator 2",
     "stream_title": "Clean the Spilled Tea",
     "schedule": null,
-    "description": "Tonight's to-do: one filthy skatepark, chat filling in the tea, zero rush. Easily the comfiest stream I'll do!",
+    "description": "Tonight's to-do: one filthy skatepark, chat spilling the tea, zero rush. Easily the comfiest stream I do!",
     "show_game": true
   },
   {
@@ -17,10 +17,10 @@
   },
   {
     "game_id": "cs2",
-    "game_title": "Cities Skylines II",
+    "game_title": "Cities: Skylines II",
     "stream_title": "We Built This City!",
     "schedule": null,
-    "description": "I zone, chat votes on the big projects... possibly more trams, and the traffic still finds a way. Watch me learn why roundabouts exist.",
+    "description": "I zone, chat votes on the big projects (more trams!), and traffic still wins. Watch me learn why roundabouts exist.",
     "show_game": true
   },
   {
