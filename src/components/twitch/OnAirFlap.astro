@@ -1,0 +1,100 @@
+---
+// 01 On air (live hero): the split-flap transit board. Rendered hidden; twitch-page.ts fills it in
+// and swaps it for Now Playing when theCloud says the stream is live.
+// Season skins change only the labels. Pick the active one here.
+const SKINS = {
+  s3: { cap: 'Departures', title: 'Flight', game: 'Destination', start: 'Departed', viewers: 'Passengers', earlier: 'Earlier departures', join: 'Now boarding' },
+  s4: { cap: 'Sector 13 transit · arrivals', title: 'Now entering', game: 'Playing', start: 'Uplink', viewers: 'Signals', earlier: 'Earlier transmissions', join: 'Status: boarding now' },
+} as const;
+const skin = SKINS.s4;
+---
+<section class="tg-band tg-band--deep oa" id="on-air" hidden>
+  <div class="tg-band__inner">
+    <div class="oa__hd">
+      <span class="oa__pill"><i></i>On air</span>
+      <h1 class="tg-heading oa__h1"><span class="tg-heading__num" aria-hidden="true">01</span><span class="tg-heading__text">the13thgeek is live!</span></h1>
+    </div>
+    <div class="oa__grid">
+      <div class="oa__board">
+        <div class="oa__cap"><span>{skin.cap}</span><b>LIVE</b></div>
+        <div class="oa__row"><span class="oa__k">{skin.title}<span class="tg-sr"> (stream title)</span></span><span class="oa__flap" data-flap="title" aria-hidden="true"></span><span class="tg-sr" data-sr="title"></span></div>
+        <div class="oa__row"><span class="oa__k">{skin.game}<span class="tg-sr"> (game)</span></span><span class="oa__flap" data-flap="game" aria-hidden="true"></span><span class="tg-sr" data-sr="game"></span></div>
+        <div class="oa__row"><span class="oa__k">{skin.start}<span class="tg-sr"> (went live at)</span></span><span class="oa__flap oa__flap--num" data-flap="start" aria-hidden="true"></span><span class="tg-sr" data-sr="start"></span></div>
+        <div class="oa__row"><span class="oa__k">{skin.viewers}<span class="tg-sr"> (viewers)</span></span><span class="oa__flap oa__flap--num" data-flap="viewers" aria-hidden="true"></span><span class="tg-sr" data-sr="viewers"></span></div>
+        <a class="oa__join" href="https://twitch.tv/the13thgeek" target="_blank" rel="noopener noreferrer"><span><small>{skin.join}</small>Join the stream</span><span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens Twitch)</span></a>
+      </div>
+      <div class="oa__side">
+        <div class="oa__gate" data-gate>
+          <img data-gate-img alt="Live snapshot of the stream" width="640" height="360" />
+          <span class="tg-tag tg-tag--live oa__tl" data-gate-state>&#9679; Live</span>
+          <span class="oa__tr" data-uptime aria-label="Time on air"></span>
+          <button type="button" class="oa__back" data-gate-back hidden>Back to live</button>
+        </div>
+        <div class="oa__deps">
+          <p class="oa__depcap">{skin.earlier}</p>
+          <ul>
+            <li><button type="button" class="oa__dep" data-dep="5"><span class="oa__t">-05:00</span><span>SNAPSHOT</span><span class="oa__s">Replay<span class="tg-sr"> 5 minutes ago</span></span></button></li>
+            <li><button type="button" class="oa__dep" data-dep="10"><span class="oa__t">-10:00</span><span>SNAPSHOT</span><span class="oa__s">Replay<span class="tg-sr"> 10 minutes ago</span></span></button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .oa { padding: var(--space-3) 0 var(--space-4); }
+  .oa__hd { margin-bottom: var(--space-2); display: flex; flex-direction: column; align-items: flex-start; }
+  .oa__h1 { color: #fff; margin-top: 12px; }
+  .oa__h1 .tg-heading__text { padding: 0; }
+  .oa__pill { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; font: 700 .8rem/1 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; padding: 8px 14px; border-radius: var(--radius-pill); }
+  .oa__pill i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: oa-pulse 1.6s ease-in-out infinite; }
+  @keyframes oa-pulse { 50% { opacity: .25; } }
+
+  .oa__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2); align-items: stretch; }
+  .oa__board { background: #0b0614; border-radius: var(--radius-lg); padding: var(--space-2); box-shadow: inset 0 0 0 2px rgba(145,70,255,.35), 0 0 40px rgba(145,70,255,.18); display: flex; flex-direction: column; gap: 14px; }
+  .oa__cap { display: flex; justify-content: space-between; align-items: center; color: var(--light); font: 700 .8rem/1 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px dashed rgba(230,219,255,.25); }
+  .oa__cap b { font: 800 1rem/1 var(--font-dot); color: #fff; letter-spacing: 1px; }
+  .oa__row { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: start; gap: 12px; }
+  .oa__k { padding-top: 12px; color: var(--light); font-size: .8rem; font-weight: 700; opacity: .9; }
+
+  /* Split-flap tiles: one <i> per character, built by the script */
+  .oa__flap { --w: 26px; --h: 38px; display: flex; flex-direction: column; gap: 4px; }
+  .oa__flap :global(.ln) { display: flex; gap: 3px; flex-wrap: nowrap; }
+  .oa__flap :global(i) { position: relative; display: inline-grid; place-items: center; width: var(--w); height: var(--h); background: linear-gradient(#1d1430 50%, #140d24 50%); color: #fff; border-radius: 3px; font: 800 calc(var(--h) * .5)/1 var(--font-sans); font-style: normal; box-shadow: inset 0 -1px 0 rgba(0,0,0,.6); animation: oa-flip .5s var(--d) both cubic-bezier(.3,.7,.4,1); }
+  .oa__flap :global(i)::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,.75); }
+  .oa__flap--num :global(i) { font-family: var(--font-dot); color: #ffd84d; }
+  @keyframes oa-flip { 0% { transform: rotateX(90deg); opacity: 0; } 60% { transform: rotateX(-12deg); opacity: 1; } 100% { transform: none; } }
+
+  .oa__join { display: flex; justify-content: space-between; align-items: center; margin-top: auto; background: var(--accent); color: #fff; text-decoration: none; border-radius: var(--radius-md); padding: 16px 20px; font-weight: 800; font-size: 1.25rem; }
+  .oa__join small { display: block; font: 600 .75rem/1.2 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+  .oa__join:hover { filter: brightness(1.1); }
+
+  .oa__side { display: flex; flex-direction: column; gap: 14px; }
+  .oa__gate { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+  .oa__gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .oa__gate::after { content: ""; position: absolute; inset: 0; background: repeating-conic-gradient(rgba(0,0,0,.35) 0 25%, transparent 0 100%) 0 0 / 3px 3px; pointer-events: none; }
+  .oa__tl { position: absolute; top: 14px; left: 14px; z-index: 1; }
+  .oa__tr { position: absolute; top: 12px; right: 14px; z-index: 1; background: rgba(0,0,0,.6); color: #fff; padding: 6px 10px; border-radius: 8px; font: 800 1.3rem/1 var(--font-dot); }
+  .oa__back { position: absolute; bottom: 12px; right: 12px; z-index: 1; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+  .oa__deps { background: #0b0614; border-radius: var(--radius-lg); padding: 14px 16px; box-shadow: inset 0 0 0 2px rgba(145,70,255,.35); }
+  .oa__depcap { color: var(--light); font: 700 .75rem/1 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; }
+  .oa__deps ul { list-style: none; margin: 0; padding: 0; }
+  .oa__dep { width: 100%; display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 10px; min-height: 44px; background: none; border: 0; border-top: 1px dashed rgba(230,219,255,.18); color: #fff; text-align: left; cursor: pointer; font: 600 .8rem/1 var(--font-sans); letter-spacing: 1px; padding: 0 6px; }
+  .oa__deps li:first-child .oa__dep { border-top: 0; }
+  .oa__t { font: 800 1.05rem/1 var(--font-dot); color: #ffd84d; }
+  .oa__s { color: var(--light); }
+  .oa__dep:hover .oa__s, .oa__dep:focus-visible .oa__s { text-decoration: underline; }
+  .oa__dep[aria-pressed="true"] { background: rgba(145,70,255,.18); border-radius: 8px; }
+
+  @media (prefers-reduced-motion: reduce) { .oa__flap :global(i), .oa__pill i { animation: none; } }
+  @media (max-width: 63.99rem) { .oa__flap { --w: 20px; --h: 30px; } }
+  @media (max-width: 47.99rem) {
+    .oa__grid { grid-template-columns: minmax(0, 1fr); }
+    .oa__side { order: -1; }
+    .oa__deps { display: none; }
+    .oa__row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .oa__k { padding-top: 0; }
+    .oa__flap { --w: 17px; --h: 26px; }
+  }
+</style>

@@ -1,0 +1,169 @@
+---
+// 01 Now playing (offline hero): an Apple-style slideshow of the games in rotation.
+// Data: src/data/nowplaying.json (only games with show_game: true). Swiper drives the slides;
+// the pill dots, counter and pause button are ours. Starts paused under prefers-reduced-motion.
+import games from '../../data/nowplaying.json';
+
+interface Game {
+  game_id: string;
+  game_title: string;
+  stream_title: string;
+  schedule: string | null;   // e.g. "Fridays @ 8pm EST"; null = regular rotation
+  description: string;
+  show_game: boolean;
+}
+const slides = (games as Game[]).filter((g) => g.show_game);
+
+// "Fridays @ 8pm EST" -> "FRI 8PM" for the Doto schedule slot
+const shortSchedule = (s: string) => {
+  const day = s.slice(0, 3).toUpperCase();
+  const time = /(\d{1,2}(:\d{2})?\s?[ap]m)/i.exec(s)?.[1]?.replace(/\s/g, '').toUpperCase() ?? '';
+  return `${day} ${time}`.trim();
+};
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="np" id="now-playing" aria-roledescription="carousel" aria-label="Now playing">
+  <div class="np__head">
+    <h1 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">01</span><span class="tg-heading__text">Now playing</span></h1>
+    <p class="np__counter" aria-hidden="true"><span data-np-current>01</span><small>/{pad(slides.length)}</small></p>
+  </div>
+
+  <div class="swiper np__stage">
+    <div class="swiper-wrapper">
+      {slides.map((g, i) => (
+        <div class="swiper-slide np__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${g.game_title}`}>
+          <img class="np__bg" src={`/assets/twitch/now-playing/slide-${g.game_id}.jpg`} alt="" loading={i === 0 ? 'eager' : 'lazy'} width="960" height="480" />
+          <div class="np__body">
+            <img class="np__logo" src={`/assets/twitch/now-playing/logo-${g.game_id}.png`} alt={g.game_title} loading={i === 0 ? 'eager' : 'lazy'} />
+            <div class="np__when">
+              <span class="tg-tag np__tag">{g.schedule ? 'Weekly series' : 'Regular rotation'}</span>
+              {g.schedule && <b>{shortSchedule(g.schedule)}<span class="tg-sr"> ({g.schedule})</span></b>}
+            </div>
+            <h2 class="np__title">{g.stream_title}</h2>
+            <p>{g.description}</p>
+            <div class="np__acts">
+              <a class="tg-btn tg-btn--primary" href="https://twitch.tv/the13thgeek" target="_blank" rel="noopener noreferrer">Follow on Twitch <span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens Twitch)</span></a>
+              <a class="tg-btn tg-btn--secondary np__past" href="#broadcasts">Past streams <span aria-hidden="true">&darr;</span></a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="np__ctrl">
+    <div class="np__dots">
+      {slides.map((g, i) => <button type="button" class="np__dot" aria-label={`Show ${g.game_title}`} data-np-dot={i}><i></i></button>)}
+    </div>
+    <button type="button" class="np__pause" data-np-pause aria-label="Pause slideshow"><span aria-hidden="true">II</span></button>
+  </div>
+</section>
+
+<script>
+  import Swiper from 'swiper';
+  import { Autoplay } from 'swiper/modules';
+  import 'swiper/css';
+
+  const root = document.getElementById('now-playing');
+  if (root) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-np-dot]')];
+    const counter = root.querySelector('[data-np-current]')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-np-pause]')!;
+    let userPaused = reduce;
+
+    const swiper = new Swiper(root.querySelector<HTMLElement>('.np__stage')!, {
+      modules: [Autoplay],
+      slidesPerView: 'auto',
+      centeredSlides: true,
+      loop: dots.length > 2,
+      spaceBetween: 16,
+      speed: reduce ? 0 : 500,
+      autoplay: reduce ? false : { delay: 6000, disableOnInteraction: false, pauseOnMouseEnter: true },
+      on: {
+        // Fill the active pill with the time left until the next slide
+        autoplayTimeLeft(_s, _ms, progress) { root.style.setProperty('--np-progress', String(1 - progress)); },
+      },
+    });
+
+    const sync = () => {
+      const i = swiper.realIndex;
+      counter.textContent = String(i + 1).padStart(2, '0');
+      dots.forEach((d, j) => d.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    };
+    swiper.on('slideChange', sync);
+    sync();
+
+    dots.forEach((d, i) => d.addEventListener('click', () => swiper.slideToLoop(i)));
+
+    const setPaused = (p: boolean) => {
+      userPaused = p;
+      if (p) swiper.autoplay?.stop(); else swiper.autoplay?.start();
+      root.classList.toggle('is-paused', p);
+      pauseBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
+      pauseBtn.firstElementChild!.textContent = p ? '▶' : 'II';
+    };
+    pauseBtn.addEventListener('click', () => setPaused(!userPaused));
+    if (reduce) setPaused(true);
+
+    // Keyboard users: hold still while focus is inside the slideshow
+    root.addEventListener('focusin', () => { if (!userPaused) swiper.autoplay?.pause(); });
+    root.addEventListener('focusout', (e) => { if (!userPaused && !root.contains(e.relatedTarget as Node)) swiper.autoplay?.resume(); });
+  }
+</script>
+
+<style>
+  .np { padding: var(--space-2) 0 var(--space-3); overflow: hidden; }
+  .np__head { max-width: 1200px; margin: 0 auto var(--space-2); padding: 0 40px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .np__counter { font: 800 1.6rem/1 var(--font-dot); color: var(--deep); display: flex; align-items: baseline; gap: 6px; }
+  .np__counter small { font-size: 1rem; opacity: .5; }
+
+  .np__stage { overflow: visible; }
+  .np__slide { width: min(1120px, calc(100vw - 80px)); aspect-ratio: 1120 / 520; border-radius: var(--radius-lg); overflow: hidden; position: relative; background: #000; color: #fff; transition: opacity .3s, transform .3s; }
+  .np__slide:not(.swiper-slide-active) { opacity: .45; transform: scale(.96); }
+  .np__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Scrim behind the text, anchored bottom-left, so copy reads on any key art */
+  .np__slide::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 85% 125% at 0% 100%, rgba(0,0,0,.92) 0%, rgba(0,0,0,.78) 42%, rgba(0,0,0,0) 85%); }
+  .np__body { position: absolute; left: var(--space-3); bottom: var(--space-3); z-index: 1; max-width: 480px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .np__logo { max-width: 260px; max-height: 110px; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
+  .np__when { display: flex; align-items: center; gap: 10px; }
+  .np__when b { font: 800 1.4rem/1 var(--font-dot); }
+  .np__tag { background: var(--violet); color: #fff; }
+  .np__title { font-size: 2rem; line-height: 1.1; font-weight: 800; color: #fff; }
+  .np__body p { font-size: 1.05rem; opacity: .92; }
+  .np__acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .np__past { color: #fff; border-color: #fff; }
+  .np__past:focus-visible, .np__acts .tg-btn:focus-visible { outline-color: #fff; }
+
+  /* Entrance on each slide change (from v1, toned down: no background zoom) */
+  @keyframes np-logo { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+  @keyframes np-text { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .swiper-slide-active .np__logo { animation: np-logo .6s ease-out both; }
+  .swiper-slide-active .np__body > *:not(.np__logo) { animation: np-text .6s ease-out .12s both; }
+
+  .np__ctrl { max-width: 1200px; margin: var(--space-2) auto 0; padding: 0 40px; display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
+  .np__dots { display: flex; align-items: center; }
+  /* 44px hit area, small visible pill inside */
+  .np__dot { width: 24px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
+  .np__dot i { display: block; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--ink-muted); opacity: .5; transition: width .3s; position: relative; overflow: hidden; }
+  .np__dot[aria-current="true"] { width: 56px; }
+  .np__dot[aria-current="true"] i { width: 44px; opacity: 1; background: var(--line); }
+  .np__dot[aria-current="true"] i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--np-progress, 0)); }
+  .np.is-paused .np__dot[aria-current="true"] i::after { transform: scaleX(1); }
+  .np__pause { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 0; background: var(--surface-sunken); color: var(--ink); font: 700 .8rem/1 var(--font-sans); cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .np__slide { transition: none; }
+    .swiper-slide-active .np__logo, .swiper-slide-active .np__body > * { animation: none; }
+  }
+  @media (max-width: 47.99rem) {
+    .np__head, .np__ctrl { padding: 0 20px; }
+    .np__counter { display: none; } /* the dots already show position; frees room for the heading */
+    .np__slide { width: calc(100vw - 40px); aspect-ratio: 4 / 5; }
+    .np__body { left: var(--space-2); right: var(--space-2); bottom: var(--space-2); }
+    .np__slide::after { background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.75) 55%, rgba(0,0,0,.1) 100%); }
+    .np__logo { max-width: 180px; max-height: 70px; }
+    .np__title { font-size: 1.5rem; }
+    .np__body p { font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+</style>

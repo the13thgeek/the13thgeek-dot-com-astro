@@ -1,58 +1,220 @@
 ---
-import '../styles/twitch.scss';
-import GlobalLayout from '../layouts/GlobalLayout.astro';
-import HeadingCard from '../components/HeadingCard.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import SectionContainer from '../components/SectionContainer.astro';
-import OnAir from '../react-components/OnAir.tsx';
-import NowPlaying from '../react-components/NowPlaying.tsx';
-import LatestVod from '../react-components/LatestVod.tsx';
-import PopularClipsList from '../react-components/PopularClipsList.tsx';
-import Mainframe from '../react-components/Mainframe.tsx';
+// Twitch: 01 Now playing (offline) or On air (live), 02 theMainframe, 03 Latest broadcasts,
+// 04 Popular clips, 05 History, 06 Community.
+// The page is static; src/scripts/twitch-page.ts fetches live status, VODs, clips and the ranking
+// from theCloud in the browser and fills in the placeholders. If theCloud can't be reached,
+// the offline page still makes sense on its own.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ds/Section.astro';
+import NowPlaying from '../components/twitch/NowPlaying.astro';
+import OnAirFlap from '../components/twitch/OnAirFlap.astro';
 
-
+const crew = [
+  { handle: 'the13thgeek', role: 'Streamer', img: 'the13thgeek', r: -4, top: 42 },
+  { handle: 'Tooniearcade', role: 'Moderator', img: 'tooniearcade', r: 2, top: 78 },
+  { handle: 'BriOfTheGrid', role: 'Moderator', img: 'briofthegrid', r: -2, top: 78 },
+  { handle: 'hreowan', role: 'Moderator', img: 'hreowan', r: 4, top: 44 },
+];
+const discord = 'https://discord.gg/GdsHhkJD9v';
+const twitch = 'https://twitch.tv/the13thgeek';
 ---
+<BaseLayout title="Twitch" description="Variety streams, collabs with friends, and theMainframe: the game layer behind my Twitch channel." theme="twitch">
+  <OnAirFlap />
+  <NowPlaying />
 
-<GlobalLayout
-	title="Twitch | the13thgeek&trade;" 
-	section="twitch"
-	path={Astro.url.pathname}>
-	<SectionContainer>	
-		<HeadingCard>
-			<SectionHeading isStyled={false} headingType="h1" sectionNumber={1}>
-				Twitch
-			</SectionHeading>
-			<p class="subtitle">Live. Chill. Game. Repeat.</p>
-		</HeadingCard>
-	</SectionContainer>
-	<SectionContainer className='twitch-struct'>
-		<SectionHeading isStyled={true} headingType="h2" sectionNumber={2}>
-			On Air
-		</SectionHeading>
-		<OnAir client:load />
-	</SectionContainer>
-	<SectionContainer className='twitch-nowplaying'>
-		<SectionHeading isStyled={true} headingType="h2" sectionNumber={2}>
-			Now Playing
-		</SectionHeading>
-		<NowPlaying client:load />
-	</SectionContainer>
-	<SectionContainer className='clips' noTopMargin>
-		<div class="box vod">
-			<SectionHeading isStyled={true} headingType="h2" sectionNumber={3}>
-				Latest VOD
-			</SectionHeading>
-			<LatestVod client:load />
-		</div>
-		<div class="box clips">
-			<SectionHeading isStyled={true} headingType="h2" sectionNumber={4}>
-				Popular Clips
-			</SectionHeading>
-			<PopularClipsList client:load />
-		</div>
-	</SectionContainer>
-	<SectionContainer className='mainframe' noTopMargin  ctaText='Open the Mainframe' ctaHref='https://mainframe.the13thgeek.com/'>
-		<SectionHeading isStyled={true} headingType="h2" slot="heading" sectionNumber={5}>The Mainframe</SectionHeading>
-		<Mainframe client:load />
-	</SectionContainer>
-</GlobalLayout>
+  <div class="tg-container">
+    <Section num={2} title="theMainframe™" srText="theMainframe" more={{ href: 'https://mainframe.the13thgeek.com/', label: 'access theMainframe' }}>
+      <div class="tg-bento tw-mf" style="grid-auto-rows:96px">
+        <a class="tg-tile tg-tile--media s-7 r-4 tw-mf__hero" href="/projects/the-mainframe/" style="background-image:url(/assets/projects/themainframe.webp)">
+          <div class="tg-tile__body">
+            <h3 class="h3">Levels, stats and leaderboards</h3>
+            <span class="meta">Chat, earn, level up. Synced from the stream. Read the case study &rarr;</span>
+          </div>
+        </a>
+        <div class="tg-tile tg-tile--light s-5 r-4">
+          <h3 class="h3">Top operatives</h3>
+          <ol class="tw-lb" data-ranking aria-live="polite">
+            {[1, 2, 3, 4, 5].map((n) => <li class="tw-skel"><span class="dot">{String(n).padStart(2, '0')}</span><span></span><span></span></li>)}
+          </ol>
+          <p class="meta" data-ranking-note>Ranked by EXP this season</p>
+        </div>
+      </div>
+    </Section>
+  </div>
+
+  <section class="tg-rail tw-vods" id="broadcasts">
+    <div class="tg-rail__head">
+      <h2 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">03</span><span class="tg-heading__text">Latest broadcasts</span></h2>
+      <div class="tg-rail__nav"><button type="button" class="tg-rail__btn" aria-label="Previous broadcasts">&larr;</button><button type="button" class="tg-rail__btn" aria-label="More broadcasts">&rarr;</button></div>
+    </div>
+    <div class="tg-rail__track" data-vods tabindex="-1">
+      {[1, 2, 3, 4].map(() => <div class="tg-card w-4 tw-skel"><div class="tg-card__media"></div><div class="tg-card__body"><span></span></div></div>)}
+    </div>
+    <p class="tw-empty" data-vods-empty hidden>Past broadcasts are on <a href={`${twitch}/videos`} target="_blank" rel="noopener noreferrer">my Twitch channel<span class="tg-sr"> (opens Twitch)</span></a>.</p>
+  </section>
+
+  <div class="tg-container">
+    <Section num={4} title="Popular clips" more={{ href: `${twitch}/clips?filter=clips&range=all`, label: 'more clips on Twitch' }}>
+      <div class="tg-bento tw-clips" data-clips style="grid-auto-rows:110px">
+        <div class="tg-tile tw-skel s-6 r-4"></div>
+        {[1, 2, 3, 4].map(() => <div class="tg-tile tw-skel s-3 r-2"></div>)}
+      </div>
+      <p class="tw-empty" data-clips-empty hidden>Clips are on <a href={`${twitch}/clips`} target="_blank" rel="noopener noreferrer">my Twitch channel<span class="tg-sr"> (opens Twitch)</span></a>.</p>
+    </Section>
+  </div>
+
+  <section class="tg-band tg-band--chrome tw-story">
+    <div class="tg-band__inner">
+      <div class="tw-footage">
+        <video data-footage autoplay muted loop playsinline preload="none" poster="/assets/twitch/history/footage-poster.webp" aria-hidden="true">
+          <source src="/assets/twitch/history/footage.webm" type="video/webm" />
+        </video>
+        <div class="tw-pixel" aria-hidden="true"></div>
+        <button type="button" class="tw-pause" data-footage-btn aria-label="Pause background video"><span aria-hidden="true">II</span></button>
+      </div>
+      <div>
+        <h2 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">05</span><span class="tg-heading__text">History</span></h2>
+        <h3 class="tw-story__h">Going live in 3, 2, 1...</h3>
+        <p>Yes, I'm on Twitch! It started as a way to get over my stage fright, and so my siblings who live far away could watch me play scary games (they're too scared to play them themselves). It slowly turned into a hobby I love.</p>
+        <p>I'm a known scaredy-cat, which makes for good content.</p>
+        <p>Streaming helped me make new friends and reconnect with old ones, discover new games, and finish a lot of games I didn't think I could beat. It's also where I share my other hobbies, like crafting and model kit building.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tg-container">
+    <Section num={6} title="Community">
+      <div class="tw-line">
+        <p class="tw-line__cap">The crew keeping chat cozy</p>
+        <svg class="tw-line__rope" aria-hidden="true" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 0 Q600 190 1200 0" /></svg>
+        <ul class="tw-line__crew">
+          {crew.map((c, i) => (
+            <li style={`--r:${c.r}deg;--top:${c.top}px;--i:${i}`}>
+              <i class="tw-peg" aria-hidden="true"></i>
+              <figure class="tw-pol">
+                <img src={`/assets/twitch/crew/${c.img}.webp`} alt="" width="200" height="200" loading="lazy" />
+                <figcaption><b>@{c.handle}</b><span>{c.role}</span></figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="tg-tile tg-tile--accent tw-discord">
+        <img class="tw-discord__emote" src="/assets/global/emotes/emote-heart.webp" alt="" width="120" height="120" loading="lazy" />
+        <div class="tw-discord__txt">
+          <h3 class="h3">Join us on Discord!</h3>
+          <p>Like what you see? Play the same games and down to collab? Got a game or activity to recommend? Come hang out on my Discord: chat, meet fellow geeks, and catch the latest news, stream schedules and other shenanigans.</p>
+        </div>
+        <div class="tw-discord__acts">
+          <a class="tg-btn tg-btn--secondary tw-btn-solid" href={discord} target="_blank" rel="noopener noreferrer">Join the server <span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens Discord)</span></a>
+          <a class="tg-btn tg-btn--secondary tw-btn-line" href={twitch} target="_blank" rel="noopener noreferrer">Follow on Twitch <span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens Twitch)</span></a>
+        </div>
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/twitch-page';
+</script>
+
+<style>
+  /* Loading placeholders: a soft shimmer, still under reduced motion */
+  .tw-skel { background: var(--surface-sunken) !important; }
+  .tw-skel .tg-card__media { background: var(--line); }
+  @media (prefers-reduced-motion: no-preference) {
+    .tw-skel { animation: tw-pulse 1.4s ease-in-out infinite; }
+    @keyframes tw-pulse { 50% { opacity: .55; } }
+  }
+  .tw-empty { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+  .tw-empty a { color: var(--deep); }
+
+  /* theMainframe leaderboard */
+  .tw-mf__hero { text-decoration: none; }
+  .tw-mf__hero .meta { color: #fff; opacity: .9; }
+  .tw-lb { list-style: none; padding: 0; margin: 8px 0 auto; }
+  .tw-lb :global(li) { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 40px; border-bottom: 1px dashed var(--line); }
+  .tw-lb :global(.dot) { font: 800 1rem/1 var(--font-dot); }
+  .tw-lb :global(li .dot:first-child) { color: var(--deep); }
+  .tw-lb :global(.name) { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tw-lb .tw-skel { background: none !important; }
+
+  /* VOD cards (built by the script) */
+  .tw-vods { margin: var(--space-3) 0; }
+  .tw-vods :global(.tg-card) { text-decoration: none; }
+  .tw-vods :global(.tg-card__media) { position: relative; }
+  .tw-vods :global(.tg-card__media img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tw-vods :global(.tw-dur) { position: absolute; right: 12px; bottom: 12px; background: var(--chrome); color: #fff; }
+  .tw-vods :global(.tg-card__title) { font-size: 1.15rem; }
+  .tw-vods :global(.tg-card:hover .tg-card__title) { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+
+  /* Clips bento (built by the script) */
+  .tw-clips :global(.tw-clip) { position: relative; text-decoration: none; overflow: hidden; }
+  .tw-clips :global(.tw-clip > img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .tw-clips :global(.tw-clip:hover > img) { transform: scale(1.04); }
+  .tw-clips :global(.tw-clip::before) { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 60% 45% at 0% 0%, rgba(0,0,0,.6), rgba(0,0,0,0) 70%); pointer-events: none; }
+  .tw-clips :global(.tg-tile__body) { position: relative; z-index: 1; background: radial-gradient(ellipse 140% 130% at 0% 100%, rgba(0,0,0,.88) 0%, rgba(0,0,0,.6) 35%, rgba(0,0,0,0) 80%); }
+  .tw-clips :global(.tw-rank) { position: absolute; top: 14px; left: 16px; z-index: 2; font: 800 2.2rem/1 var(--font-dot); color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  .tw-clips :global(.tw-clip--big .tw-rank) { font-size: 4.5rem; color: var(--accent); text-shadow: none; background: var(--surface); padding: 6px 12px 4px; border-radius: var(--radius-md); top: 18px; left: 18px; }
+  .tw-clips :global(.tw-cdur) { position: absolute; top: 16px; right: 16px; z-index: 2; background: var(--chrome); color: #fff; font: 700 .8rem/1 var(--font-sans); padding: 5px 8px; border-radius: var(--radius-chip); }
+  .tw-clips :global(.tw-clip b) { font-size: 1rem; line-height: 1.25; }
+  .tw-clips :global(.tw-clip--big b) { font-size: 1.618rem; }
+  .tw-clips :global(.tw-clip .meta) { color: #fff; opacity: .85; }
+  @media (prefers-reduced-motion: reduce) { .tw-clips :global(.tw-clip > img) { transition: none; } .tw-clips :global(.tw-clip:hover > img) { transform: none; } }
+
+  /* 05 History band */
+  .tw-story { margin-top: var(--space-4); }
+  .tw-story .tg-band__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+  .tw-footage { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: #000; }
+  .tw-footage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tw-pixel { position: absolute; inset: 0; z-index: 1; background: repeating-conic-gradient(#000 0 25%, transparent 0 100%) 0 0 / 3px 3px; opacity: .85; }
+  .tw-pause { position: absolute; left: 14px; bottom: 14px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.55); color: #fff; font: 800 .9rem/1 var(--font-sans); cursor: pointer; }
+  .tw-story__h { font-size: 2rem; font-weight: 800; line-height: 1.1; color: #fff; margin: 18px 0 14px; }
+  .tw-story p { color: var(--on-chrome); font-size: 1.05rem; line-height: 1.7; max-width: 52ch; }
+  .tw-story p + p { margin-top: 12px; }
+
+  /* 06 Community: polaroids pegged on a clothesline */
+  .tw-line { position: relative; height: 380px; margin-bottom: var(--space-2); }
+  .tw-line__cap { position: absolute; left: 0; right: 0; top: 0; text-align: center; font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-muted); }
+  .tw-line__rope { position: absolute; left: -40px; right: -40px; top: 24px; width: calc(100% + 80px); height: 200px; }
+  .tw-line__rope path { fill: none; stroke: var(--deep); stroke-width: 2; vector-effect: non-scaling-stroke; }
+  .tw-line__crew { list-style: none; margin: 0; padding: 0; position: absolute; inset: 24px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+  .tw-line__crew li { position: relative; margin-top: var(--top); transform-origin: 50% 0; transform: rotate(var(--r)); justify-self: center; width: min(220px, 100%); }
+  .tw-peg { position: absolute; left: calc(50% - 10px); top: -14px; width: 20px; height: 36px; border-radius: 4px; background: var(--accent); z-index: 1; box-shadow: 0 2px 4px rgba(0,0,0,.2); }
+  .tw-pol { margin: 0; background: #fff; padding: 10px 10px 16px; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+  .tw-pol img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+  .tw-pol b { display: block; margin-top: 10px; font-size: .95rem; text-align: center; overflow-wrap: anywhere; }
+  .tw-pol span { display: block; text-align: center; font-size: .75rem; color: var(--ink-muted); margin-top: 2px; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tw-line__crew li:hover { animation: tw-swing 1.6s cubic-bezier(.3,.6,.4,1); }
+  }
+  @keyframes tw-swing { 0% { transform: rotate(var(--r)); } 18% { transform: rotate(calc(var(--r) + 7deg)); } 42% { transform: rotate(calc(var(--r) - 5deg)); } 66% { transform: rotate(calc(var(--r) + 2.5deg)); } 84% { transform: rotate(calc(var(--r) - 1deg)); } 100% { transform: rotate(var(--r)); } }
+
+  .tw-discord { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: var(--space-3); align-items: center; padding: var(--space-3); }
+  .tw-discord__txt { display: flex; flex-direction: column; gap: 10px; }
+  .tw-discord__acts { display: flex; flex-direction: column; gap: 10px; }
+  .tw-discord__acts .tg-btn { justify-content: space-between; }
+  .tw-btn-solid { background: #fff; color: var(--ink); border-color: #fff; }
+  .tw-btn-line { color: #fff; border-color: #fff; }
+  .tw-discord .tg-btn:focus-visible { outline-color: #fff; }
+
+  @media (max-width: 63.99rem) {
+    .tw-line { height: auto; }
+    .tw-line__rope { display: none; }
+    .tw-line__crew { position: static; padding-top: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-3); border-top: 2px solid var(--deep); margin-top: 32px; }
+    .tw-line__crew li { margin-top: 0; }
+    .tw-line__cap { position: static; }
+    .tw-discord { grid-template-columns: 96px minmax(0, 1fr); }
+    .tw-discord__acts { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+    .tw-story .tg-band__inner { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 47.99rem) {
+    .tw-empty { padding: 0 20px; }
+    .tw-vods .tg-rail__nav { display: none; } /* swipe on touch screens; the buttons crowded the heading */
+    .tw-discord { grid-template-columns: minmax(0, 1fr); padding: var(--space-2); }
+    .tw-discord__emote { width: 80px; height: 80px; }
+    .tw-discord__acts { flex-direction: column; }
+    .tw-line__crew { gap: var(--space-2); }
+  }
+</style>
