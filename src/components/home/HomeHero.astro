@@ -1,6 +1,9 @@
 ---
 // Home hero: dictionary-entry intro, the "peek" photo, and the two definitions ticket.
 // {#Name} is a placeholder on purpose (LAUNCH CHECKLIST: swap in the real name and IPA).
+import { site } from '../../config/site';
+// A résumé hosted elsewhere (full URL) opens in a new tab, same as ResumeButton
+const resumeExternal = site.resume?.startsWith('http') ?? false;
 const peekCells = Array.from({ length: 30 }, (_, i) => ({
   // Deterministic "random" values so every build renders the same markup
   opacity: (0.7 + ((i * 37) % 21) / 100).toFixed(2),
@@ -15,8 +18,9 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
     </h1>
     <p class="tg-hero__sub">Web experience creator, a.k.a. <span class="tg-text-gradient">@the13thgeek</span></p>
     <p class="home-hero__role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</p>
-    <!-- Résumé PDF not uploaded yet: point this at it once it's in public/ -->
-    <a class="home-hero__avail" href="/profile">Open to work &middot; Résumé</a>
+    <!-- Goes straight to the résumé once site.resume is set; until then, to the Profile page -->
+    <a class="home-hero__avail" href={site.resume ?? '/profile'}
+      {...(resumeExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Open to work &middot; Résumé</a>
   </div>
 
   <div class="tg-tile tg-tile--media home-peek s-4 r-5" role="img" aria-label="Photo of #Name, revealed as you play with the tiles"
