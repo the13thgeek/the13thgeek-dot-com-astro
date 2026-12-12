@@ -34,7 +34,10 @@
 .tg-heading__text { position: relative; z-index: 0; padding: 0 5px; justify-self: start; }
 .tg-heading--styled .tg-heading__text::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--bar-bottom, 6px); height: 10px; background: var(--accent); z-index: -1; }
 .tg-more { font-size: .9rem; font-weight: 500; color: var(--deep); text-decoration: none; }
-.tg-more::after { content: " >>"; letter-spacing: -2px; opacity: .6; }
+/* Same icon rule as buttons: a trailing → means "goes somewhere on this site". The arrow nudges right on hover. */
+.tg-more::after { content: "\2192"; content: "\2192" / ""; display: inline-block; margin-left: .35em; transition: transform .2s; }
+.tg-more:hover::after, .tg-more:focus-visible::after { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .tg-more::after { transition: none; } }
 
 /* Hero: one component, two variants (was SectionHero, SectionHero2, HeadingCard) */
 .tg-hero { border-radius: var(--radius-lg); padding: var(--space-3); background: var(--accent); color: var(--on-accent); }
@@ -44,6 +47,22 @@
 .tg-hero--home .tg-hero__title { --num: .5; font-size: 3.5rem; }
 .tg-hero--home .tg-hero__title em { font-style: normal; color: var(--accent); }
 .tg-hero--home .tg-hero__sub { padding-left: 0; font-size: 1.618rem; }
+/* Gradient text (carried over from v1's textgradient mixin): accent to the theme's light tint.
+   The text itself is made transparent so the gradient behind it shows through the letter shapes.
+   In Windows high-contrast mode (forced-colors) backgrounds are dropped, so fall back to normal text.
+   GUARDRAILS (keeps it WCAG AA on every theme; red/green/violet start at ~4:1 on black):
+   1. Dark surfaces only (chrome/black). Never on an accent-coloured or white background.
+   2. Large text only: 24px+, or 19px+ bold.
+   3. Identity highlights only (name, handle, a hero keyword), at most one or two per page. */
+.tg-text-gradient { background: linear-gradient(90deg, var(--accent), var(--light)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+@media (forced-colors: active) { .tg-text-gradient { background: none; -webkit-text-fill-color: currentColor; } }
+.tg-hero__sub .tg-text-gradient { font-weight: 600; }
+/* Home hero: every line of text starts on one left edge. The 01 hangs outside that edge like a tab:
+   the title drops the two-column grid, and the number is taken out of the flow (position: absolute) and
+   parked just left of the title (right: 100%), inside the card's padding. */
+.tg-hero--home { padding-left: calc(var(--space-3) + 1rem); } /* extra room on the left for the hanging 01 */
+.tg-hero--home .tg-hero__title { display: block; position: relative; }
+.tg-hero--home .tg-hero__title .tg-heading__num { position: absolute; top: 0; right: 100%; margin-right: .5em; }
 
 /* Button (was BtnCallToAction, Link, share buttons) */
 .tg-btn { display: inline-flex; align-items: center; gap: var(--space-0); font: 600 .8rem/1 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: var(--radius-control); border: 1px solid transparent; cursor: pointer; }
