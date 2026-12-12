@@ -67,6 +67,7 @@ async function cloudPost<T>(path: string, body?: object): Promise<T | null> {
       method: 'POST',
       headers: { 'x-api-key': import.meta.env.PUBLIC_CLOUD_API_KEY, 'Content-Type': 'application/json' },
       body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(8000), // a hung theCloud counts as down after 8s, so skeletons don't pulse forever
     });
     if (!res.ok) return null;
     const json = await res.json();
