@@ -134,7 +134,7 @@ That meant pinch, zoom and pan across a dozen images to answer "when is that pan
 
 I had just learned React, so I built the smallest thing that could help: a React and Vite app that reads two JSON files, one for panels and one for photo ops, and filters them as you type. The code took a fraction of the four hours. Most of it went into typing every row of the official images into JSON.
 
-I posted it on X on August 19, 2024. For a niche fandom and a small account, it travelled: 1.8K views, and friends told me they used it all weekend. People even started messaging me when the official schedule changed, so I could update mine.
+The whole launch was one post on X, on August 19, 2024. For a niche fandom and a small account, it travelled by word of mouth: 1.8K views, and friends told me they used it all weekend. People even started messaging me when the official schedule changed, so I could update mine.
 
 <figure class="shot">
   <img src="/assets/field-notes/morphin-the-codebase-vol-1-03.webp" width="1280" height="720" loading="lazy" alt="Power Morphicon 2024 Planner, version 1: Panels and Photo Ops buttons, a search box for panel, room or guest, and a table grouped by day with room and time, panel and participants">
