@@ -28,7 +28,7 @@ function showLive(live: LiveStream) {
   set('start', clockTime(live.started_at));
   set('viewers', String(live.viewer_count));
   const art = $<HTMLImageElement>('[data-live="boxart"]', band);
-  if (art && live.game_id) { art.src = boxArt(live.game_id); art.hidden = false; }
+  if (art && live.box_art_url) { art.src = boxArt(live.box_art_url); art.alt = ''; art.hidden = false; }
 
   // Uptime clock: the only thing that ticks, computed in the browser from started_at
   const up = $('[data-uptime]', band)!;

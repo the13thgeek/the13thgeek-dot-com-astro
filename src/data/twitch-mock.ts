@@ -12,6 +12,7 @@ export const live: LiveStream = {
   viewer_count: 23,
   started_at: ago(84),
   thumbnail_url: thumb,
+  box_art_url: '/assets/twitch/mock/live-5m.webp?{width}x{height}',
 };
 
 const vodTitles = ['Friday night stream', 'Season 4 premiere', 'Horror night', 'Rhythm Saturday', 'Co-op chaos', 'Model kit build-along'];
