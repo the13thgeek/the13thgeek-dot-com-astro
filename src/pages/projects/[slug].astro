@@ -21,6 +21,7 @@ const next = await getNextProject(project);
   title={project.data.title}
   description={project.data.caseStudy?.tagline ?? project.data.summary}
   theme="projects"
+  ogImage={`/og/projects/${project.id}.jpg`}
 >
   <div class="tg-container">
     {project.data.layout === 'caseStudy'

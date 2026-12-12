@@ -28,6 +28,9 @@ jobs:
         env:
           PUBLIC_CLOUD_API_KEY: ${{ secrets.PUBLIC_CLOUD_API_KEY }}
           PUBLIC_CLOUD_URL: ${{ secrets.PUBLIC_CLOUD_URL }}
+          # GA4 measurement ID, from the repo's Actions secret or variable VITE_ANALYTICS_ID (same name as v1).
+          # Analytics.astro only loads it on the13thgeek.com, so beta never counts visits.
+          PUBLIC_GA_ID: ${{ secrets.VITE_ANALYTICS_ID || vars.VITE_ANALYTICS_ID }}
           # Preview build: keep it out of search results. LAUNCH CHECKLIST: remove this line.
           PUBLIC_NOINDEX: 'true'
 

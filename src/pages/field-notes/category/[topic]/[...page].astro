@@ -23,6 +23,7 @@ const first = page.currentPage === 1;
 <BaseLayout
   title={first ? `${current.name} · Field Notes` : `${current.name} · Field Notes, page ${page.currentPage}`}
   description={`Field Notes entries filed under ${current.name}.`}
-  theme="field-notes">
+  theme="field-notes"
+  ogImage="/og/field-notes.jpg">
   <FieldNotesIndex page={page} lead={first ? lead : undefined} topics={topics} total={total} current={current} />
 </BaseLayout>
