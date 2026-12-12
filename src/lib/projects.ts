@@ -10,11 +10,10 @@ export async function getAllProjects(): Promise<Project[]> {
   return projects.sort((a, b) => a.data.order - b.data.order);
 }
 
-// A project gets its own page only when it's in progress and has a write-up (Markdown body).
-// Archived projects link out to the real site instead, and an in-progress project with an empty
-// body shows "Write-up coming soon" on its card.
+// A project gets its own page only when it has a write-up (Markdown body) and isn't confidential.
+// Without one, an in-progress card shows "Write-up coming soon" and an archived card links out.
 export function hasPage(project: Project): boolean {
-  return project.data.type === 'wip' && (project.body ?? '').trim().length > 0;
+  return !project.data.confidential && (project.body ?? '').trim().length > 0;
 }
 
 export async function getProjectsWithPages(): Promise<Project[]> {
