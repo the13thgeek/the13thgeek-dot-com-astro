@@ -1,0 +1,108 @@
+---
+// Standard project page: hero bento (intro + image + highlights + stack), 02 Features, 03 The story.
+// The Markdown write-up arrives through the <slot />.
+import Button from '../ds/Button.astro';
+import Section from '../ds/Section.astro';
+import Tag from '../ds/Tag.astro';
+import NextProject from './NextProject.astro';
+import { type Project } from '../../lib/projects';
+
+interface Props {
+  project: Project;
+  next?: Project;
+}
+const { project, next } = Astro.props;
+const d = project.data;   // short alias: d.title instead of project.data.title
+
+// Sections only appear when their data exists, and the numbers follow what's shown.
+let n = 1;
+const num = () => ++n;
+---
+<ol class="tg-crumbs pj-crumbs">
+  <li><a href="/projects/"><span aria-hidden="true">&larr;</span> Projects</a></li>
+  <li><span aria-current="page">{d.title}</span></li>
+</ol>
+
+<div class="tg-bento pj-hero" style="grid-auto-rows:minmax(88px, auto)">
+  <div class="tg-tile tg-tile--light pj-head s-6 r-5">
+    <Tag class="pj-head__tag">In progress</Tag>
+    <h1>{d.title}</h1>
+    <hr class="tg-card__rule" />
+    <p>{d.summary}</p>
+    {(d.url || d.repo) && (
+      <div class="pj-acts">
+        {d.url && <Button href={d.url} external>Visit project</Button>}
+        {d.repo && <Button href={d.repo} variant="secondary" icon="github" external>View code</Button>}
+      </div>
+    )}
+  </div>
+  <div class="tg-tile tg-tile--media s-6 r-5" role="img" aria-label={d.imageAlt || d.title}
+    style={`background-image:url(${d.image})`}></div>
+
+  {d.highlights && (
+    <div class="tg-ticket s-6 r-2">
+      {d.highlights.map((h, i) => (
+        <div class:list={['tg-ticket__half', i === 1 && 'tg-ticket__half--next']} style="justify-content:center">
+          <span class="tg-ticket__dir">{h.label}</span>
+          <span class="tg-ticket__title">{h.value}</span>
+        </div>
+      ))}
+    </div>
+  )}
+  <div class:list={['tg-tile', d.highlights ? 's-6' : 's-12', 'r-2']}>
+    <span class="tg-tile__label">Built with</span>
+    <ul class="tg-tags">{d.tech.map((t) => <Tag as="li" variant="outline">{t}</Tag>)}</ul>
+  </div>
+</div>
+
+{d.features && (
+  <Section num={num()} title="Features" class="pj-sec">
+    <div class="tg-tile tg-tile--light">
+      <ul class="pj-flist">
+        {d.features.map((f) => <li><b>{f.title}</b> {f.body}</li>)}
+      </ul>
+    </div>
+  </Section>
+)}
+
+<Section num={num()} title="The story" class="pj-sec">
+  <div class="tg-bento" style="grid-auto-rows:auto;align-items:start">
+    <article class="tg-tile s-8 pj-story"><div class="tg-prose"><slot /></div></article>
+    <aside class="pj-side s-4">
+      {(d.role || d.status) && (
+        <div class="tg-ticket">
+          {d.role && <div class="tg-ticket__half pj-side__half"><span class="tg-ticket__dir">Role</span><span class="tg-ticket__title">{d.role}</span></div>}
+          {d.status && <div class="tg-ticket__half tg-ticket__half--next pj-side__half"><span class="tg-ticket__dir">Status</span><span class="tg-ticket__title">{d.status}</span></div>}
+        </div>
+      )}
+      {next && <NextProject project={next} />}
+    </aside>
+  </div>
+</Section>
+
+<style>
+  .pj-crumbs { margin: var(--space-1) 0 var(--space-2); }
+  .pj-head { justify-content: flex-end; }
+  .pj-head :global(.pj-head__tag) { align-self: start; background: var(--surface); }
+  .pj-head h1 { font-size: 3.2rem; line-height: 1.05; letter-spacing: -1px; font-weight: 800; }
+  .pj-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+  :global(.tg-section.pj-sec) { padding-bottom: 0; }
+
+  /* Features: CSS columns again (like Profile's Background), two across on wide screens */
+  .pj-flist { columns: 2; column-gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
+  .pj-flist li { break-inside: avoid; padding: 10px 0; border-bottom: 1px solid rgba(0, 0, 0, .08); }
+
+  .pj-story { padding: var(--space-3) var(--space-4); }
+  .pj-side { display: flex; flex-direction: column; gap: var(--space-1); }
+  .pj-side__half { padding: var(--space-2); }
+  .pj-side__half .tg-ticket__title { font-size: 1rem; }
+
+  @media (max-width: 47.99rem) {
+    .pj-head h1 { font-size: 2.4rem; }
+    .pj-head, .pj-hero > :global(*) { grid-row: auto !important; }
+    .pj-head :global(+ .tg-tile--media) { min-height: 220px; }
+    .pj-flist { columns: 1; }
+    .pj-story { padding: var(--space-2); }
+  }
+</style>

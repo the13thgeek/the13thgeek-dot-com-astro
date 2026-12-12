@@ -23,28 +23,76 @@ const fieldNotesCollection = defineCollection({
   }),
 });
 
+// Projects: one Markdown file per project in src/content/projects.
+// Frontmatter holds the facts and structured bits; the Markdown body is the write-up ("The story").
+// A project gets its own page only when it is in progress AND its body has text (see lib/projects.ts),
+// so the Projects page never links to an empty page.
+
+// Small reusable shapes. z.object() describes an object; z.infer turns it into a TypeScript type later.
+const labelValue = z.object({ label: z.string(), value: z.string() });
+
+// One tile in the case study's "At a glance" bento. Only title and body are required;
+// the optional extras switch on a special look (big number, screenshot, player card, EXP bar, faction scores).
+const glanceTile = z.object({
+  title: z.string(),
+  body: z.string(),
+  variant: z.enum(['white', 'light', 'chrome', 'deep', 'accent', 'violet']).default('white'),
+  span: z.number().int().min(3).max(12).default(3),   // columns out of 12
+  rows: z.number().int().min(1).max(8).default(4),    // 88px rows
+  kicker: z.string().optional(),                       // small uppercase label
+  big: z.string().optional(),                          // big number, e.g. "3,653"
+  icon: z.string().optional(),                         // sprite id from public/assets/global/icons.svg
+  live: z.string().optional(),                         // pulsing red dot label, e.g. "Live on stream"
+  exp: z.number().min(0).max(100).optional(),          // example EXP bar, percent full
+  image: z.object({ src: z.string(), alt: z.string(), style: z.enum(['figure', 'card']).default('figure') }).optional(),
+  scores: z.array(z.object({ name: z.string(), score: z.number(), color: z.string(), image: z.string() })).optional(),
+});
+
 const projectsCollection = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
-    description: z.string(),
-    type: z.enum(['wip', 'archived']),
-    featured: z.boolean().default(false),
-    order: z.number().optional(),
-    image: z.string(), // path like '/assets/projects/my-project.jpg'
-    url: z.string().url().optional(),
+    summary: z.string(),                                 // 1-2 sentences for cards and the page intro
+    type: z.enum(['wip', 'archived']),                   // In progress or Archive group
+    layout: z.enum(['standard', 'caseStudy']).default('standard'),
+    order: z.number().default(99),                       // lower comes first
+    image: z.string(),                                   // card/hero image, e.g. /assets/projects/x.webp
+    imageAlt: z.string().default(''),
+    url: z.string().url().optional(),                    // live site
+    repo: z.string().url().optional(),                   // public source code
     tech: z.array(z.string()),
-    notes: z.string().optional(),
+    notes: z.string().optional(),                        // e.g. "Links to an archived copy"
 
-    bentoItems: z.array(z.object({
-      icon: z.string(),
-      title: z.string(),
-      description: z.string(),
-      size: z.enum(['default', 'large', 'wide', 'tall']).default('default'),
-      stat: z.string().optional(),
-      tags: z.array(z.string()).optional(),
-      hasFeatureIcon: z.boolean().optional(),
-    })).optional(),
+    // Show on Home. Leave out to keep a project off Home. The first one (by order) becomes the big card.
+    home: z.object({ blurb: z.string(), tag: z.string().optional() }).optional(),
+
+    // Standard project page (LayoutProject)
+    highlights: z.array(labelValue).max(2).optional(),   // the ticket under the hero
+    features: z.array(z.object({ title: z.string(), body: z.string() })).optional(),
+    role: z.string().optional(),
+    status: z.string().optional(),
+
+    // Case study page (LayoutCaseStudy). Required when layout is caseStudy.
+    caseStudy: z.object({
+      badge: z.string(),                                 // e.g. "Case study · Live"
+      tagline: z.string(),                               // the one-line positioning
+      ticket: z.array(labelValue).length(4),             // role, timeline, release, runs on
+      glance: z.array(glanceTile),
+      architecture: z.object({
+        intro: z.string(),
+        lanes: z.array(z.object({
+          label: z.string(),
+          ordered: z.boolean().default(true),            // false = a plain list without arrows
+          steps: z.array(z.object({ name: z.string(), note: z.string(), hub: z.boolean().default(false) })),
+        })),
+      }),
+      inspiredBy: z.array(z.object({ name: z.string(), note: z.string() })),
+      impact: z.object({ asOf: z.string(), intro: z.string(), stats: z.array(labelValue) }),
+      releases: z.array(z.object({ version: z.string(), date: z.string(), note: z.string() })),
+      upNext: z.object({ title: z.string(), body: z.string() }),
+    }).optional(),
+  }).refine((p) => p.layout !== 'caseStudy' || p.caseStudy, {
+    message: 'layout: caseStudy needs a caseStudy block in the frontmatter',
   }),
 });
 
