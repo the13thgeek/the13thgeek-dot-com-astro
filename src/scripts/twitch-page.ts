@@ -41,7 +41,10 @@ function showLive(live: LiveStream) {
   const state = $('[data-screen-state]', band)!;
   const back = $<HTMLButtonElement>('[data-screen-back]', band)!;
   const snaps = [...band.querySelectorAll<HTMLButtonElement>('[data-snap]')];
-  const urls = new Map<SnapshotMin, string>([[0, snapshotUrl(0)]]);
+  // The current frame comes straight from Twitch (live-data's thumbnail_url), so it's right even before
+  // theCloud's snapshot updater has run. theCloud's 0min.jpg is only the fallback.
+  const nowUrl = live.thumbnail_url ? `${live.thumbnail_url}${live.thumbnail_url.includes('?') ? '&' : '?'}t=${Date.now()}` : snapshotUrl(0);
+  const urls = new Map<SnapshotMin, string>([[0, nowUrl]]);
   snaps.forEach((b) => {
     const min = Number(b.dataset.snap) as SnapshotMin;
     urls.set(min, snapshotUrl(min));
