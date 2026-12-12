@@ -63,11 +63,12 @@ caseStudy:
       span: 6
       rows: 3
       body: "139 guests for 2026. Panels and photo ops point at the guest they feature, so a guest's page builds itself from the schedule."
-    - title: Open source
-      kicker: Apache-2.0
+    - title: Recommended by the con
+      kicker: "@officialpowermorphicon"
+      icon: trophy
       variant: light
       rows: 3
-      body: "The code is public on GitHub, changelog and all."
+      body: "The official account told attendees to use it, in an Instagram Story."
 
   architecture:
     intro: "Version 1 was a quick fix: data typed into JSON, rebuilt and redeployed for every change. Version 2 moved the schedule into Sanity, so updates go live without touching the code."
@@ -157,7 +158,14 @@ I relaunched in June 2026 with the confirmed guests and filled in panels and pho
 
 ### Convention weekend
 
-Schedules move a lot in the last week. PMC staff started sending me changes directly, and I pushed updates every day from Day Zero to the wrap-up. The official Power Morphicon Instagram recommended the Planner to attendees in a Story, which is the nicest thing a fan project can hear.
+Schedules move a lot in the last week. PMC staff reached out, and we coordinated on schedule changes so the Planner stayed accurate. I pushed updates every day from Day Zero to the wrap-up.
+
+It mattered on the floor, too. One attendee told me the Planner was the only way they found out about a Lightspeed Rescue group photo op, because it wasn't listed on the official site.
+
+<figure class="shot shot--side">
+  <img src="/assets/projects/pmc-ig-story.webp" width="440" height="660" loading="lazy" alt="Instagram Story from @officialpowermorphicon: “We heavily recommend people take advantage of this awesome fan project and support it’s creator @the13thgeek”, over my post announcing PMC Planner 2026">
+  <figcaption><b>The official account noticed.</b> Power Morphicon shared the Planner in an Instagram Story: “We heavily recommend people take advantage of this awesome fan project.” For a fan project, that's the best review there is.</figcaption>
+</figure>
 
 ### What's still manual
 
