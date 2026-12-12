@@ -7,5 +7,5 @@ kind: Interactive kiosk
 years: "2016"
 image: /assets/projects/300mainkiosk.webp
 tech: ["HTML5", "jQuery", "LEAP Motion"]
-notes: Retired in April 2022.
+notes: Retired in April 2024, after eight years in the lobby.
 ---
