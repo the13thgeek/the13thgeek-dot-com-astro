@@ -2,9 +2,9 @@
 // theMainframe ranking, VODs and clips. Everything here is progressive: without data the page
 // keeps its offline content and shows short "find it on Twitch" fallbacks.
 import {
-  getLive, getVods, getClips, getRanking, snapshotUrl,
+  getLive, getVods, getClips, getRanking, snapshotUrl, boxArt,
   vodDuration, clipDuration, sized, shortDate, clockTime, uptime, cleanTitle,
-  type LiveStream, type Vod, type Clip, type RankItem,
+  type LiveStream, type Vod, type Clip, type RankItem, type SnapshotMin,
 } from '../lib/twitch';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
@@ -14,35 +14,6 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 // ---------- 01 On air ----------
 
-/** Break text into lines that fit `perLine` characters, by word, max `maxLines` (the last one ends with …). */
-function toLines(text: string, perLine: number, maxLines: number): string[] {
-  const words = text.toUpperCase().split(/\s+/).filter(Boolean);
-  const lines: string[] = [];
-  let cur = '';
-  for (const w of words) {
-    const word = w.length > perLine ? w.slice(0, perLine - 1) + '…' : w;
-    if (!cur) cur = word;
-    else if ((cur + ' ' + word).length <= perLine) cur += ' ' + word;
-    else { lines.push(cur); cur = word; }
-  }
-  if (cur) lines.push(cur);
-  if (lines.length > maxLines) {
-    lines.length = maxLines;
-    const last = lines[maxLines - 1];
-    lines[maxLines - 1] = (last.length >= perLine ? last.slice(0, perLine - 1) : last) + '…';
-  }
-  return lines;
-}
-
-function fillFlap(el: HTMLElement, text: string, maxLines: number) {
-  const tile = parseFloat(getComputedStyle(el).getPropertyValue('--w')) || 26;
-  const perLine = Math.max(6, Math.floor((el.clientWidth + 3) / (tile + 3)));
-  let n = 0;
-  el.innerHTML = toLines(text, perLine, maxLines)
-    .map((line) => `<span class="ln">${[...line].map((ch) => `<i style="--d:${(n++) * 30}ms">${ch === ' ' ? '&nbsp;' : esc(ch)}</i>`).join('')}</span>`)
-    .join('');
-}
-
 function showLive(live: LiveStream) {
   const band = $('#on-air');
   const np = $('#now-playing');
@@ -50,46 +21,44 @@ function showLive(live: LiveStream) {
   band.hidden = false;
   if (np) np.hidden = true; // only one h1 / hero at a time
 
-  const values = {
-    title: cleanTitle(live.title),
-    game: live.game_name,
-    start: clockTime(live.started_at),
-    viewers: String(live.viewer_count).padStart(3, '0'),
-  };
-  const lines = { title: 3, game: 2, start: 1, viewers: 1 } as const;
-  // `keyof typeof values` = the union 'title' | 'game' | 'start' | 'viewers'
-  const render = () => (Object.keys(values) as (keyof typeof values)[]).forEach((k) => {
-    const flap = $(`[data-flap="${k}"]`, band);
-    if (flap) fillFlap(flap, values[k], lines[k]);
-    const sr = $(`[data-sr="${k}"]`, band);
-    if (sr) sr.textContent = values[k];
-  });
-  render();
-  // Re-flow the tiles if the board changes width (rotate phone, resize window)
-  let w = 0;
-  new ResizeObserver(([e]) => { if (Math.abs(e.contentRect.width - w) > 20) { w = e.contentRect.width; render(); } }).observe($('.oa__board', band)!);
+  // Ticket text. textContent never parses HTML, so Twitch titles are safe here without esc()
+  const set = (k: string, v: string) => { const el = $(`[data-live="${k}"]`, band); if (el) el.textContent = v; };
+  set('title', cleanTitle(live.title));
+  set('game', live.game_name || 'Just chatting');
+  set('start', clockTime(live.started_at));
+  set('viewers', String(live.viewer_count));
+  const art = $<HTMLImageElement>('[data-live="boxart"]', band);
+  if (art && live.game_id) { art.src = boxArt(live.game_id); art.hidden = false; }
 
-  // Uptime clock
+  // Uptime clock: the only thing that ticks, computed in the browser from started_at
   const up = $('[data-uptime]', band)!;
   const tick = () => { up.textContent = uptime(live.started_at); };
   tick();
   setInterval(tick, 1000);
 
-  // Gate window: live snapshot, with replays of the 5 and 10 minute snapshots
-  const img = $<HTMLImageElement>('[data-gate-img]', band)!;
-  const state = $('[data-gate-state]', band)!;
-  const back = $<HTMLButtonElement>('[data-gate-back]', band)!;
-  const deps = [...band.querySelectorAll<HTMLButtonElement>('[data-dep]')];
-  const show = (min: 0 | 5 | 10) => {
-    img.src = snapshotUrl(min);
+  // Screen tile shows the current frame; the strip holds the earlier ones and replays them in the screen
+  const img = $<HTMLImageElement>('[data-screen-img]', band)!;
+  const state = $('[data-screen-state]', band)!;
+  const back = $<HTMLButtonElement>('[data-screen-back]', band)!;
+  const snaps = [...band.querySelectorAll<HTMLButtonElement>('[data-snap]')];
+  const urls = new Map<SnapshotMin, string>([[0, snapshotUrl(0)]]);
+  snaps.forEach((b) => {
+    const min = Number(b.dataset.snap) as SnapshotMin;
+    urls.set(min, snapshotUrl(min));
+    const thumb = $<HTMLImageElement>('[data-snap-img]', b)!;
+    thumb.src = urls.get(min)!;
+    thumb.onerror = () => b.closest('li')?.remove(); // theCloud hasn't captured that one yet
+    b.addEventListener('click', () => show(min));
+  });
+  const show = (min: SnapshotMin) => {
+    img.src = urls.get(min)!;
     img.alt = min ? `Snapshot of the stream from ${min} minutes ago` : 'Live snapshot of the stream';
-    deps.forEach((d) => d.setAttribute('aria-pressed', String(Number(d.dataset.dep) === min)));
+    snaps.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.snap) === min)));
     state.innerHTML = min ? `&#8634; Replay -${String(min).padStart(2, '0')}:00` : '&#9679; Live';
     state.style.background = min ? 'var(--chrome)' : '';
     back.hidden = !min;
   };
-  deps.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.dep) as 5 | 10)));
-  back.addEventListener('click', () => show(0));
+  back.addEventListener('click', () => { show(0); snaps[0]?.focus(); });
   show(0);
 }
 

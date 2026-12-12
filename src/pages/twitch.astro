@@ -7,7 +7,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/ds/Section.astro';
 import NowPlaying from '../components/twitch/NowPlaying.astro';
-import OnAirFlap from '../components/twitch/OnAirFlap.astro';
+import OnAir from '../components/twitch/OnAir.astro';
 
 const crew = [
   { handle: 'the13thgeek', role: 'Streamer', img: 'the13thgeek', r: -4, top: 42 },
@@ -19,7 +19,7 @@ const discord = 'https://discord.gg/GdsHhkJD9v';
 const twitch = 'https://twitch.tv/the13thgeek';
 ---
 <BaseLayout title="Twitch" description="Variety streams, collabs with friends, and theMainframe: the game layer behind my Twitch channel." theme="twitch">
-  <OnAirFlap />
+  <OnAir />
   <NowPlaying />
 
   <div class="tg-container">
