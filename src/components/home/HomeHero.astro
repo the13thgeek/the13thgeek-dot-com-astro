@@ -10,7 +10,8 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
   delay: (((i * 53) % 62) / 10 + 0.9).toFixed(1),
 }));
 ---
-<div class="tg-bento home-hero" style="grid-auto-rows:96px">
+<!-- minmax: rows are 96px, but grow when the text needs more room (narrow screens) instead of clipping it -->
+<div class="tg-bento home-hero" style="grid-auto-rows:minmax(96px, auto)">
   <div class="tg-hero tg-hero--home s-8 r-3">
     <h1 class="tg-hero__title">
       <span class="tg-heading__num" aria-hidden="true">01</span>
@@ -76,6 +77,11 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
   .home-peek__grid i:global(.off) { transform: scaleX(.0001); }
   @keyframes peek-sparkle { 0%, 100% { background-color: var(--accent); } 4% { background-color: #fff; } 10% { background-color: var(--accent); } }
   @media (prefers-reduced-motion: reduce) { .home-peek__grid i { animation: none; transition: none; } }
+
+  // Tablet widths: the two halves get narrow, so trim their side padding
+  @media (max-width: 61.99rem) {
+    .home-defs .tg-ticket__half { padding-inline: var(--space-2); }
+  }
 
   @media (max-width: 47.99rem) {
     .home-hero { grid-auto-rows: auto !important; }
