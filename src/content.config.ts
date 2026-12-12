@@ -91,7 +91,8 @@ const projectsCollection = defineCollection({
         })),
       }),
       inspiredBy: z.array(z.object({ name: z.string(), note: z.string() })),
-      impact: z.object({ asOf: z.string(), intro: z.string(), stats: z.array(labelValue) }),
+      // `from` is optional: set it to show a before → after pair, e.g. from "100", value "440".
+      impact: z.object({ asOf: z.string(), intro: z.string(), stats: z.array(labelValue.extend({ from: z.string().optional() })) }),
       releases: z.array(z.object({ version: z.string(), date: z.string(), note: z.string() })),
       upNext: z.object({ title: z.string(), body: z.string() }),
     }).optional(),
