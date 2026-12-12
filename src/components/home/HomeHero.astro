@@ -18,9 +18,9 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
     </h1>
     <p class="tg-hero__sub">Web experience creator, a.k.a. <span class="tg-text-gradient">@the13thgeek</span></p>
     <p class="home-hero__role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</p>
-    <!-- Goes straight to the résumé once site.resume is set; until then, to the Profile page -->
+    <!-- Goes straight to the résumé once site.resume is set (local or hosted); until then, to the Profile page. The label follows the link. -->
     <a class="home-hero__avail" href={site.resume ?? '/profile'}
-      {...(resumeExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Open to work &middot; {resumeExternal ? 'Résumé' : 'Profile'}</a>
+      {...(resumeExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Open to work &middot; {site.resume ? 'Résumé' : 'Profile'}</a>
   </div>
 
   <div class="tg-tile tg-tile--media home-peek s-4 r-5" role="img" aria-label="Photo of #Name, revealed as you play with the tiles"
