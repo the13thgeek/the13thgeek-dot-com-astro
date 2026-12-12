@@ -5,7 +5,7 @@ type: archived
 order: 10
 years: "2014–2021"
 image: /assets/projects/artisreit.webp
-url: https://artisreit.com
+url: https://web.archive.org/web/20211204130219/https://www.artisreit.com/
 notes: The company is now RFA Financial and the site has changed, so this links to an archived copy.
 tech: ["PHP", "WordPress", "Bootstrap"]
 ---
