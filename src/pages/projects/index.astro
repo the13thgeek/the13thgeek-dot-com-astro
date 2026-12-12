@@ -55,7 +55,9 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
               <Wrap class:list={['tg-card', 'pj-feature', link.kind === 'link' && 'pj-linked']} href={link.kind === 'link' ? link.href : undefined}>
                 <div class="tg-card__media" style={`background-image:url(${p.data.image})`}></div>
                 <div class="tg-card__body">
-                  <Tag>{p.data.layout === 'caseStudy' ? 'Case study' : 'In progress'}</Tag>
+                  {/* The section heading already says "Now building", so the tag says what's different:
+                      the case study badge for flagships, otherwise the project's stage */}
+                  {(p.data.caseStudy?.badge ?? p.data.stage) && <Tag>{p.data.caseStudy?.badge ?? p.data.stage}</Tag>}
                   <h3 class="tg-card__title">{p.data.title}</h3>
                   <hr class="tg-card__rule" />
                   <p>{p.data.summary}</p>

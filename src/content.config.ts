@@ -62,6 +62,7 @@ const projectsCollection = defineCollection({
     url: z.string().url().optional(),                    // live site
     repo: z.string().url().optional(),                   // public source code
     tech: z.array(z.string()),
+    stage: z.string().optional(),                        // short status for the card tag, e.g. "Live" or "In beta"
     notes: z.string().optional(),                        // e.g. "Links to an archived copy"
     years: z.string().optional(),                        // e.g. "2018–2021", shown on archive cards
 
