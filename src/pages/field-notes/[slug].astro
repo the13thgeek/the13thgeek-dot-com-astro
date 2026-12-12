@@ -83,6 +83,8 @@ const shares = [
               <li><button class="tg-btn tg-btn--icon fn-copy" type="button" data-url={url} aria-label="Copy link"><Icon id="copy" width="20" height="20" decorative /></button></li>
             </ul>
             {/* The toast is always in the page (empty) so screen readers notice when text appears in it */}
+            {/* Reading progress: a thin bar that fills as you scroll through the post. Pure CSS, decorative */}
+            <div class="fn-progress" aria-hidden="true"><span></span></div>
             <p class="tg-toast fn-toast" role="status" hidden><img class="tg-emote" src="/assets/global/emotes/emote-wink.webp" alt="" width="32" height="32" /><span>Link copied!</span></p>
           </div>
         </aside>
@@ -153,6 +155,26 @@ const shares = [
   .fn-toast[hidden] { display: none; }
 
   .fn-ticket { margin-top: var(--space-2); }
+
+  /* Reading progress (desktop only, where the sidebar sticks beside the post).
+     The post tile publishes a "view timeline" called --post; timeline-scope lets the sidebar see it.
+     The bar's scaleX goes 0 -> 1 from "post top reaches the top of the screen" (entry 100%)
+     to "post bottom reaches the bottom of the screen" (exit 0%). No JavaScript.
+     Browsers without scroll-driven animations just don't show the bar. */
+  .fn-progress { display: none; }
+  @supports (animation-timeline: view()) {
+    @media (min-width: 64rem) {
+      .fn-body { timeline-scope: --post; }
+      .fn-body__main { view-timeline: --post block; }
+      .fn-progress { display: block; height: 4px; margin-top: 14px; border-radius: 2px; background: var(--surface); overflow: hidden; }
+      .fn-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0);
+        animation-name: fn-read; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto;
+        animation-range: entry 100% exit 0%; }
+      /* Kept in its own rule so the CSS minifier doesn't fold it into an `animation:` shorthand Chrome can't read */
+      .fn-progress > span { animation-timeline: --post; }
+    }
+  }
+  @keyframes fn-read { to { transform: scaleX(1); } }
 
   @media (max-width: 63.99rem) {
     .fn-head h1 { font-size: 2.4rem; }
