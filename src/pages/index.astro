@@ -5,6 +5,7 @@ import Bento from '../components/ds/Bento.astro';
 import Section from '../components/ds/Section.astro';
 import Tag from '../components/ds/Tag.astro';
 import Button from '../components/ds/Button.astro';
+import ResumeButton from '../components/ds/ResumeButton.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import projects from '../data/projects.json';
 import { getLatestFieldNotes, formatDate } from '../lib/fieldNotes';
@@ -102,7 +103,7 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
           <p class="h3">hello@the13thgeek.com</p>
           <div class="tg-connect__actions">
             <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
-            <!-- Résumé (PDF) button goes here once the file is in public/ -->
+            <ResumeButton />
           </div>
         </div>
       </div>

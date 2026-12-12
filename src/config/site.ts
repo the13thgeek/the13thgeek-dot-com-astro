@@ -5,7 +5,20 @@
 // Exported on its own so that script bundles only these two strings, not the whole site object.
 export const email = { user: 'hello', domain: 'the13thgeek.com' };
 
-export const site = {
+// The shape of the site settings. Writing it out lets TypeScript catch typos and missing values
+// anywhere `site` is used. The `?` marks a property that may be left out.
+interface SiteConfig {
+  url: string;
+  handle: string;
+  ownerName: string;
+  role: string;
+  tagline: string;
+  since: number;
+  email: { user: string; domain: string };
+  resume?: string; // a path in public/ ('/resume.pdf') or a full URL if it's hosted elsewhere
+}
+
+export const site: SiteConfig = {
   url: 'https://the13thgeek.com',
   handle: '@the13thgeek',
   ownerName: 'Aldreich Aguilar',
@@ -13,6 +26,9 @@ export const site = {
   tagline: 'Full-stack developer & designer in Toronto. Streams on Twitch, writes Field Notes, still afraid of blue shells.',
   since: 2011,
   email,
+  // Résumé link. Leave it commented out until the PDF exists: every Résumé button hides itself
+  // while this is missing. Set it once and the header, Let's Connect, hero pill and Profile all follow.
+  // resume: '/resume.pdf',
 };
 
 // Main navigation. `hue` is each section's colour dot; `theme` matches data-theme on <body>.

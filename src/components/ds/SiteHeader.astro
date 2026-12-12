@@ -5,6 +5,7 @@
 import Logo from './Logo.astro';
 import Button from './Button.astro';
 import { nav } from '../../config/site';
+import ResumeButton from './ResumeButton.astro';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(href + '/');
@@ -36,7 +37,7 @@ const isCurrent = (href: string) => href === '/' ? path === '/' : path === href 
       </ul>
       <div class="tg-nav__actions">
         <Button href="#" icon="email" data-email>Email me</Button>
-        <!-- Résumé button goes here once the PDF is in public/ -->
+        <ResumeButton />
       </div>
     </nav>
   </div>

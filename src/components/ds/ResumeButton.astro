@@ -1,0 +1,22 @@
+---
+// Résumé button, used wherever the résumé is offered (header menu, Let's Connect, Profile).
+// It renders nothing until `resume` is set in src/config/site.ts.
+import Button from './Button.astro';
+import { site } from '../../config/site';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+}
+const { variant = 'secondary' } = Astro.props;
+
+// site.resume is `string | undefined` because it's optional in SiteConfig.
+const href = site.resume;
+// `?.` only calls startsWith if href exists; `?? false` covers the case where it doesn't.
+// A full URL means it's hosted elsewhere: open it in a new tab (↗) instead of downloading.
+const external = href?.startsWith('http') ?? false;
+---
+{href && (
+  <Button href={href} variant={variant} icon="download" external={external} download={!external}>
+    Résumé (PDF)
+  </Button>
+)}
