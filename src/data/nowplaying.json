@@ -1,34 +1,34 @@
 [
   {
-    "game_id": "dreamdaddy",
-    "game_title": "Dream Daddy: A Dad Dating Simulator",
-    "stream_title": "Puns, Pride and Pixelated Love",
-    "schedule": "Fridays @ 8pm EST",
-    "description": "For Pride Month, @the13thgeek's on the ultimate quest: dad jokes, dating, and digital romance. Will he find love... or just more awkward puns?",
+    "game_id": "pwashsim2",
+    "game_title": "PowerWash Simulator 2",
+    "stream_title": "Clean the Spilled Tea",
+    "schedule": null,
+    "description": "Tonight's to-do: one filthy skatepark, chat spilling the tea, zero rush. Easily the comfiest stream I do!",
     "show_game": true
   },
   {
     "game_id": "rivals",
     "game_title": "Marvel Rivals",
-    "stream_title": "Age of Ultron",
+    "stream_title": "Doomsday",
     "schedule": null,
-    "description": "Superheroes, supervillains, and super chaos! Watch as @the13thgeek assembles the ultimate team... or gets yeeted across the battlefield.",
+    "description": "Tank, support or DPS? Chat may or may not pick my role for Season 11, and I live with the consequences. Lobby's open!",
     "show_game": true
   },
   {
-    "game_id": "halo2",
-    "game_title": "Halo 2",
-    "stream_title": "The Arbiter Rises",
-    "schedule": "Tuesdays @ 8pm EST",
-    "description": "The fight continues! @the13thgeek jumps back into the war with dual wielding, betrayals and more epic one-liners than he can handle.",
+    "game_id": "cs2",
+    "game_title": "Cities: Skylines II",
+    "stream_title": "We Built This City!",
+    "schedule": null,
+    "description": "I zone, chat votes on the big projects (more trams!), and traffic still wins. Watch me learn why roundabouts exist.",
     "show_game": true
   },
   {
-    "game_id": "botw",
-    "game_title": "The Legend of Zelda: Breath of the Wild (NS2)",
-    "stream_title": "Saving Hyrule After Dinner",
-    "schedule": "Saturdays @ 7pm EST",
-    "description": "Link wakes up after 108 years, and @the13thgeek immediately gets distracted by cooking, climbing and setting things on fire... this time on Full HD!",
+    "game_id": "bgate3",
+    "game_title": "Baldur's Gate 3",
+    "stream_title": "Who's Unencumbered Now?",
+    "schedule": null,
+    "description": "A full party of friends and zero plans. I'm the wizard-sorcerer who casts first and reads the spell description later.",
     "show_game": true
   },
   {
@@ -76,8 +76,8 @@
     "game_title": "Resident Evil 5",
     "stream_title": "Kijuju Carnage",
     "schedule": null,
-    "description": "@the13thgeek and friends face zombies, explosions, and co-op madness. Will they survive? Probably not, but it'll be epic!",
-    "show_game": false
+    "description": "We face zombies, explosions, and co-op madness. Will we survive? Probably not, but it's more clipping material!",
+    "show_game": true
   },
   {
     "game_id": "helldivers2",
@@ -85,6 +85,6 @@
     "stream_title": "Operation Whiskey Tango Foxtrot",
     "schedule": "Thursdays @ 8pm EST",
     "description": "@the13thgeek teams up with streamers to take on alien hordes in space, causing chaos and accidental explosions. Friendly fire? Definitely.",
-    "show_game": true
+    "show_game": false
   } 
 ]
