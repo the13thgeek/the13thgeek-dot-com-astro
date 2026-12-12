@@ -24,17 +24,17 @@ const twitch = 'https://twitch.tv/the13thgeek';
 
   <div class="tg-container">
     <Section num={2} title="theMainframe™" srText="theMainframe" more={{ href: 'https://mainframe.the13thgeek.com/', label: 'access theMainframe' }}>
-      <div class="tg-bento tw-mf" style="grid-auto-rows:96px">
-        <a class="tg-tile tg-tile--media s-7 r-4 tw-mf__hero" href="/projects/the-mainframe/" style="background-image:url(/assets/projects/themainframe.webp)">
+      <div class="tg-bento tw-mf">
+        <a class="tg-tile tg-tile--media s-7 tw-mf__hero" href="/projects/the-mainframe/" style="background-image:url(/assets/projects/themainframe.webp)">
           <div class="tg-tile__body">
             <h3 class="h3">Levels, stats and leaderboards</h3>
             <span class="meta">Chat, earn, level up. Synced from the stream. Read the case study &rarr;</span>
           </div>
         </a>
-        <div class="tg-tile tg-tile--light s-5 r-4">
+        <div class="tg-tile tg-tile--light s-5 tw-mf__side">
           <h3 class="h3">Top operatives</h3>
-          <ol class="tw-lb" data-ranking aria-live="polite">
-            {[1, 2, 3, 4, 5].map((n) => <li class="tw-skel"><span class="dot">{String(n).padStart(2, '0')}</span><span></span><span></span></li>)}
+          <ol class="tw-ops" data-ranking aria-live="polite">
+            {[1, 2, 3].map(() => <li class="tw-op tw-skel"><div class="tw-op__np"></div><div class="tw-op__info"></div></li>)}
           </ol>
           <p class="meta" data-ranking-note>Ranked by EXP this season</p>
         </div>
@@ -133,12 +133,23 @@ const twitch = 'https://twitch.tv/the13thgeek';
   /* theMainframe leaderboard */
   .tw-mf__hero { text-decoration: none; }
   .tw-mf__hero .meta { color: #fff; opacity: .9; }
-  .tw-lb { list-style: none; padding: 0; margin: 8px 0 auto; }
-  .tw-lb :global(li) { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 40px; border-bottom: 1px dashed var(--line); }
-  .tw-lb :global(.dot) { font: 800 1rem/1 var(--font-dot); }
-  .tw-lb :global(li .dot:first-child) { color: var(--deep); }
-  .tw-lb :global(.name) { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tw-lb .tw-skel { background: none !important; }
+  /* Top operatives: one white card per player, nameplate on top, LV | name | title below.
+     Cards are built by the script, so their classes need :global(). */
+  .tw-mf { grid-auto-rows: auto; }
+  .tw-mf__hero { min-height: 100%; }
+  .tw-mf__side { gap: var(--space-1); }
+  .tw-ops { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .tw-ops :global(.tw-op) { background: var(--surface); border-radius: var(--radius-md); overflow: hidden; }
+  .tw-ops :global(.tw-op__np) { position: relative; aspect-ratio: 4 / 1; background: var(--deep); } /* nameplate files are 600x150 */
+  .tw-ops :global(.tw-op__np img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tw-ops :global(.tw-op__rank) { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.7); color: #fff; font: 800 .9rem/1 var(--font-dot); padding: 5px 7px; border-radius: 6px; }
+  .tw-ops :global(.tw-op__info) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 8px 12px; min-height: 36px; box-sizing: border-box; }
+  .tw-ops :global(.tw-op__lv) { font: 800 1.15rem/1 var(--font-dot); color: var(--deep); white-space: nowrap; }
+  .tw-ops :global(.tw-op__lv small) { font-size: .7rem; margin-right: 2px; }
+  .tw-ops :global(.tw-op__name) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tw-ops :global(.tw-op__title) { font-size: .8rem; color: var(--ink-muted); white-space: nowrap; }
+  .tw-ops .tw-skel { background: var(--surface) !important; }
+  .tw-ops .tw-skel .tw-op__np { background: var(--line); }
 
   /* VOD cards (built by the script) */
   .tw-vods { margin: var(--space-3) 0; }

@@ -76,8 +76,14 @@ function showRanking(rows: RankItem[] | null) {
       : 'The leaderboard is taking a break. See it on theMainframe.';
     return;
   }
-  list.innerHTML = rows.slice(0, 5).map((r, i) =>
-    `<li><span class="dot">${String(i + 1).padStart(2, '0')}</span><span class="name">${esc(r.twitch_display_name)}</span><span class="dot">LV ${r.level}</span></li>`).join('');
+  // Nameplate is decorative (alt=""), the name is what matters. sysname is a file name, so allow only safe characters
+  list.innerHTML = rows.slice(0, 3).map((r, i) => {
+    const plate = /^[\w-]+$/.test(r.sysname ?? '') ? `<img src="/assets/twitch/nameplates/${r.sysname}.webp" alt="" width="600" height="150" loading="lazy">` : '';
+    return `<li class="tw-op">
+      <div class="tw-op__np">${plate}<span class="tw-op__rank"><span class="tg-sr">Rank </span>${String(i + 1).padStart(2, '0')}</span></div>
+      <div class="tw-op__info"><span class="tw-op__lv"><small>LV</small>${r.level}</span><b class="tw-op__name">${esc(r.twitch_display_name)}</b><span class="tw-op__title">${esc(r.equipped_title ?? '')}</span></div>
+    </li>`;
+  }).join('');
 }
 
 // ---------- 03 VODs ----------

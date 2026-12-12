@@ -43,6 +43,9 @@ export interface RankItem {
   twitch_display_name: string;
   level: number;
   twitch_avatar: string;
+  sysname: string;                   // equipped nameplate = file name in /assets/twitch/nameplates/
+  active_nameplate: string;          // nameplate's display name
+  equipped_title?: string | null;    // custom titles aren't in theMainframe yet; shown when they arrive
 }
 
 type MockMode = 'live' | 'offline';
@@ -93,11 +96,11 @@ export async function getClips(): Promise<Clip[]> {
   return (await cloudPost<Clip[]>('/twitch/live-clips')) ?? [];
 }
 
-/** Top 5 by EXP. [] = theCloud answered but nobody was active this past month; null = theCloud unreachable. */
+/** Top 3 by EXP. [] = theCloud answered but nobody was active this past month; null = theCloud unreachable. */
 export async function getRanking(): Promise<RankItem[] | null> {
   const m = mockMode();
   if (m) return (await mock()).ranking;
-  return cloudPost<RankItem[]>('/mainframe/ranking', { rank_type: 'exp', items_to_show: 5 });
+  return cloudPost<RankItem[]>('/mainframe/ranking', { rank_type: 'exp', items_to_show: 3 });
 }
 
 /** Minutes ago of each snapshot theCloud keeps. 0 is the current frame (the screen tile). */

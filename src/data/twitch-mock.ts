@@ -29,5 +29,7 @@ export const clips: Clip[] = clipTitles.map((title, i) => ({
 }));
 
 export const ranking: RankItem[] = [
-  ['pixelpal', 42], ['morphin_mo', 39], ['chibivolt', 35], ['nyan_ranger', 31], ['gate13', 28],
-].map(([twitch_display_name, level]) => ({ twitch_display_name: String(twitch_display_name), level: Number(level), twitch_avatar: '' }));
+  { twitch_display_name: 'pixelpal', level: 42, twitch_avatar: '', sysname: 'stratos', active_nameplate: 'Team Stratos', equipped_title: 'Sky Marshal' },
+  { twitch_display_name: 'morphin_mo', level: 39, twitch_avatar: '', sysname: '2025vinyl', active_nameplate: '2025 Vinyl' },
+  { twitch_display_name: 'chibivolt_the_long_name', level: 35, twitch_avatar: '', sysname: 'sakurap', active_nameplate: 'Sakura', equipped_title: 'Heist Mastermind' },
+];
