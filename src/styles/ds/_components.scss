@@ -40,7 +40,7 @@
 @media (prefers-reduced-motion: reduce) { .tg-more::after { transition: none; } }
 
 /* Hero: one component, two variants (was SectionHero, SectionHero2, HeadingCard) */
-.tg-hero { border-radius: var(--radius-lg); padding: var(--space-3); background: var(--accent); color: var(--on-accent); }
+.tg-hero { margin-top: var(--space-1); border-radius: var(--radius-lg); padding: var(--space-3); background: var(--accent); color: var(--on-accent); }
 .tg-hero__title { --lh: 1.1; --num: .45; font-size: 4rem; font-weight: 800; }
 .tg-hero__sub { font-size: 2rem; font-weight: 300; padding-left: 1.6em; opacity: .9; }
 .tg-hero--home { background: var(--chrome); color: #ffffff; min-height: 300px; display: flex; flex-direction: column; justify-content: center; }
