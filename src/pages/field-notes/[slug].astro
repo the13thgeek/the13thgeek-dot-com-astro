@@ -33,7 +33,7 @@ const shares = [
   { label: 'Share by email', icon: 'email', href: `mailto:?subject=${t}&body=${u}` },
 ];
 ---
-<BaseLayout title={title} description={excerpt} theme="field-notes">
+<BaseLayout title={title} description={excerpt} theme="field-notes" ogImage={`/og/field-notes/${note.id}.jpg`}>
   <div class="tg-container">
     <ol class="tg-crumbs fn-crumbs">
       <li><a href="/field-notes/"><span aria-hidden="true">&larr;</span> Field Notes</a></li>
