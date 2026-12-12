@@ -36,7 +36,10 @@ const { fn, arg = '', srTitle, items, light = false } = Astro.props;
   .pf-hist li { display: flex; flex-direction: column; gap: 2px; }
   .pf-hist b { font-size: 1rem; }
   .pf-hist span { font-size: .92rem; }
-  .pf-dot { font-family: var(--font-dot); font-weight: 800; }
+  // Years: same colour rule as the code headings: accent on white tiles, deep on light tiles
+  // (red on white is 4.97:1; red on light pink would only be 3.5:1, so light tiles use deep at 9.1:1)
+  .pf-dot { font-family: var(--font-dot); font-weight: 800; color: var(--accent); }
+  .tg-tile--light .pf-dot { color: var(--deep); }
   // Slot content (skills) shares the card's type styles
   .pf-card :global(h4) { font-size: .95rem; margin-top: 10px; color: var(--deep); }
   .pf-card :global(p) { font-size: .92rem; }

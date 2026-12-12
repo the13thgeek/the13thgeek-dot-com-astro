@@ -36,12 +36,12 @@ const irlTabs = [
         <span class="pf-pill">Open to work!</span>
         <span class="pf-role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</span>
         <h2 class="pf-name">#Name<small>[ˈ#neɪm]</small></h2>
-        <p>#Name is a Toronto-based developer who codes with creativity, and surprisingly not always glued to his screen.<sup><a href="#fn1" id="fnref1" aria-label="Footnote 1">*</a></sup> He likes poutine, binging NBC comedies and staring up at the CN Tower.</p>
+        <p>#Name is a Toronto-based developer who codes with creativity, and surprisingly not always glued to his screen.<sup><a class="pf-fn" href="#fn1" id="fnref1" aria-label="Footnote 1">1</a></sup> He likes poutine, binging NBC comedies and staring up at the CN Tower.</p>
         <div class="pf-acts">
           <ResumeButton variant="primary" />
           <Button href={linkedin} variant="secondary" icon="linkedin" external>LinkedIn</Button>
         </div>
-        <p class="pf-foot" id="fn1"><span aria-hidden="true">*</span> (boldly) assuming video games don't count <a href="#fnref1" aria-label="Back to text">↩</a></p>
+        <p class="pf-foot" id="fn1"><span class="pf-fn pf-fn--static" aria-hidden="true">1</span> (boldly) assuming video games don't count <a href="#fnref1" aria-label="Back to text">↩</a></p>
       </div>
 
       <div class="tg-tile pf-photo s-4 r-6">
@@ -157,7 +157,7 @@ const irlTabs = [
       </div>
     </Section>
 
-    <Section num={6} title="Let's Connect">
+    <Section num={6} title="Interested? Let's talk">
       <div class="tg-tile tg-tile--accent tg-connect">
         <img class="tg-emote tg-emote--peek" src="/assets/global/emotes/emote-peace.webp" alt="" width="150" height="150" loading="lazy" />
         <div class="tg-connect__main">
@@ -209,7 +209,16 @@ const irlTabs = [
   .pf-name { font-size: 3rem; font-weight: 800; line-height: 1; }
   .pf-name small { font-size: 1rem; font-weight: 400; opacity: .8; margin-left: 8px; }
   .pf-who p { font-size: 1.15rem; line-height: 1.6; max-width: 56ch; }
-  .pf-who sup a { display: inline-block; padding: 0 4px; text-decoration: none; color: inherit; }
+  .pf-who sup { line-height: 0; }
+  // Footnote marker: a small accent badge. It looks 18px so it doesn't push the lines apart,
+  // but an invisible ring makes the tap area 26px (WCAG 2.5.8 asks for at least 24px).
+  .pf-fn {
+    position: relative; display: inline-grid; place-items: center; min-width: 18px; height: 18px; margin-left: 2px; padding: 0 5px;
+    border-radius: var(--radius-pill); background: var(--accent); color: var(--on-accent);
+    font: 700 .7rem/1 var(--font-sans); text-decoration: none; vertical-align: .55em;
+  }
+  a.pf-fn::after { content: ""; position: absolute; inset: -4px; }
+  .pf-fn--static { vertical-align: baseline; min-width: 20px; height: 20px; font-size: .7rem; margin: 0 4px 0 0; }
   .pf-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   .pf-who .pf-foot { font-size: .85rem; color: var(--ink-muted); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 4px; }
   .pf-foot a { color: inherit; text-decoration: none; }
