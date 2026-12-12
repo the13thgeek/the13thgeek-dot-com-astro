@@ -1,0 +1,28 @@
+---
+// /field-notes/category/journal/, /field-notes/category/journal/2/, ...
+// Same layout as the main landing, filtered to one topic. A topic with no posts shows the empty state.
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import FieldNotesIndex from '../../../../components/field-notes/FieldNotesIndex.astro';
+import { getAllFieldNotes, getNotesInTopic, getTopics } from '../../../../lib/fieldNotes';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const topics = await getTopics();
+  const total = (await getAllFieldNotes()).length;
+  // One paginated set per topic; flatMap joins them into one list of pages
+  const perTopic = await Promise.all(topics.map(async (current) => {
+    const [lead, ...rest] = await getNotesInTopic(current.name);
+    return paginate(rest, { pageSize: 10, params: { topic: current.slug }, props: { lead, topics, total, current } });
+  }));
+  return perTopic.flat();
+}) satisfies GetStaticPaths;
+
+const { page, lead, topics, total, current } = Astro.props;
+const first = page.currentPage === 1;
+---
+<BaseLayout
+  title={first ? `${current.name} · Field Notes` : `${current.name} · Field Notes, page ${page.currentPage}`}
+  description={`Field Notes entries filed under ${current.name}.`}
+  theme="field-notes">
+  <FieldNotesIndex page={page} lead={first ? lead : undefined} topics={topics} total={total} current={current} />
+</BaseLayout>

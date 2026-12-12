@@ -1,0 +1,25 @@
+---
+// "Random" / "Try a random one": picks a random post in the browser.
+// The page is static, so at build time we can only pick one post; that is the no-JavaScript fallback.
+// With JavaScript, each click picks again from the full list stored in data-notes.
+import { getAllFieldNotes, noteHref } from '../../lib/fieldNotes';
+
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+
+const hrefs = (await getAllFieldNotes()).map(noteHref);
+const fallback = hrefs[Math.floor(Math.random() * hrefs.length)] ?? '/field-notes/';
+---
+<a class:list={['fn-random', className]} href={fallback} data-notes={JSON.stringify(hrefs)}><slot /></a>
+
+<script>
+  // Runs once per page; handles every random link on it.
+  document.querySelectorAll<HTMLAnchorElement>('a.fn-random').forEach((link) => {
+    const hrefs: string[] = JSON.parse(link.dataset.notes ?? '[]');
+    link.addEventListener('click', () => {
+      // Don't send people to the post they're already on
+      const choices = hrefs.filter((h) => h !== location.pathname);
+      if (choices.length) link.href = choices[Math.floor(Math.random() * choices.length)];
+    });
+  });
+</script>
