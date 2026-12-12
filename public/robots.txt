@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the13thgeek.com/sitemap-index.xml
