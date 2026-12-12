@@ -6,7 +6,7 @@ pubDate: 2024-10-21T02:36:00.000Z
 author: "the13thgeek"
 categories: ["(mis)adventures"]
 tags: ["friends", "Toronto"]
-featuredImage: "/assets/field-notes/out-and-about-featured.jpg"
+featuredImage: "/assets/field-notes/out-and-about-featured.webp"
 sanityId: "d665a086-2344-445c-a0fa-48408f0a845d"
 ---
 
@@ -24,7 +24,7 @@ But this week is just about to remind me that the fight isn't over yet, and I st
 I met up with some good friends who are passing through the city in the afternoon and we hung out around Union Station and checked out the new gashapon store. You read that right. *Gashapon*, in Toronto!
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/67adfc6ef1c8774ec384a2f54b28ca073e179602-1280x720.jpg)
+![](/assets/field-notes/out-and-about-01.webp)
 
 We had a lot of fun just looking around and checking out all the cool stuff they have here. I normally only see these Bandai gashapon machines at conventions that I attend. It's a refreshing sight to see this in the city at such an accessible location. I pulled and got a few cool Kamen Rider items. The staff mentioned that they rotate the goodies every few days. I made a mental note to make it a habit of checking this place out when I (fingers crossed) get a new job downtown.
 
@@ -34,7 +34,7 @@ We had a lot of fun just looking around and checking out all the cool stuff they
 My Employment Insurance is not going to last forever and for the last few months I've submitted a hundred applications or so to zero success. With that in mind, I figured I have to do something before help runs out. I reached out to a few agencies and a local organization, Achev was nice enough to take me in.
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/02a8c34d1124a58787ad4e3e64cb8733ff23575b-1280x720.jpg)
+![](/assets/field-notes/out-and-about-02.webp)
 
 I had my first appointment with a career counselor. I relayed my situation and had them initially review my resume. Just like when I got laid off in 2013, I've learned to be open to options, and it looks like they would be happy to accommodate me. Later this week they will begin helping me with my resume and job-hunting. Fingers crossed.
 
@@ -50,7 +50,7 @@ Hump days are usually the days I take a break from streaming, but since I won't 
 Halloween is one of my favourite times of the year, and I'm starting to feel it more when I saw what's projected on the CN Tower.
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/2d5e16998454d7bd7d9979384a2da95d14893ef4-1280x720.jpg)
+![](/assets/field-notes/out-and-about-03.webp)
 
 Despite living here for two years now, I will never get tired of looking up at this majestic megastructure.
 
@@ -62,7 +62,7 @@ For the next few days, I would be hanging out with some friends from Winnipeg. T
 To start off their short trip, we had some Japanese grill and checked out a cat cafe downtown.
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/be63e87bbdee65dbfbb603308a854066a1774ff8-1280x720.jpg)
+![](/assets/field-notes/out-and-about-04.webp)
 
 The cat cafe was fun. At one point during our visit, I was tempted to adopt a cat but I realized that my roommate is allergic to them and I tend to travel a lot and be away for many days. Probably not right now.
 
@@ -72,7 +72,7 @@ The cat cafe was fun. At one point during our visit, I was tempted to adopt a ca
 I rejoined their group again and this time, we walked around downtown and because it's my neck of the woods I became their tour guide. We checked out the shops on Queen and the bars on King. With the sunset now becoming earlier, I even caught a nice glimpse of Union during the golden hour.
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/b217e592b3e71266d71502dd9e362b331ca741d6-1280x1280.jpg)
+![](/assets/field-notes/out-and-about-05.webp)
 
 Walking and showing tourist friends reminded me how much I enjoyed strolling around this area back when I was still working. Since I got laid off I haven't been exploring the downtown core as much as I used to. I love this place.
 
@@ -88,7 +88,7 @@ I was in for a pleasant surprise. Not only they have DDR A3 and Sound Voltex  in
 I'm pretty much about 90% recovered from my surgery, so I did not pass up on the opportunity to play again!
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/3bfb3b8c3a6d9d3068cb74d65f606f98d50d6fb7-1280x960.jpg)
+![](/assets/field-notes/out-and-about-06.webp)
 
 Hello there, old friend. We meet again! Looks like I no longer have to make the one-hour trek to Vaughan just to play DDR. There's one right in my area now and they have more rhythm games! My inner nerd is happy.
 
@@ -97,7 +97,7 @@ We went to play an escape room game on a pirate ship that's docked at the waterf
 Long story short, only one of the groups (not ours, unfortunately) managed to "escape" the cursed pirate ship. But it was one hell of a good time!
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/78add7481e1f6c06f8f3625e63bcb845daf431b5-1280x720.jpg)
+![](/assets/field-notes/out-and-about-07.webp)
 
 We wrapped up the rest of the evening back in Chinatown, grabbing some soup dumplings and sang the rest of the night away in karaoke!
 

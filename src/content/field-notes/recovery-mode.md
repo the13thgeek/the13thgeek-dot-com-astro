@@ -6,7 +6,7 @@ pubDate: 2024-09-28T18:44:00.000Z
 author: "the13thgeek"
 categories: ["(mis)adventures"]
 tags: ["surgery"]
-featuredImage: "/assets/field-notes/recovery-mode-featured.jpg"
+featuredImage: "/assets/field-notes/recovery-mode-featured.webp"
 sanityId: "4c1dbaad-599b-4ffd-859a-704181a117dc"
 ---
 

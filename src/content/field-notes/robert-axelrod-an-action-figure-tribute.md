@@ -6,7 +6,7 @@ pubDate: 2019-09-23T02:49:48.000Z
 author: "the13thgeek"
 categories: ["Toy Photography"]
 tags: ["action-figures", "diorama", "power-rangers", "toys"]
-featuredImage: "/assets/field-notes/zedd.jpg"
+featuredImage: "/assets/field-notes/zedd.webp"
 wpId: 461
 wpSlug: "robert-axelrod-an-action-figure-tribute"
 ---
@@ -15,7 +15,7 @@ I've heard the news of Mr. Axelrod's passing and I've always wanted to make a tr
 
 I've known Robert Axelrod as the main voice actor for Lord Zedd, one of the most well-known villains from the _Power Rangers_ franchise. Hasbro has released a **Lightning Collection** figure for Zedd, but it wasn't made easily available here in Canada. Fortunately, the US Amazon site was able to ship me one!
 
-![](/assets/field-notes/zedd.jpg)
+![](/assets/field-notes/zedd.webp)
 
 "A Worthy Opponent"
 
@@ -23,7 +23,7 @@ Hasbro's Lightning Collection figures have been very decent so far, obviously no
 
 ### The Setup
 
-![](/assets/field-notes/zedd-bts.jpg)
+![](/assets/field-notes/zedd-bts.webp)
 
 Behind the scenes
 

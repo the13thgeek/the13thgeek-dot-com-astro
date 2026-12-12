@@ -50,7 +50,7 @@ I loved working on a 4K screen resolution because I can see my page layout and m
 
 I got my repaired Joy-Cons back from Nintendo, and while the drifting on the left stick is pretty much fixed and gone (for now, at least), I was introduced to an entirely new problem!
 
-![](/assets/field-notes/joycondisconnects.jpg)
+![](/assets/field-notes/joycondisconnects.webp)
 
 Every time I play local multiplayer Smash with friends, I'd always get this screen in the middle of the match, and I have to reconnect my Joy-Cons, and manually point the cursor to my character on the screen so I could get back on the match and next thing I know I'm out of stock lives.
 

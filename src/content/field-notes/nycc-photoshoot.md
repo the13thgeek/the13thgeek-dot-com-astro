@@ -6,80 +6,80 @@ pubDate: 2019-10-15T00:38:24.000Z
 author: "the13thgeek"
 categories: ["Cool Stuff", "Events"]
 tags: ["nycc19", "cosplay", "new-york-comic-con"]
-featuredImage: "/assets/field-notes/cosbotimage-3.jpg"
+featuredImage: "/assets/field-notes/cosbotimage-3.webp"
 wpId: 574
 wpSlug: "nycc-photoshoot"
 ---
 
 Our photoshoot that took place during the [third day of New York Comic Con](https://the13thgeek.com/2019/10/05/nycc-day-three-its-morphin-time/) are here - and everyone looks on-point!
 
-*   ![](/assets/field-notes/cosbotimage-3.jpg)
+*   ![](/assets/field-notes/cosbotimage-3.webp)
     
     Kyoryu Red
     
-*   ![](/assets/field-notes/cosbotimage-6.jpg)
+*   ![](/assets/field-notes/cosbotimage-6.webp)
     
     Gokai Yellow
     
-*   ![](/assets/field-notes/cosbotimage-9.jpg)
+*   ![](/assets/field-notes/cosbotimage-9.webp)
     
     Gokai Red
     
-*   ![](/assets/field-notes/cosbotimage-10.jpg)
+*   ![](/assets/field-notes/cosbotimage-10.webp)
     
     Gao Red
     
-*   ![](/assets/field-notes/cosbotimage-15.jpg)
+*   ![](/assets/field-notes/cosbotimage-15.webp)
     
     Rita Repulsa
     
-*   ![](/assets/field-notes/cosbotimage-18.jpg)
+*   ![](/assets/field-notes/cosbotimage-18.webp)
     
     Zedd & Rita
     
-*   ![](/assets/field-notes/cosbotimage-19.jpg)
+*   ![](/assets/field-notes/cosbotimage-19.webp)
     
     Green with Evil 2017
     
-*   ![](/assets/field-notes/cosbotimage-20.jpg)
+*   ![](/assets/field-notes/cosbotimage-20.webp)
     
     Gokai Green
     
-*   ![](/assets/field-notes/cosbotimage-28.jpg)
+*   ![](/assets/field-notes/cosbotimage-28.webp)
     
     Ptera Ranger
     
-*   ![](/assets/field-notes/cosbotimage-30.jpg)
+*   ![](/assets/field-notes/cosbotimage-30.webp)
     
     Gokai Blue
     
-*   ![](/assets/field-notes/cosbotimage-38.jpg)
+*   ![](/assets/field-notes/cosbotimage-38.webp)
     
     Gosei Black
     
-*   ![](/assets/field-notes/cosbotimage-40.jpg)
+*   ![](/assets/field-notes/cosbotimage-40.webp)
     
     Gokai Silver
     
-*   ![](/assets/field-notes/cosbotimage-43.jpg)
+*   ![](/assets/field-notes/cosbotimage-43.webp)
     
     Shuriken Sentai Ninninger
     
-*   ![](/assets/field-notes/cosbotimage-47.jpg)
+*   ![](/assets/field-notes/cosbotimage-47.webp)
     
     Forever Red 2019
     
-*   ![](/assets/field-notes/cosbotimage-8456-2.jpg)
+*   ![](/assets/field-notes/cosbotimage-8456-2.webp)
     
     Green with Evil 2017
     
-*   ![](/assets/field-notes/cosbotimage-8610-2.jpg)
+*   ![](/assets/field-notes/cosbotimage-8610-2.webp)
     
     Gokai Yellow & Green
     
-*   ![](/assets/field-notes/cosbotimage-8747.jpg)
+*   ![](/assets/field-notes/cosbotimage-8747.webp)
     
-*   ![](/assets/field-notes/cosbotimage-8750.jpg)
+*   ![](/assets/field-notes/cosbotimage-8750.webp)
     
     Kaizoku Sentai Gokaiger
     

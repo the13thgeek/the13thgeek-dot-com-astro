@@ -6,7 +6,7 @@ pubDate: 2024-09-18T19:52:18.963Z
 author: "the13thgeek"
 categories: ["(mis)adventures"]
 tags: ["test", "hello world"]
-featuredImage: "/assets/field-notes/hello-world-featured.jpg"
+featuredImage: "/assets/field-notes/hello-world-featured.webp"
 sanityId: "136dd116-dd12-49c6-a2ec-53c1f8446fa6"
 ---
 
