@@ -1,0 +1,43 @@
+---
+// Page numbers under the feed: ← Newer · 1 … 4 5 6 … 9 · Older →
+// Always shows the first and last page, plus two either side of the current one.
+import type { Page } from 'astro';
+
+interface Props {
+  page: Page<unknown>;   // `unknown` = "we only read the page numbers and URLs, not the posts"
+  base: string;          // e.g. "/field-notes/" or "/field-notes/category/journal/"
+}
+const { page, base } = Astro.props;
+const { currentPage: current, lastPage: last } = page;
+
+const href = (n: number) => (n === 1 ? base : `${base}${n}/`);
+
+// Build a list of page numbers, with null where an ellipsis goes.
+// `(number | null)[]` is an array whose items are either a number or null (a union type).
+const items: (number | null)[] = [];
+for (let n = 1; n <= last; n++) {
+  if (n === 1 || n === last || Math.abs(n - current) <= 2) items.push(n);
+  else if (items[items.length - 1] !== null) items.push(null);
+}
+---
+{last > 1 && (
+  <nav class="fn-pager" aria-label="Pages">
+    {page.url.prev ? <a class="fn-pager__txt" href={page.url.prev} rel="prev"><span aria-hidden="true">&larr;</span> Newer</a> : <span class="fn-pager__txt fn-pager__off" aria-hidden="true">&larr; Newer</span>}
+    <ol>
+      {items.map((n) => n === null
+        ? <li><span aria-hidden="true">&hellip;</span></li>
+        : <li><a href={href(n)} aria-current={n === current ? 'page' : undefined} aria-label={`Page ${n}`}>{n}</a></li>)}
+    </ol>
+    {page.url.next ? <a class="fn-pager__txt" href={page.url.next} rel="next">Older <span aria-hidden="true">&rarr;</span></a> : <span class="fn-pager__txt fn-pager__off" aria-hidden="true">Older &rarr;</span>}
+  </nav>
+)}
+
+<style>
+  .fn-pager { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: var(--space-3); }
+  .fn-pager ol { display: flex; gap: 4px; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; justify-content: center; }
+  .fn-pager a, .fn-pager span { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; padding: 0 12px; border-radius: var(--radius-control); text-decoration: none; color: var(--ink); font: 800 1rem/1 var(--font-dot); }
+  .fn-pager a:hover { background: var(--light); }
+  .fn-pager a[aria-current="page"] { background: var(--accent); color: var(--on-accent); }
+  .fn-pager .fn-pager__txt { font: 600 .9rem/1 var(--font-sans); display: inline-flex; gap: 6px; }
+  .fn-pager .fn-pager__off { opacity: .35; }
+</style>

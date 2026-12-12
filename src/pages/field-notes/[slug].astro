@@ -1,479 +1,172 @@
 ---
+// A single field note: header tile + photo, the post with a sticky sidebar (author, share), then Previous/Next.
 import type { GetStaticPaths } from 'astro';
-import GlobalLayout from '../../layouts/GlobalLayout.astro';
-import { getAllFieldNotes, formatDate } from '../../lib/fieldNotes';
-import '../../styles/field-notes.scss';
-import ShareButtons from '../../components/ShareButtons.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import SectionContainer from '../../components/SectionContainer.astro';
-import HeadingCard from '../../components/HeadingCard.astro';
 import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/ds/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../config/site';
+import { getAllFieldNotes, formatDate, noteHref, categoriesOf, topicHref, slugify } from '../../lib/fieldNotes';
 
 export const getStaticPaths = (async () => {
-  const sortedNotes = await getAllFieldNotes();
-
-  return sortedNotes.map((note, index) => {
-    const prevNote = index < sortedNotes.length - 1 ? sortedNotes[index + 1] : null;
-    const nextNote = index > 0 ? sortedNotes[index - 1] : null;
-    
-    return {
-      params: { slug: note.id },
-      props: { note, prevNote, nextNote }
-    };
-  });
+  const notes = await getAllFieldNotes(); // newest first
+  return notes.map((note, i) => ({
+    params: { slug: note.id },
+    // `?? null` turns "no such item" (undefined) into an explicit null
+    props: { note, older: notes[i + 1] ?? null, newer: notes[i - 1] ?? null },
+  }));
 }) satisfies GetStaticPaths;
 
-const { note, prevNote, nextNote } = Astro.props;
+const { note, older, newer } = Astro.props;
 const { Content } = await render(note);
+const { title, excerpt, pubDate, updatedDate, readingTime, featuredImage, featuredImageAlt, tags } = note.data;
+const [category] = categoriesOf(note);
 
-// Prepare OpenGraph data
-const ogTitle = `${note.data.title} • the13thgeek`;
-const ogDescription = note.data.excerpt || note.data.description || `A field note from ${formatDate(note.data.pubDate, 'long')}`;
-const ogImage = note.data.featuredImage || '/og-field-notes.png';
-const ogKeywords = [
-  'the13thgeek',
-  'field notes',
-  ...note.data.tags,
-  ...note.data.categories
-].join(', ');
+// Share links need the full public URL, not just the path
+const url = new URL(noteHref(note), site.url).toString();
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+const shares = [
+  { label: 'Share on Facebook', icon: 'facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${u}` },
+  { label: 'Share on X', icon: 'xtwitter', href: `https://twitter.com/intent/tweet?url=${u}&text=${t}` },
+  { label: 'Share on LinkedIn', icon: 'linkedin', href: `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
+  { label: 'Share by email', icon: 'email', href: `mailto:?subject=${t}&body=${u}` },
+];
 ---
+<BaseLayout title={title} description={excerpt} theme="field-notes">
+  <div class="tg-container">
+    <ol class="tg-crumbs fn-crumbs">
+      <li><a href="/field-notes/"><span aria-hidden="true">&larr;</span> Field Notes</a></li>
+      {category && <li><a href={topicHref(slugify(category))}>{category}</a></li>}
+    </ol>
 
-<GlobalLayout 
-  title={ogTitle}
-  section="field-notes"
-  description={ogDescription}
-  keywords={ogKeywords}
-  ogImage={ogImage}
-  path={`/field-notes/${note.id}/`}
->
-
-  <article class="field-note">
-    <div class="struct">
-      <header>
-        <div class="blog-hero">
-          <img src={note.data.featuredImage} alt={note.data.title} />
-          <div class="meta">
-            <ul class="eyebrow">
-              {note.data.categories.map(cat => (
-                  <li class="category">{cat}</li>
-              ))}
-            </ul>
-            <h1>{note.data.title}</h1>
-            <p><time datetime={note.data.pubDate.toISOString()}>
-              {formatDate(note.data.pubDate)}
-            </time></p>
-          </div>
+    <article class="fn-post">
+      <header class="fn-head">
+        <div class="tg-tile tg-tile--light fn-head__text">
+          <ul class="tg-tags">
+            {categoriesOf(note).map((c) => <Tag as="li" class="fn-head__cat">{c}</Tag>)}
+            {tags.map((tag) => <Tag as="li" variant="outline">{tag}</Tag>)}
+          </ul>
+          <h1>{title}</h1>
+          <hr class="tg-card__rule" />
+          <p class="meta">
+            <time datetime={pubDate.toISOString()}>{formatDate(pubDate, 'medium')}</time>
+            {readingTime && <> &middot; {readingTime} min read</>}
+            {updatedDate && <> &middot; updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate, 'medium')}</time></>}
+          </p>
         </div>
-        <div class="blog-author">
-          <div class="avatar">
-            <img src="/assets/field-notes-assets/author-avatar-the13thgeek.png" alt="the13thgeek" />
-          </div>
-          <p class="name">@{note.data.author}</p>
-          <p class="bio">Developer & designer building for the Web, streaming games, and sharing projects and adventures.</p>
+        <div class="fn-head__media">
+          {featuredImage && <img src={featuredImage} alt={featuredImageAlt ?? ''} width="520" height="400" fetchpriority="high" />}
         </div>
-        <div class="blog-minute">
-          <span class="minute">{note.data.readingTime} <small>min</small></span>
-          <span class="label">read time</span>
-        </div>
-        <!-- <div class="meta">
-          <a href="/field-notes/">← Back to Field Notes</a>
-          <SectionHeading isStyled={false} headingType="h1" sectionNumber={1}>
-            {note.data.title}
-          </SectionHeading>
-          <p><time datetime={note.data.pubDate.toISOString()}>
-            {formatDate(note.data.pubDate)}
-          </time>{note.data.author && (
-            <span class="author">by {note.data.author}</span>
-          )}</p>
-          {(note.data.categories.length > 0 || note.data.tags.length > 0) && (
-          <div class="note-taxonomy">
-            {note.data.categories.length > 0 && (
-              <div class="categories">
-                <strong>Categories:</strong>
-                {note.data.categories.map(cat => (
-                  <span class="category">{cat}</span>
-                ))}
-              </div>
-            )}
-            {note.data.tags.length > 0 && (
-              <div class="tags">
-                <strong>Tags:</strong>
-                {note.data.tags.map(tag => (
-                  <span class="tag">{tag}</span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-        </div>
-        <div class="preview-image" style={note.data.featuredImage ? `background-image: url(${note.data.featuredImage})` : ''}></div> -->
       </header>
-    
-    
-      <div class="field-note-content">
-        <div class="body">
-          <Content />
+
+      <div class="fn-body">
+        <div class="tg-tile fn-body__main">
+          <div class="tg-prose"><Content /></div>
         </div>
-        <div class="sidebar">
 
-          <div class="tags">
-            <h2>Tags</h2>
-            {note.data.tags.length > 0 ? (
-              <ul>
-                {note.data.tags.map(tag => (
-                  <li>{tag}</li>
-                ))}
-              </ul>
-            ) : (
-              <p>No tags for this field note.</p>
-            )}
-          </div>
-
-          <div class="read-progress">
-            <h2>Reading Progress</h2>
-            <div class="progress-bar">
-              <div class="progress" id="progressIndicator"></div>
+        <aside class="fn-side" aria-label="About this entry">
+          <div class="tg-tile">
+            <span class="tg-tile__label">Written by</span>
+            <div class="fn-author">
+              <img src="/assets/global/author-avatar.webp" alt="" width="56" height="56" />
+              <b>{site.handle}</b>
             </div>
-            <p><span id="progressText">0</span>% read</p>
+            <p class="meta">{site.role} building for the Web, streaming games, and sharing projects and adventures.</p>
           </div>
-
-          <div class="share">
-            <h2>Share this note</h2>
-            <ShareButtons url={`https://the13thgeek.com/field-notes/${note.id}/`} title={note.data.title} />
-          </div>  
-
-
-        </div>
+          <div class="tg-tile tg-tile--light">
+            <span class="tg-tile__label" id="share-label">Share</span>
+            <ul class="fn-share" aria-labelledby="share-label">
+              {shares.map((s) => (
+                <li><a class="tg-btn tg-btn--icon" href={s.href} target={s.icon === 'email' ? undefined : '_blank'} rel="noopener noreferrer" aria-label={s.label}><Icon id={s.icon} width="20" height="20" decorative /></a></li>
+              ))}
+              <li><button class="tg-btn tg-btn--icon fn-copy" type="button" data-url={url} aria-label="Copy link"><Icon id="copy" width="20" height="20" decorative /></button></li>
+            </ul>
+            {/* The toast is always in the page (empty) so screen readers notice when text appears in it */}
+            <p class="tg-toast fn-toast" role="status" hidden><img class="tg-emote" src="/assets/global/emotes/emote-wink.webp" alt="" width="32" height="32" /><span>Link copied!</span></p>
+          </div>
+        </aside>
       </div>
+    </article>
 
-      <footer class="note-footer">
-        <nav class="post-navigation">
-          {prevNote && (
-            <a href={`/field-notes/${prevNote.id}/`} class="nav-link prev" rel="prev">
-              <span class="nav-label">← Previous</span>
-              <span class="nav-title">{prevNote.data.title}</span>
-            </a>
-          )}
-          {nextNote && (
-            <a href={`/field-notes/${nextNote.id}/`} class="nav-link next" rel="next">
-              <span class="nav-label">Next →</span>
-              <span class="nav-title">{nextNote.data.title}</span>
-            </a>
-          )}
-          <a href="/field-notes/" class="nav-link back">← Return to field notes</a>
-        </nav>
-        
-      </footer>
-    </div>
-  </article>
-
-</GlobalLayout>
+    {(older || newer) && (
+      <nav class="tg-ticket fn-ticket" aria-label="More field notes">
+        {older ? (
+          <a class="tg-ticket__half" href={noteHref(older)} rel="prev">
+            <span class="tg-ticket__dir"><span aria-hidden="true">&larr;</span> Previous</span>
+            <span class="tg-ticket__title">{older.data.title}</span>
+            <span class="meta">{formatDate(older.data.pubDate, 'medium')}</span>
+          </a>
+        ) : <span class="tg-ticket__half"></span>}
+        {newer ? (
+          <a class="tg-ticket__half tg-ticket__half--next" href={noteHref(newer)} rel="next">
+            <span class="tg-ticket__dir">Next <span aria-hidden="true">&rarr;</span></span>
+            <span class="tg-ticket__title">{newer.data.title}</span>
+            <span class="meta">{formatDate(newer.data.pubDate, 'medium')}</span>
+          </a>
+        ) : <span class="tg-ticket__half"></span>}
+      </nav>
+    )}
+  </div>
+</BaseLayout>
 
 <script>
-  const bar = document.getElementById('progressIndicator');
-  const progressText = document.getElementById('progressText');
-
-window.addEventListener('scroll', () => {
-  const scrollTop = window.scrollY;
-  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = (scrollTop / docHeight) * 100;
-
-  if(bar) {
-    bar.style.width = `${progress}%`;
-  }
-  if(progressText) {
-    progressText.textContent = Math.round(progress).toString();
-  }
-});
+  // Copy link: put the URL on the clipboard, then show the toast for a few seconds
+  const btn = document.querySelector<HTMLButtonElement>('.fn-copy');
+  const toast = document.querySelector<HTMLElement>('.fn-toast');
+  let timer: number | undefined;
+  btn?.addEventListener('click', async () => {
+    if (!toast) return;
+    try {
+      await navigator.clipboard.writeText(btn.dataset.url ?? location.href);
+      toast.querySelector('span')!.textContent = 'Link copied!';
+    } catch {
+      toast.querySelector('span')!.textContent = "Couldn't copy. Try the address bar.";
+    }
+    toast.hidden = false;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => { toast.hidden = true; }, 3000);
+  });
 </script>
 
-<!-- <style lang="scss">
-  .field-note {
-    max-width: 750px;
-    margin: 0 auto;
-    padding: 2rem 1rem;
+<style>
+  .fn-crumbs { margin: var(--space-2) 0; flex-wrap: wrap; }
+
+  /* Header: text tile 7 columns, photo 5 */
+  .fn-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-1); min-height: 400px; }
+  .fn-head__text { justify-content: flex-end; gap: var(--space-1); }
+  .fn-head h1 { font-size: 3.2rem; line-height: 1.05; letter-spacing: -1px; font-weight: 800; }
+  .fn-head :global(.fn-head__cat) { background: var(--surface); }
+  .fn-head__media { border-radius: var(--radius-lg); overflow: hidden; background: var(--deep); position: relative; }
+  .fn-head__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Body: post 8 columns, sidebar 4 that sticks while you scroll */
+  .fn-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-1); margin-top: var(--space-1); align-items: start; }
+  .fn-body__main { padding: var(--space-3) var(--space-4); }
+  .fn-body__main :global(.tg-prose img) { height: auto; display: block; }
+  .fn-side { position: sticky; top: var(--space-2); display: flex; flex-direction: column; gap: var(--space-1); }
+  .fn-side .tg-tile { min-height: 0; }
+  .fn-author { display: flex; align-items: center; gap: 12px; }
+  .fn-author img { border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--accent); }
+  .fn-share { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; padding: 0; margin: 4px 0 0; }
+  .fn-share .tg-btn--icon { color: var(--deep); cursor: pointer; }
+  .fn-toast[hidden] { display: none; }
+
+  .fn-ticket { margin-top: var(--space-2); }
+
+  @media (max-width: 63.99rem) {
+    .fn-head h1 { font-size: 2.4rem; }
+    .fn-body { grid-template-columns: minmax(0, 1fr); }
+    .fn-side { position: static; display: grid; grid-template-columns: 1fr 1fr; }
   }
-
-  .note-header {
-    margin-bottom: 3rem;
-
-    .breadcrumb {
-      margin-bottom: 1.5rem;
-
-      a {
-        color: #666;
-        text-decoration: none;
-        font-size: 0.9rem;
-        transition: color 0.2s;
-
-        &:hover {
-          color: #0066cc;
-        }
-      }
-    }
-
-    h1 {
-      font-size: 2.5rem;
-      line-height: 1.2;
-      margin-bottom: 1rem;
-    }
-
-    .note-meta {
-      display: flex;
-      gap: 1rem;
-      align-items: center;
-      color: #666;
-      font-size: 0.95rem;
-      margin-bottom: 1rem;
-
-      time {
-        font-weight: 500;
-      }
-
-      .author {
-        &::before {
-          content: "•";
-          margin-right: 1rem;
-        }
-      }
-    }
-
-    .note-taxonomy {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid #eee;
-
-      .categories,
-      .tags {
-        display: flex;
-        gap: 0.5rem;
-        align-items: center;
-        flex-wrap: wrap;
-        font-size: 0.9rem;
-
-        strong {
-          color: #999;
-          font-weight: 500;
-        }
-
-        .category,
-        .tag {
-          display: inline-block;
-          padding: 0.25rem 0.75rem;
-          background: #f0f0f0;
-          border-radius: 12px;
-          color: #666;
-        }
-
-        .category {
-          background: #e3f2fd;
-          color: #1976d2;
-        }
-      }
-    }
+  @media (max-width: 47.99rem) {
+    .fn-head { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .fn-head__media { aspect-ratio: 16 / 9; order: -1; }
+    .fn-head h1 { font-size: 2rem; }
+    .fn-body__main { padding: var(--space-2); }
+    .fn-side { grid-template-columns: minmax(0, 1fr); }
+    .fn-ticket { grid-template-columns: minmax(0, 1fr); -webkit-mask: none; mask: none; }
+    .fn-ticket::after { display: none; }
+    .fn-ticket .tg-ticket__half--next { text-align: left; align-items: flex-start; border-top: 2px dashed var(--line); }
   }
-
-  .note-content {
-    font-size: 1.1rem;
-    line-height: 1.7;
-    color: #333;
-
-    /* Style the gallery lists */
-    :global(ul:has(li > img)) {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      list-style: none;
-      padding: 0;
-      margin: 2rem 0;
-
-      :global(li) {
-        display: flex;
-        flex-direction: column;
-
-        :global(img) {
-          width: 100%;
-          height: auto;
-          border-radius: 8px;
-        }
-
-        :global(p) {
-          margin-top: 0.5rem;
-          font-size: 0.9rem;
-          color: #666;
-          text-align: center;
-        }
-      }
-    }
-
-    /* General image styling */
-    :global(img) {
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      margin: 1.5rem 0;
-    }
-
-    /* Headings */
-    :global(h2) {
-      font-size: 1.8rem;
-      margin-top: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    :global(h3) {
-      font-size: 1.4rem;
-      margin-top: 1.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    /* Links */
-    :global(a) {
-      color: #0066cc;
-      text-decoration: none;
-      border-bottom: 1px solid #0066cc33;
-      transition: border-color 0.2s;
-
-      &:hover {
-        border-bottom-color: #0066cc;
-      }
-    }
-
-    /* Code blocks */
-    :global(pre) {
-      background: #f5f5f5;
-      padding: 1rem;
-      border-radius: 8px;
-      overflow-x: auto;
-      margin: 1.5rem 0;
-    }
-
-    :global(code) {
-      background: #f5f5f5;
-      padding: 0.2rem 0.4rem;
-      border-radius: 3px;
-      font-size: 0.9em;
-    }
-
-    :global(pre code) {
-      background: none;
-      padding: 0;
-    }
-
-    /* Blockquotes */
-    :global(blockquote) {
-      border-left: 4px solid #ddd;
-      padding-left: 1.5rem;
-      margin: 1.5rem 0;
-      color: #666;
-      font-style: italic;
-    }
-  }
-
-  .note-footer {
-    margin-top: 4rem;
-    padding-top: 2rem;
-    border-top: 2px solid #eee;
-
-    .post-navigation {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-
-      .nav-link {
-        display: flex;
-        flex-direction: column;
-        padding: 1.5rem;
-        border: 1px solid #eee;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: all 0.2s;
-        background: white;
-
-        &:hover {
-          border-color: #0066cc;
-          box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
-        }
-
-        &.prev {
-          text-align: left;
-        }
-
-        &.next {
-          text-align: right;
-          margin-left: auto;
-        }
-
-        &:only-child {
-          grid-column: span 2;
-          max-width: 50%;
-
-          &.prev {
-            margin-right: auto;
-          }
-        }
-
-        .nav-label {
-          font-size: 0.85rem;
-          color: #999;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          margin-bottom: 0.5rem;
-        }
-
-        .nav-title {
-          color: #333;
-          font-weight: 500;
-          line-height: 1.4;
-          display: -webkit-box;
-          -webkit-line-clamp: 2;
-          -webkit-box-orient: vertical;
-          overflow: hidden;
-        }
-
-        &:hover .nav-title {
-          color: #0066cc;
-        }
-      }
-    }
-
-    .back-link {
-      display: inline-block;
-      color: #666;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-
-      &:hover {
-        color: #0066cc;
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    .note-header h1 {
-      font-size: 2rem;
-    }
-
-    .note-content {
-      font-size: 1rem;
-
-      :global(ul:has(li > img)) {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .note-footer {
-      .post-navigation {
-        grid-template-columns: 1fr;
-
-        .nav-link:only-child {
-          max-width: 100%;
-        }
-      }
-    }
-  }
-</style> -->
+</style>

@@ -1,0 +1,160 @@
+---
+// The Field Notes landing, shared by /field-notes/ and each topic page (/field-notes/category/<topic>/).
+// 01 hero, topic filters, 02 Latest (one wide lead, page 1 only), 03 Earlier entries (3-then-2 feed), pager.
+import type { Page } from 'astro';
+import Section from '../ds/Section.astro';
+import Tag from '../ds/Tag.astro';
+import Pager from './Pager.astro';
+import RandomNoteLink from './RandomNoteLink.astro';
+import { formatDate, noteHref, primaryCategory, topicHref, type FieldNote, type Topic } from '../../lib/fieldNotes';
+
+interface Props {
+  page: Page<FieldNote>;   // a generic: a Page whose `data` is a list of FieldNotes
+  lead?: FieldNote;        // newest post; only passed on page 1
+  topics: Topic[];
+  total: number;           // all posts, for the "All" chip
+  current?: Topic;         // the topic being filtered on; undefined = All
+}
+const { page, lead, topics, total, current } = Astro.props;
+const base = current ? topicHref(current.slug) : '/field-notes/';
+const isEmpty = !lead && page.data.length === 0;
+---
+<div class="tg-container">
+  <div class="tg-hero">
+    <h1 class="tg-hero__title"><span class="tg-heading__num" aria-hidden="true">01</span>Field Notes</h1>
+    <p class="tg-hero__sub">Writeups about stuff</p>
+  </div>
+
+  <nav class="fn-filters" aria-label="Topics">
+    <a href="/field-notes/" aria-current={!current ? 'page' : undefined}>All <b>{total}</b></a>
+    {topics.map((t) => (
+      <a href={topicHref(t.slug)} aria-current={current?.slug === t.slug ? 'page' : undefined}>{t.name} <b>{t.count}</b></a>
+    ))}
+    <RandomNoteLink class="fn-filters__random">Random <span aria-hidden="true">&rarr;</span></RandomNoteLink>
+  </nav>
+
+  {isEmpty && (
+    <div class="tg-tile tg-tile--light fn-empty" role="status">
+      <div class="fn-empty__txt">
+        {current && <Tag class="fn-empty__tag">{current.name}</Tag>}
+        <h2>Nothing here yet!</h2>
+        <p>No entries in this topic so far. I'm probably still writing one, or got distracted by a rhythm game.</p>
+        <div class="fn-empty__actions">
+          <a class="tg-btn tg-btn--primary" href="/field-notes/">See all entries <span aria-hidden="true">&rarr;</span></a>
+          <RandomNoteLink class="tg-btn tg-btn--secondary">Try a random one <span aria-hidden="true">&rarr;</span></RandomNoteLink>
+        </div>
+      </div>
+      <img class="tg-emote tg-emote--peek" src="/assets/global/emotes/emote-tongue.webp" alt="" width="200" height="200" style="--emote-size:200px" />
+    </div>
+  )}
+
+  {lead && (
+    <Section num={2} title={current ? `Latest in ${current.name}` : 'Latest'}>
+      <a class="tg-card fn-lead" href={noteHref(lead)}>
+        <div class="fn-lead__media">
+          {lead.data.featuredImage && <img src={lead.data.featuredImage} alt="" width="700" height="480" fetchpriority="high" />}
+        </div>
+        <div class="fn-lead__body">
+          {primaryCategory(lead) && <Tag>{primaryCategory(lead)}</Tag>}
+          <h3 class="fn-lead__title">{lead.data.title}</h3>
+          <hr class="tg-card__rule" />
+          <p class="meta"><time datetime={lead.data.pubDate.toISOString()}>{formatDate(lead.data.pubDate, 'medium')}</time>{lead.data.readingTime && <> &middot; {lead.data.readingTime} min read</>}</p>
+          {lead.data.excerpt && <p class="fn-lead__ex">{lead.data.excerpt}</p>}
+          <span class="tg-btn tg-btn--primary">Read entry <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </Section>
+  )}
+
+  {page.data.length > 0 && (
+    <Section num={lead ? 3 : 2} title={page.currentPage === 1 ? 'Earlier entries' : `Earlier entries, page ${page.currentPage}`}>
+      <ul class="fn-feed">
+        {page.data.map((note) => (
+          <li>
+            <a class="tg-card" href={noteHref(note)}>
+              <div class="tg-card__media">
+                {note.data.featuredImage && <img src={note.data.featuredImage} alt="" loading="lazy" decoding="async" width="600" height="400" />}
+              </div>
+              <div class="tg-card__body">
+                {primaryCategory(note) && <Tag>{primaryCategory(note)}</Tag>}
+                <h3 class="tg-card__title">{note.data.title}</h3>
+                {note.data.excerpt && <p class="fn-feed__ex">{note.data.excerpt}</p>}
+                <p class="tg-card__meta"><time datetime={note.data.pubDate.toISOString()}>{formatDate(note.data.pubDate, 'medium')}</time></p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Pager page={page} base={base} />
+    </Section>
+  )}
+</div>
+
+<style>
+  /* Topic chips: links (not buttons), because each topic is its own page you can bookmark or share */
+  .fn-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: var(--space-2) 0 0; }
+  .fn-filters :global(a) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .fn-filters :global(a:hover) { border-color: var(--accent); }
+  .fn-filters b { font: 800 .85rem/1 var(--font-dot); color: var(--deep); }
+  .fn-filters :global(a[aria-current="page"]) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .fn-filters a[aria-current="page"] b { color: var(--on-accent); }
+  .fn-filters :global(.fn-filters__random) { margin-left: auto; border-style: dashed; }
+
+  /* Lead: image left, text right; stacks on small screens */
+  .fn-lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); min-height: 440px; }
+  .fn-lead__media { background: var(--deep); position: relative; }
+  .fn-lead__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .fn-lead__body { padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-1); justify-content: center; align-items: flex-start; }
+  .fn-lead__title { font-size: 2.618rem; line-height: 1.05; letter-spacing: -1px; }
+  .fn-lead__ex { font-size: 1.1rem; line-height: 1.55; }
+  .fn-lead .tg-btn { margin-top: 8px; }
+  .fn-lead:hover .fn-lead__title, .fn-feed .tg-card:hover .tg-card__title { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+
+  /* Feed: 6 columns, so 3 cards span 2 each, then 2 cards span 3 each, and repeat (5n+4, 5n+5 are the wide pair) */
+  .fn-feed { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2); list-style: none; padding: 0; margin: 0; }
+  .fn-feed > li { grid-column: span 2; }
+  .fn-feed > li:nth-child(5n+4), .fn-feed > li:nth-child(5n+5) { grid-column: span 3; }
+  .fn-feed .tg-card__media { aspect-ratio: 3 / 2; }
+  .fn-feed > li:nth-child(5n+4) .tg-card__media, .fn-feed > li:nth-child(5n+5) .tg-card__media { aspect-ratio: 16 / 9; }
+  .fn-feed .tg-card__media img, .fn-lead__media img { display: block; }
+  .fn-feed .tg-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Tags hug their text instead of stretching across the card */
+  .fn-feed .tg-card__body > :global(.tg-tag), .fn-lead__body > :global(.tg-tag) { align-self: flex-start; }
+  .fn-feed .tg-card__body { gap: 8px; flex: 1; }
+  .fn-feed .tg-card__title { font-size: 1.35rem; }
+  .fn-feed > li:nth-child(5n+4) .tg-card__title, .fn-feed > li:nth-child(5n+5) .tg-card__title { font-size: 1.618rem; }
+  .fn-feed__ex { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .98rem; line-height: 1.55; }
+  .fn-feed .tg-card__meta { margin-top: auto; }
+  .fn-feed .tg-card { transition: transform .2s; }
+  .fn-feed .tg-card:hover { transform: translateY(-3px); }
+  @media (prefers-reduced-motion: reduce) { .fn-feed .tg-card { transition: none; } .fn-feed .tg-card:hover { transform: none; } }
+
+  /* Empty state */
+  .fn-empty { margin-top: var(--space-3); min-height: 340px; justify-content: center; padding: var(--space-3) var(--space-4); }
+  .fn-empty__txt { max-width: 56ch; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; position: relative; z-index: 1; }
+  .fn-empty :global(.fn-empty__tag) { background: var(--surface); }
+  .fn-empty h2 { font-size: 2.4rem; line-height: 1.05; letter-spacing: -1px; }
+  .fn-empty p { font-size: 1.1rem; line-height: 1.55; }
+  .fn-empty__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Tablet: feed goes 2 across */
+  @media (max-width: 63.99rem) {
+    .fn-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fn-feed > li, .fn-feed > li:nth-child(n) { grid-column: span 1; }
+    .fn-feed > li:nth-child(n) .tg-card__media { aspect-ratio: 3 / 2; }
+    .fn-feed > li:nth-child(n) .tg-card__title { font-size: 1.35rem; }
+    .fn-lead { grid-template-columns: 1fr 1fr; }
+    .fn-lead__title { font-size: 2rem; }
+  }
+  /* Mobile: one column, lead stacks image over text, Random moves into the chip row */
+  @media (max-width: 47.99rem) {
+    .fn-feed { grid-template-columns: minmax(0, 1fr); }
+    .fn-lead { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .fn-lead__media { aspect-ratio: 16 / 9; }
+    .fn-lead__body { padding: var(--space-2); }
+    .fn-lead__title { font-size: 1.75rem; }
+    .fn-filters :global(.fn-filters__random) { margin-left: 0; }
+    .fn-empty { padding: var(--space-2); padding-bottom: 120px; }
+    .fn-empty h2 { font-size: 1.9rem; }
+  }
+</style>

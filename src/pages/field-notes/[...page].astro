@@ -1,152 +1,25 @@
 ---
-import type { GetStaticPaths, Page } from "astro";
-import GlobalLayout from "../../layouts/GlobalLayout.astro";
-import SectionContainer from "../../components/SectionContainer.astro";
-import SectionHeading from "../../components/SectionHeading.astro";
-import HeadingCard from "../../components/HeadingCard.astro";
-import "../../styles/field-notes.scss";
-import { getAllFieldNotes, formatDate } from '../../lib/fieldNotes';
-import FieldNoteCard from "../../components/FieldNoteCard.astro";
+// /field-notes/, /field-notes/2/, ...
+// The newest post is the "Latest" lead on page 1 only, so pagination runs over the rest (10 per page).
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FieldNotesIndex from '../../components/field-notes/FieldNotesIndex.astro';
+import { getAllFieldNotes, getTopics } from '../../lib/fieldNotes';
 
 export const getStaticPaths = (async ({ paginate }) => {
-    //const allFieldNotes = await getCollection("field-notes");
-    // const sortedFieldNotes = allFieldNotes.sort(
-    //     (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-    // );
-    const sortedFieldNotes = await getAllFieldNotes();
-
-    return paginate(sortedFieldNotes, { pageSize: 10 });
+  const [lead, ...rest] = await getAllFieldNotes();
+  const topics = await getTopics();
+  const total = rest.length + (lead ? 1 : 0);
+  // paginate() makes one page per 10 posts; `props` is passed to every one of them
+  return paginate(rest, { pageSize: 10, props: { lead, topics, total } });
 }) satisfies GetStaticPaths;
 
-type Props = {
-    page: Page<any>;
-};
-
-const { page } = Astro.props;
-
-// Page title and description
-const pageTitle =
-    page.currentPage === 1
-        ? "Field Notes • the13thgeek"
-        : `Field Notes (Page ${page.currentPage}) • the13thgeek`;
-
-const pageDescription =
-    page.currentPage === 1
-        ? "Thoughts, observations, and explorations from the13thgeek's digital journal"
-        : `Field notes archive - Page ${page.currentPage} of ${page.lastPage}`;
+const { page, lead, topics, total } = Astro.props;
+const first = page.currentPage === 1;
 ---
-
-<GlobalLayout
-    title={pageTitle}
-    section="field-notes"
-    description={pageDescription}
-    keywords="field notes, blog, writing, thoughts, the13thgeek"
-    ogImage="/og-field-notes.png"
-    path={page.url.current}
->
-    <SectionContainer>
-        <HeadingCard>
-            <SectionHeading isStyled={false} headingType="h1" sectionNumber={1}>
-                Field Notes
-            </SectionHeading>
-            <p class="subtitle">Writeups about stuff</p>
-        </HeadingCard>
-    </SectionContainer>
-    <SectionContainer className="field-notes">
-        <div class="field-notes-grid">
-            {page.data.map((note) => (
-                <FieldNoteCard note={note} />
-                ))
-            }
-        </div>
-
-        { page.lastPage > 1 && (
-            <nav class="pagination" aria-label="Pagination">
-                <div class="pagination-info">
-                    Page {page.currentPage} of {page.lastPage}
-                </div>
-                <div class="pagination-controls">
-                    {page.url.prev && (
-                        <a
-                            href={page.url.prev}
-                            class="pagination-btn"
-                            rel="prev"
-                        >
-                            ← Previous
-                        </a>
-                    )}
-
-                    <div class="pagination-numbers">
-                        {Array.from({ length: page.lastPage }, (_, i) => {
-                            const pageNum = i + 1;
-                            const isCurrentPage =
-                                pageNum === page.currentPage;
-                            const distance = Math.abs(
-                                pageNum - page.currentPage,
-                            );
-                            const showPage =
-                                pageNum === 1 ||
-                                pageNum === page.lastPage ||
-                                distance < 3;
-
-                            // Show ellipsis before current range
-                            const showLeadingEllipsis =
-                                pageNum === 2 && page.currentPage > 4;
-                            // Show ellipsis after current range
-                            const showTrailingEllipsis =
-                                pageNum === page.lastPage - 1 &&
-                                page.currentPage < page.lastPage - 3;
-
-                            if (
-                                showLeadingEllipsis ||
-                                showTrailingEllipsis
-                            ) {
-                                return (
-                                    <span
-                                        key={`ellipsis-${pageNum}`}
-                                        class="pagination-ellipsis"
-                                    >
-                                        …
-                                    </span>
-                                );
-                            }
-
-                            if (!showPage) {
-                                return null;
-                            }
-
-                            const pageUrl =
-                                pageNum === 1
-                                    ? "/field-notes/"
-                                    : `/field-notes/${pageNum}/`;
-
-                            return isCurrentPage ? (
-                                <span
-                                    key={pageNum}
-                                    class="pagination-number current"
-                                    aria-current="page"
-                                >{pageNum}</span>
-                            ) : (
-                                <a
-                                    key={pageNum}
-                                    href={pageUrl}
-                                    class="pagination-number"
-                                >{pageNum}</a>
-                            );
-                        })}
-                    </div>
-
-                    {page.url.next && (
-                        <a
-                            href={page.url.next}
-                            class="pagination-btn"
-                            rel="next"
-                        >
-                            Next →
-                        </a>
-                    )}
-                </div>
-            </nav>)
-        }
-    </SectionContainer>
-</GlobalLayout>
+<BaseLayout
+  title={first ? 'Field Notes' : `Field Notes, page ${page.currentPage}`}
+  description="Journal entries, events, toy photography and tech write-ups from the13thgeek."
+  theme="field-notes">
+  <FieldNotesIndex page={page} lead={first ? lead : undefined} topics={topics} total={total} />
+</BaseLayout>
