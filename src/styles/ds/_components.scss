@@ -46,7 +46,11 @@
 .tg-hero--home .tg-hero__sub { padding-left: 0; font-size: 1.618rem; }
 /* Gradient text (carried over from v1's textgradient mixin): accent to the theme's light tint.
    The text itself is made transparent so the gradient behind it shows through the letter shapes.
-   In Windows high-contrast mode (forced-colors) backgrounds are dropped, so fall back to normal text. */
+   In Windows high-contrast mode (forced-colors) backgrounds are dropped, so fall back to normal text.
+   GUARDRAILS (keeps it WCAG AA on every theme; red/green/violet start at ~4:1 on black):
+   1. Dark surfaces only (chrome/black). Never on an accent-coloured or white background.
+   2. Large text only: 24px+, or 19px+ bold.
+   3. Identity highlights only (name, handle, a hero keyword), at most one or two per page. */
 .tg-text-gradient { background: linear-gradient(90deg, var(--accent), var(--light)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 @media (forced-colors: active) { .tg-text-gradient { background: none; -webkit-text-fill-color: currentColor; } }
 .tg-hero__sub .tg-text-gradient { font-weight: 600; }
