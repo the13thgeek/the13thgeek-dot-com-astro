@@ -6,7 +6,7 @@ pubDate: 2024-09-21T00:40:00.000Z
 author: "the13thgeek"
 categories: ["Tech Blog"]
 tags: ["upskill", "Power Morphicon", "React"]
-featuredImage: "/assets/field-notes/morphin-the-codebase-vol-1-featured.jpg"
+featuredImage: "/assets/field-notes/morphin-the-codebase-vol-1-featured.webp"
 sanityId: "10819255-429c-4903-8a9b-f7da0673b555"
 ---
 
@@ -19,7 +19,7 @@ This summer, PMC will take place in its usual venue in Pasadena and I would usua
 Let's start off with the Panels schedule:
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/1e9ea74991a746da0e12e331e2a598a01a1ffbd1-1280x720.png)
+![](/assets/field-notes/morphin-the-codebase-vol-1-01.webp)
 
 Their current implementation uses a vertical list of JPEG files, one for each room and day. While it does the job for the most part, convention attendees with diverse visual activities and are on their mobile devices find it challenging to look through the lists to find the convention panels that might interest them.
 
@@ -28,7 +28,7 @@ On both desktop and mobile, the JPEG images can be clicked and be zoomed in. It 
 The same applies for the website's Photo Ops schedule:
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/11e33bb74cc1da88a0d264bfd54bc7c9c6be56aa-1280x720.jpg)
+![](/assets/field-notes/morphin-the-codebase-vol-1-02.webp)
 
 In this case, the site uses an embedded PDF viewer. This poses the same usability issues as the Panels, in addition to the possibility of the embedded PDF not rendering at all depending on what device the user views the page on.
 
@@ -41,7 +41,7 @@ Currently I have been taking online courses to upskill while job-hunting, and I 
 The Monday before the convention weekend, I sat down and coded a basic SPA (single-page application) for this:
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/b0e88ce49748e77e34d91368acd948386c0754eb-1280x720.jpg)
+![](/assets/field-notes/morphin-the-codebase-vol-1-03.webp)
 
 It's a barebones React Vite app that reads off two JSON files, one each for panels and photo-ops. I could only load and loop through the JSON and display them as a basic table, but thanks to a few online tutorials and some friends doing some basic code review I managed to make a client-side search work.
 
@@ -50,7 +50,7 @@ The entire project only took about 4 hours to code and deploy, what took the bul
 I published it on GitHub pages, posted a Tweet about it!
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/235316f3e3ebd28c799eac4e3f38b7365b90b68d-735x197.png)
+![](/assets/field-notes/morphin-the-codebase-vol-1-04.webp)
 
 With tokusatsu being a very niche fandom and myself not having a huge following, this was considered substantial. I've had friends tell me they used mine throughout the convention! I even get a heads-up from some people if they notice updates so I can update mine as well!
 
@@ -59,7 +59,7 @@ I was able to keep the information updated until the day my group and I had to f
 
 
 
-![](https://cdn.sanity.io/images/94cv7x6u/production/4dfcfe6625dc086ffca092d280d05c5ab07a3787-717x469.png)
+![](/assets/field-notes/morphin-the-codebase-vol-1-05.webp)
 
 After the convention, a few people reached out to me and said they liked my implementation and suggested I reach out to the PMC organizers and see if I can help them out. I've tried reaching the main organizer Scott Zilner himself, but I have not received a response.
 

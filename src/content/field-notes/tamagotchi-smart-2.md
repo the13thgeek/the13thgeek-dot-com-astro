@@ -6,11 +6,11 @@ pubDate: 2021-09-07T20:54:54.000Z
 author: "the13thgeek"
 categories: ["Cool Stuff"]
 tags: ["tamagotchi", "tech"]
-featuredImage: "/assets/field-notes/20210907_1553121445255645424952003.jpg"
+featuredImage: "/assets/field-notes/20210907_1553121445255645424952003.webp"
 wpId: 992
 wpSlug: "tamagotchi-smart-2"
 ---
 
-![](/assets/field-notes/20210907_1553121445255645424952003.jpg)
+![](/assets/field-notes/20210907_1553121445255645424952003.webp)
 
 Just making a quick update... my early-release version of the Tamagotchi Smart arrived today!! Unboxing and initial insights will be posted soon! 😊

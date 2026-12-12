@@ -6,7 +6,7 @@ pubDate: 2024-10-09T01:47:49.099Z
 author: "the13thgeek"
 categories: ["Tech Blog"]
 tags: []
-featuredImage: "/assets/field-notes/whats-next-featured.jpg"
+featuredImage: "/assets/field-notes/whats-next-featured.webp"
 sanityId: "fbdd40f7-a4e2-4286-9607-d6218f7f7de5"
 ---
 
