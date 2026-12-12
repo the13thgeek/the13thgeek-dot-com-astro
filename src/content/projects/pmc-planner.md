@@ -98,8 +98,8 @@ caseStudy:
     - { name: The official PMC site, note: "always the source of truth" }
 
   impact:
-    asOf: "PMC week, Aug 2024 and Aug 2026"
-    intro: "Convention week, PMC 2024 → PMC 2026:"
+    asOf: "PMC Convention Week"
+    intro: "2024 → 2026:"
     stats:
       - { from: "100", value: "440", label: "people used it (4.4×)" }
       - { from: "259", value: "4,876", label: "page views" }
@@ -121,7 +121,7 @@ caseStudy:
 
 ### A schedule you couldn't search
 
-Power Morphicon is the big Power Rangers and tokusatsu convention, every two years in Pasadena, and I've been going since 2018. The official site was kept up to date, but the schedule itself was a column of JPEG images, one per room and day, and the photo ops lived in an embedded PDF viewer that didn't always load on phones.
+Power Morphicon is the big Power Rangers and tokusatsu convention, every two years in Pasadena, and I've been attending since 2018. The official site was kept up to date, but the schedule itself was a column of JPEG images, one per room and day, and the photo ops lived in an embedded PDF viewer that didn't always load on phones.
 
 That meant pinch, zoom and pan across a dozen images to answer "when is that panel?". Font sizes changed from table to table, find-on-page couldn't see any of it, and a screen reader got nothing at all. Everyone in my group chat had the same complaint.
 
@@ -145,7 +145,7 @@ The whole launch was one post on X, on August 19, 2024. For a niche fandom and a
 
 The table worked at a desk and got cramped on a phone. And because the data lived in the code, every room change meant an edit, a commit and a redeploy. I couldn't do that once I'd flown out without a laptop.
 
-So right after the convention I rebuilt it. The schedule moved into Sanity, with guests, panels and photo ops as separate documents that point at each other. The site moved to its own address, and the single table became colour-coded modules: Panels, Photo Ops, Guests and Badges.
+So right after the convention I rebuilt it. The schedule moved into Sanity, with guests, panels and photo ops as separate documents that point at each other. The site moved to its own address, and the single table became colour-coded modules: Panels, Photo Ops and Badges. The Guests module was a happy accident. Once panels and photo ops pointed at the people in them, every guest could have their own page listing everything they were part of.
 
 ### Rebuilt for PMC 2026
 
