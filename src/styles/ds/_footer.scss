@@ -18,7 +18,21 @@
   align-items: start;
 }
 .tg-footer .tg-logo { width: 190px; height: 72px; }
-.tg-footer .tg-logo .g1 { fill: #fff; }
+
+// Muted sign-off: the header logo is the brand moment, so the footer one steps back to greys.
+// It returns to full colour on hover or keyboard focus.
+.tg-footer__logo { display: inline-block; border-radius: var(--radius-control); }
+.tg-footer .tg-logo path { transition: fill .25s ease; }
+.tg-footer .tg-logo .g1,
+.tg-footer .tg-logo .g2 { fill: #9a9a9a; }
+.tg-footer .tg-logo .g3 { fill: #2e2e2e; }
+.tg-footer__logo:hover .tg-logo .g1,
+.tg-footer__logo:focus-visible .tg-logo .g1 { fill: #fff; }
+.tg-footer__logo:hover .tg-logo .g2,
+.tg-footer__logo:focus-visible .tg-logo .g2 { fill: var(--on-accent); }
+.tg-footer__logo:hover .tg-logo .g3,
+.tg-footer__logo:focus-visible .tg-logo .g3 { fill: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tg-footer .tg-logo path { transition: none; } }
 .tg-footer__tag { margin-top: 10px; font-size: .95rem; max-width: 30ch; line-height: 1.55; }
 .tg-footer__label { margin: 0 0 8px; font-size: .8rem; font-weight: 700; opacity: .8; }
 
