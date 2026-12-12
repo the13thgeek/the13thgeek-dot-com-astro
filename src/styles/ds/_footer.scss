@@ -67,8 +67,8 @@
 }
 
 .tg-footer__legal {
-  max-width: calc(var(--container) - 2 * var(--gutter));
-  margin: 0 auto;
+  /* Lines up with the inner grid at every width (was flush to the screen edge between md and the container width) */
+  margin: 0 max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
   padding: var(--space-1) 0 var(--space-2);
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
   border-top: 1px dashed #333;
@@ -82,5 +82,4 @@
 }
 @include below($bp-md) {
   .tg-footer__inner { grid-template-columns: 1fr; }
-  .tg-footer__legal { margin: 0 var(--gutter); }
 }

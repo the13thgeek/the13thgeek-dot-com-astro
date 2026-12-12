@@ -1,19 +1,94 @@
 ---
-import GlobalLayout from '../layouts/GlobalLayout.astro';
-import HeadingCard from '../components/HeadingCard.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import SectionContainer from '../components/SectionContainer.astro';
----
+// 404, as in the DS card Layout404: accent hero with a rotated Doto "404" counter, the sweat-drop
+// emote, then a few ways out. GitHub Pages serves dist/404.html for any path it can't find.
+// Old v1 hash URLs (/#/about) never reach this page: the hash isn't sent to the server (plumbing step).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ds/Section.astro';
+import { getLatestFieldNotes, noteHref } from '../lib/fieldNotes';
 
-<GlobalLayout
-	title="404 | the13thgeek&trade;" 
-	path={Astro.url.pathname}>
-	<SectionContainer>	
-		<HeadingCard>
-			<SectionHeading isStyled={false} headingType="h1" sectionNumber="404" sectionTitle="">
-				Page not found
-			</SectionHeading>
-			<p class="subtitle">Oops! This is awkward.</p>
-		</HeadingCard>
-	</SectionContainer>
-</GlobalLayout>
+const [latest] = await getLatestFieldNotes(1);
+
+// The quick links. `hue` is the nav colour of the page it leads to, so the dot matches the menu.
+const ways = [
+  { href: '/', kicker: 'Start over', label: 'Home', hue: 'gold', span: 's-3' },
+  { href: '/projects/', kicker: 'See the work', label: 'Projects', hue: 'cyan', span: 's-2' },
+  { href: '/twitch/', kicker: 'Hang out', label: 'Twitch', hue: 'violet', span: 's-2' },
+];
+---
+<BaseLayout title="Page not found" description="This page moved, or never existed." theme="home" noindex>
+  <div class="tg-container">
+    <div class="tg-bento e404-top">
+      <div class="tg-tile tg-tile--accent e404 s-8">
+        <span class="e404__num" aria-hidden="true">404</span>
+        <div>
+          <h1 class="e404__title">Page not found</h1>
+          <p class="e404__lead"><b>Whoops, that's on me!</b> Sorry about that.</p>
+          <p class="e404__sub">The page moved, or never existed. Here are a few ways back.</p>
+        </div>
+      </div>
+      <div class="tg-tile e404__emote s-4" aria-hidden="true">
+        <img class="tg-emote" src="/assets/global/emotes/emote-sweat.webp" alt="" width="400" height="400" />
+      </div>
+    </div>
+
+    <Section num={1} title="Where to next?" class="e404-next">
+      <div class="tg-bento e404-ways">
+        {ways.slice(0, 1).map((w) => (
+          <a class:list={['tg-tile e404-out', w.span]} href={w.href} style={`--hue:var(--${w.hue})`}><span class="meta">{w.kicker}</span><b>{w.label}</b></a>
+        ))}
+        {latest && (
+          <a class="tg-tile tg-tile--media e404-out e404-note s-5" href={noteHref(latest)}>
+            {latest.data.featuredImage && <img src={latest.data.featuredImage} alt="" loading="lazy" width="600" height="400" />}
+            <div class="tg-tile__body"><span class="meta">Latest field note</span><b>{latest.data.title}</b></div>
+          </a>
+        )}
+        {ways.slice(1).map((w) => (
+          <a class:list={['tg-tile e404-out', w.span]} href={w.href} style={`--hue:var(--${w.hue})`}><span class="meta">{w.kicker}</span><b>{w.label}</b></a>
+        ))}
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<style>
+  .e404-top { margin-top: var(--space-1); grid-auto-rows: auto; }
+  .e404 { flex-direction: row; align-items: center; gap: var(--space-3); min-height: 352px; }
+  .e404__num { font: 800 6rem/1 var(--font-dot); transform: rotate(-90deg); opacity: .85; width: 1.2em; display: flex; justify-content: center; flex: none; }
+  .e404__title { font-size: 4rem; font-weight: 800; line-height: 1.05; margin: 0; }
+  .e404__lead { font-size: 1.4rem; margin: 8px 0 0; }
+  .e404__sub { font-size: 1rem; opacity: .85; margin: 8px 0 0; }
+  .e404__emote { background: var(--light); padding: 0; justify-content: flex-end; align-items: center; }
+  .e404__emote img { width: 86%; max-width: 340px; }
+
+  .e404-next { padding-bottom: var(--space-4); }
+  .e404-ways { grid-auto-rows: 176px; }
+  .e404-out { text-decoration: none; justify-content: flex-end; color: var(--ink); }
+  .e404-out b { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+  .e404-out:not(.e404-note) b::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hue); flex: none; }
+  .e404-out:not(.e404-note):hover { background: var(--light); }
+  .e404-note { position: relative; }
+  .e404-note img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .e404-note .tg-tile__body { position: relative; z-index: 1; }
+  .e404-note .meta, .e404-note b { color: #fff; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) { .e404-note:hover img { transform: scale(1.04); } }
+
+  @media (max-width: 63.99rem) {
+    /* Tablet: latest note gets its own row, the three links share the next one */
+    .e404-ways > .e404-note { grid-column: span 12; order: -1; }
+    .e404-ways > .e404-out:not(.e404-note) { grid-column: span 4; }
+    .e404 { min-height: 0; }
+    .e404__title { font-size: 3rem; }
+    .e404__num { font-size: 4.5rem; }
+  }
+  @media (max-width: 47.99rem) {
+    .e404 { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+    .e404__num { transform: none; width: auto; font-size: 3rem; }
+    .e404__title { font-size: 2.4rem; }
+    .e404__emote { min-height: 0; aspect-ratio: 16 / 9; }
+    .e404__emote img { width: auto; height: 100%; }
+    .e404-ways { grid-auto-rows: 88px; }
+    .e404-ways > .e404-note { grid-row: span 2; }
+    .e404-out:not(.e404-note) { padding: var(--space-1) var(--space-2); }
+    .e404-out { min-height: 0; }
+  }
+</style>
