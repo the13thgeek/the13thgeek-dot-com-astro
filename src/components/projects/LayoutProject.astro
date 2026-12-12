@@ -25,7 +25,7 @@ const num = () => ++n;
 
 <div class="tg-bento pj-hero" style="grid-auto-rows:minmax(88px, auto)">
   <div class="tg-tile tg-tile--light pj-head s-6 r-5">
-    <Tag class="pj-head__tag">{d.type === 'wip' ? 'In progress' : `Archived${d.years ? ` · ${d.years}` : ''}`}</Tag>
+    <Tag class="pj-head__tag">{d.type === 'wip' ? (d.stage ?? 'In progress') : `Archived${d.years ? ` · ${d.years}` : ''}`}</Tag>
     <h1>{d.title}</h1>
     <hr class="tg-card__rule" />
     <p>{d.summary}</p>

@@ -3,6 +3,7 @@ title: the13thgeek.com
 summary: "This site: my portfolio, Field Notes and Twitch home base. Version 2 is a ground-up rebuild in Astro, on a design system I made for it first."
 type: wip
 order: 3
+stage: In beta
 image: /assets/projects/the13thgeek.webp
 imageAlt: "the13thgeek.com home page"
 repo: https://github.com/the13thgeek/the13thgeek-dot-com-astro

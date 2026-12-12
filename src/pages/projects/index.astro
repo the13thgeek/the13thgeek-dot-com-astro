@@ -55,7 +55,9 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
               <Wrap class:list={['tg-card', 'pj-feature', link.kind === 'link' && 'pj-linked']} href={link.kind === 'link' ? link.href : undefined}>
                 <div class="tg-card__media" style={`background-image:url(${p.data.image})`}></div>
                 <div class="tg-card__body">
-                  <Tag>{p.data.layout === 'caseStudy' ? 'Case study' : 'In progress'}</Tag>
+                  {/* The section heading already says "Now building", so the tag says what's different:
+                      the case study badge for flagships, otherwise the project's stage */}
+                  {(p.data.caseStudy?.badge ?? p.data.stage) && <Tag>{p.data.caseStudy?.badge ?? p.data.stage}</Tag>}
                   <h3 class="tg-card__title">{p.data.title}</h3>
                   <hr class="tg-card__rule" />
                   <p>{p.data.summary}</p>
@@ -84,8 +86,9 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
                 rel={link.kind === 'link' && link.external ? 'noopener noreferrer' : undefined}>
                 <div class="tg-card__media" style={`background-image:url(${p.data.image})`}></div>
                 <div class="tg-card__body">
+                  {/* The section heading already says Archive, so the eyebrow says what kind of thing it was, and when */}
                   <div class="pj-archive__top">
-                    <Tag variant="outline">Archived</Tag>
+                    {p.data.kind && <Tag variant="outline">{p.data.kind}</Tag>}
                     {p.data.years && <span class="pj-years"><span class="tg-sr">Years: </span>{p.data.years}</span>}
                   </div>
                   <h3 class="tg-card__title pj-archive__title">{p.data.title}</h3>
@@ -150,7 +153,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
   .pj-archive .tg-card__body { gap: 10px; }
   .pj-archive__title { font-size: 1.3rem; }
   // Years in the pixel font. Cyan is too light for text on white (under 3:1), so --deep carries it
-  .pj-archive__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pj-archive__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .pj-years { font: 800 1rem/1 var(--font-dot); color: var(--deep); }
   // Context note in a light accent box, with a thin accent edge
   .pj-note { font-size: .9rem; line-height: 1.5; color: var(--ink); background: var(--light); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 0 8px 8px 0; }
