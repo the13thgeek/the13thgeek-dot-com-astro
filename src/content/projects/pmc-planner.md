@@ -158,7 +158,7 @@ I relaunched in June 2026 with the confirmed guests and filled in panels and pho
 
 ### Convention weekend
 
-Schedules move a lot in the last week. PMC staff reached out, and we coordinated on schedule changes so the Planner stayed accurate. I pushed updates every day from Day Zero to the wrap-up.
+Schedules move a lot in the last week. PMC staff reached out, and we coordinated on schedule changes so the Planner stayed accurate. I pushed updates every day from Day Zero to the wrap-up, and some schedule changes reached the Planner before the official site.
 
 It mattered on the floor, too. One attendee told me the Planner was the only way they found out about a Lightspeed Rescue group photo op, because it wasn't listed on the official site.
 
