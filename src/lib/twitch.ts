@@ -14,7 +14,8 @@ export interface LiveStream {
   viewer_count: number;
   started_at: string;      // ISO date
   thumbnail_url: string;
-  game_id?: string;        // for the box art; optional so a missing one just hides the image
+  game_id?: string;
+  box_art_url?: string;    // added by theCloud from Twitch's /helix/games (contains {width}x{height}); no box art without it
 }
 
 /** One past broadcast (Twitch "video", type archive). */
@@ -108,9 +109,9 @@ export async function getRanking(): Promise<RankItem[] | null> {
 }
 
 /** Minutes ago of each snapshot theCloud keeps. 0 is the current frame (the screen tile). */
-export type SnapshotMin = 0 | 5 | 10;
+export type SnapshotMin = 0 | 5 | 10 | 15 | 20;
 /** The earlier ones, shown on the On Air timeline strip. If theCloud keeps more (15, 20), add them here and to SnapshotMin. */
-export const EARLIER_SNAPSHOTS = [5, 10] as const satisfies readonly SnapshotMin[];
+export const EARLIER_SNAPSHOTS = [5, 10, 15, 20] as const satisfies readonly SnapshotMin[];
 
 /** theCloud's rolling live snapshots. Public files, no key needed. */
 export function snapshotUrl(minutesAgo: SnapshotMin): string {
@@ -154,5 +155,5 @@ export function uptime(startedIso: string): string {
 /** Stream titles often carry " | !commands" after a pipe; keep the part before it. */
 export const cleanTitle = (t: string) => (t.includes('|') ? t.slice(0, t.indexOf('|')).trim() : t);
 
-/** Twitch box art for a game id, at the given size. */
-export const boxArt = (gameId: string, w = 68, h = 92) => `https://static-cdn.jtvnw.net/ttv-boxart/${gameId}-${w}x${h}.jpg`;
+/** Box art URL at 2x the 34x46 display size. Twitch gives a template with {width}x{height}. */
+export const boxArt = (template: string, w = 68, h = 92) => template.replace('{width}', String(w)).replace('{height}', String(h));
