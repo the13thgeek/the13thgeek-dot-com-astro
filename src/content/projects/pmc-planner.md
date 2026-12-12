@@ -145,7 +145,7 @@ The whole launch was one post on X, on August 19, 2024. For a niche fandom and a
 
 The table worked at a desk and got cramped on a phone. And because the data lived in the code, every room change meant an edit, a commit and a redeploy. I couldn't do that once I'd flown out without a laptop.
 
-So right after the convention I rebuilt it. The schedule moved into Sanity, with guests, panels and photo ops as separate documents that point at each other. The site moved to its own address, and the single table became colour-coded modules: Panels, Photo Ops and Badges. Guests module was a happy accident. Once panels and photo ops pointed at the people in them, every guest could have their own page listing everything they were part of.
+So right after the convention I rebuilt it. The schedule moved into Sanity, with guests, panels and photo ops as separate documents that point at each other. The site moved to its own address, and the single table became colour-coded modules: Panels, Photo Ops and Badges. The Guests module was a happy accident. Once panels and photo ops pointed at the people in them, every guest could have their own page listing everything they were part of.
 
 ### Rebuilt for PMC 2026
 
