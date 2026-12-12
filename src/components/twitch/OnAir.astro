@@ -3,6 +3,7 @@
 // snapshot, the season pass ticket, a Join tile, and a timeline strip of the earlier snapshots.
 // Rendered hidden; twitch-page.ts fills it in and swaps it for Now Playing while theCloud says we're live.
 import { EARLIER_SNAPSHOTS } from '../../lib/twitch';
+import Icon from '../Icon.astro';
 
 // Season skins change only the labels. Pick the active one here.
 const SKINS = {
@@ -39,7 +40,7 @@ const mmss = (min: number) => `-${String(min).padStart(2, '0')}:00`;
           </div>
           <div class="oa__stub">
             <div><span class="meta">{skin.start}<span class="tg-sr"> (went live at)</span></span><b data-live="start"></b></div>
-            <div><span class="meta">{skin.viewers}<span class="tg-sr"> (viewers)</span></span><b data-live="viewers"></b></div>
+            <div><span class="meta">{skin.viewers}<span class="tg-sr"> (viewers)</span></span><b class="oa__viewers"><span data-live="viewers"></span><Icon id="users" decorative width="20" height="20" /></b></div>
             <div aria-hidden="true"><span class="meta">{skin.flavour}</span><b>13</b></div>
           </div>
         </div>
@@ -98,6 +99,9 @@ const mmss = (min: number) => `-${String(min).padStart(2, '0')}:00`;
   .oa__game .meta, .oa__stub .meta { display: block; }
   .oa__stub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: var(--stub-h); box-sizing: border-box; align-content: center; }
   .oa__stub b { display: block; font: 800 1.15rem/1.2 var(--font-dot); color: var(--ink); }
+  /* People icon after the count: says "viewers" whatever the season label is */
+  .oa__stub .oa__viewers { display: flex; align-items: center; gap: 5px; }
+  .oa__viewers svg { flex: none; color: var(--ink); }
   .oa__join { min-height: 0; padding: var(--space-1) var(--space-2); text-decoration: none; }
   .oa__join b { font-size: 1.618rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 
