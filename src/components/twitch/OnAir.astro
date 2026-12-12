@@ -1,0 +1,137 @@
+---
+// 01 On air (live hero), as in the DS card OnAir / LayoutArcadeLive: a big screen tile with the latest
+// snapshot, the season pass ticket, a Join tile, and a timeline strip of the earlier snapshots.
+// Rendered hidden; twitch-page.ts fills it in and swaps it for Now Playing while theCloud says we're live.
+import { EARLIER_SNAPSHOTS } from '../../lib/twitch';
+import Icon from '../Icon.astro';
+
+// Season skins change only the labels. Pick the active one here.
+const SKINS = {
+  s3: { title: 'Now boarding', start: 'Departed', viewers: 'Viewers', flavour: 'Gate' },
+  s4: { title: 'Now entering', start: 'Uplink', viewers: 'Signals', flavour: 'Sector' },
+} as const;
+const skin = SKINS.s4;
+const mmss = (min: number) => `-${String(min).padStart(2, '0')}:00`;
+---
+<section class="tg-band tg-band--deep oa" id="on-air" hidden>
+  <div class="tg-band__inner">
+    <div class="oa__hd">
+      <span class="oa__pill"><i></i>On air</span>
+      <h1 class="tg-heading oa__h1"><span class="tg-heading__num" aria-hidden="true">01</span><span class="tg-heading__text">the13thgeek is live!</span></h1>
+    </div>
+
+    <div class="tg-bento oa__grid">
+      <div class="tg-tile oa__screen s-8">
+        <img data-screen-img alt="Live snapshot of the stream" width="640" height="360" />
+        <span class="tg-tag tg-tag--live oa__tl" data-screen-state>&#9679; Live</span>
+        <div class="oa__tr"><span class="dot" data-uptime></span><small>on air</small></div>
+        <button type="button" class="oa__back" data-screen-back hidden>Back to live</button>
+      </div>
+
+      <div class="oa__side s-4">
+        <div class="tg-ticket tg-ticket--stacked oa__pass">
+          <div class="oa__top">
+            <span class="oa__k">{skin.title}<span class="tg-sr"> (stream title)</span></span>
+            <h2 class="oa__title" data-live="title"></h2>
+            <div class="oa__game">
+              <img data-live="boxart" alt="" width="34" height="46" hidden />
+              <div><span class="meta">Playing</span><b data-live="game"></b></div>
+            </div>
+          </div>
+          <div class="oa__stub">
+            <div><span class="meta">{skin.start}<span class="tg-sr"> (went live at)</span></span><b data-live="start"></b></div>
+            <div><span class="meta">{skin.viewers}<span class="tg-sr"> (viewers)</span></span><b class="oa__viewers"><span data-live="viewers"></span><Icon id="users" decorative width="20" height="20" /></b></div>
+            <div aria-hidden="true"><span class="meta">{skin.flavour}</span><b>13</b></div>
+          </div>
+        </div>
+        <a class="tg-tile tg-tile--accent oa__join" href="https://twitch.tv/the13thgeek" target="_blank" rel="noopener noreferrer">
+          <b>Join the stream <span aria-hidden="true">&#8599;</span></b><span class="tg-sr">(opens Twitch)</span>
+        </a>
+      </div>
+    </div>
+
+    <ul class="oa__strip" aria-label="Earlier snapshots">
+      {EARLIER_SNAPSHOTS.map((min) => (
+        <li>
+          <button type="button" class="oa__snap" data-snap={min} aria-pressed="false">
+            <img data-snap-img alt="" width="320" height="180" loading="lazy" />
+            <span class="oa__t"><span class="dot">{mmss(min)}</span>{min} mins ago<span class="tg-sr">, show in the screen</span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .oa { padding: var(--space-3) 0 var(--space-4); color: #fff; }
+  .oa__hd { margin-bottom: var(--space-2); display: flex; flex-direction: column; align-items: flex-start; }
+  .oa__h1 { color: #fff; margin-top: 12px; }
+  .oa__h1 .tg-heading__text { padding: 0; }
+  .oa__pill { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; font: 700 .8rem/1 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; padding: 8px 14px; border-radius: var(--radius-pill); }
+  .oa__pill i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: oa-pulse 1.6s ease-in-out infinite; }
+  @keyframes oa-pulse { 50% { opacity: .25; } }
+  .dot { font-family: var(--font-dot); font-weight: 800; }
+
+  .oa__grid { grid-auto-rows: auto; align-items: stretch; }
+
+  /* Screen: latest snapshot with a halftone overlay */
+  .oa__screen { position: relative; padding: 0; overflow: hidden; background: #000; aspect-ratio: 16 / 9; min-height: 0; }
+  .oa__screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .oa__screen::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.22) 1px, transparent 1.4px); background-size: 4px 4px; pointer-events: none; }
+  .oa__tl { position: absolute; top: 20px; left: 20px; z-index: 1; }
+  .oa__tr { position: absolute; top: 16px; right: 20px; z-index: 1; text-align: right; background: rgba(0,0,0,.55); padding: 8px 12px; border-radius: var(--radius-control); }
+  .oa__tr .dot { display: block; font-size: 1.9rem; line-height: 1; color: var(--light); }
+  .oa__tr small { display: block; font-size: .75rem; opacity: .85; }
+  .oa__back { position: absolute; left: 20px; bottom: 20px; z-index: 1; min-height: 44px; padding: 0 16px; background: var(--surface); color: var(--ink); border: 0; border-radius: var(--radius-control); font: 700 .9rem/1 var(--font-sans); cursor: pointer; }
+
+  /* Season pass */
+  .oa__side { display: flex; flex-direction: column; gap: var(--space-1); }
+  /* The notches and dashed line sit where the stub starts, whatever the title's length: stub has a fixed height */
+  .oa__pass { flex: 1 0 auto; color: var(--ink); --stub-h: 92px; --cut: calc(100% - var(--stub-h)); }
+  .oa__top, .oa__stub { padding: var(--space-2); }
+  .oa__top { display: flex; flex-direction: column; gap: 6px; justify-content: flex-end; }
+  .oa__k { font-size: .85rem; font-weight: 700; color: var(--deep); }
+  .oa__title { font-size: 1.618rem; line-height: 1.15; margin: 0; overflow-wrap: anywhere; }
+  .oa__game { display: flex; align-items: center; gap: 10px; }
+  .oa__game img { width: 34px; height: 46px; border-radius: 4px; object-fit: cover; flex: none; background: var(--light); }
+  .oa__game img[hidden] { display: none; }
+  .oa__game .meta, .oa__stub .meta { display: block; }
+  .oa__stub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; height: var(--stub-h); box-sizing: border-box; align-content: center; }
+  .oa__stub b { display: block; font: 800 1.15rem/1.2 var(--font-dot); color: var(--ink); }
+  /* People icon after the count: says "viewers" whatever the season label is */
+  .oa__stub .oa__viewers { display: flex; align-items: center; gap: 5px; }
+  .oa__viewers svg { flex: none; color: var(--ink); }
+  .oa__join { min-height: 0; padding: var(--space-1) var(--space-2); text-decoration: none; }
+  .oa__join b { font-size: 1.618rem; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+  /* Timeline strip: earlier snapshots hang off the screen on a dashed line */
+  .oa__strip { position: relative; list-style: none; margin: var(--space-2) 0 0; padding: 28px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); }
+  .oa__strip::before { content: ""; position: absolute; left: 12px; right: 12px; top: 8px; border-top: 2px dashed rgba(255,255,255,.25); }
+  .oa__strip::after { content: ""; position: absolute; left: 12px; top: -30px; height: 38px; border-left: 2px dashed rgba(255,255,255,.25); }
+  .oa__snap { position: relative; display: block; width: 100%; color: #fff; background: none; border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer; }
+  .oa__snap::before { content: ""; position: absolute; left: 12px; top: -26px; width: 12px; height: 12px; border-radius: 50%; background: var(--deep); border: 2px solid var(--light); }
+  .oa__snap[aria-pressed="true"]::before { background: var(--red); border-color: #fff; }
+  .oa__snap img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); background: #000; opacity: .75; transition: opacity .2s; }
+  .oa__snap:hover img, .oa__snap[aria-pressed="true"] img { opacity: 1; }
+  .oa__snap[aria-pressed="true"] img { outline: 3px solid var(--accent); outline-offset: -3px; }
+  .oa__snap:focus-visible { outline: 3px solid var(--light); outline-offset: 4px; border-radius: var(--radius-md); }
+  .oa__t { display: flex; gap: 8px; align-items: baseline; margin-top: 8px; font-size: .85rem; }
+  .oa__t .dot { color: var(--light); font-size: 1rem; }
+
+  @media (prefers-reduced-motion: reduce) { .oa__pill i { animation: none; } }
+  @media (max-width: 63.99rem) {
+    .oa__screen, .oa__side { grid-column: 1 / -1; }
+    .oa__side { flex-direction: row; }
+    .oa__pass { flex: 2; }
+    .oa__join { flex: 1; align-items: center; justify-content: center; }
+  }
+  @media (max-width: 47.99rem) {
+    .oa__side { flex-direction: column; }
+    .oa__pass, .oa__join { flex: none; }
+    .oa__join b { font-size: 1.25rem; }
+    .oa__tr .dot { font-size: 1.3rem; }
+    .oa__tl { top: 12px; left: 12px; } .oa__tr { top: 10px; right: 12px; }
+    .oa__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
