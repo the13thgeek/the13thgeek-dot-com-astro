@@ -26,7 +26,9 @@ const wipLink = (p: (typeof projects)[number]): CardLink =>
 const isArchiveCopy = (url: string) => url.includes('web.archive.org');
 
 const archiveLink = (p: (typeof projects)[number]): CardLink =>
-  p.data.url
+  hasPage(p)
+    ? { kind: 'link', href: projectHref(p), label: 'Read the story', external: false }
+    : p.data.url
     ? { kind: 'link', href: p.data.url, label: isArchiveCopy(p.data.url) ? 'View archived copy' : 'Visit site', external: true }
     : { kind: 'none', label: 'No longer online' };
 ---
@@ -76,17 +78,19 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
             <li>
               <Wrap class:list={['tg-card', link.kind === 'link' && 'pj-linked']}
                 href={link.kind === 'link' ? link.href : undefined}
-                target={link.kind === 'link' ? '_blank' : undefined}
-                rel={link.kind === 'link' ? 'noopener noreferrer' : undefined}>
+                target={link.kind === 'link' && link.external ? '_blank' : undefined}
+                rel={link.kind === 'link' && link.external ? 'noopener noreferrer' : undefined}>
                 <div class="tg-card__media" style={`background-image:url(${p.data.image})`}></div>
                 <div class="tg-card__body">
-                  <Tag variant="outline">Archived</Tag>
+                  <Tag variant="outline">Archived{p.data.years && ` · ${p.data.years}`}</Tag>
                   <h3 class="tg-card__title pj-archive__title">{p.data.title}</h3>
                   <p>{p.data.summary}</p>
                   {p.data.notes && <p class="pj-note">{p.data.notes}</p>}
                   <p class="tg-card__meta">{p.data.tech.join(' · ')}</p>
-                  {link.kind === 'link'
+                  {link.kind === 'link' && link.external
                     ? <span class="tg-btn tg-btn--secondary pj-go">{link.label} <span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens an external site)</span></span>
+                    : link.kind === 'link'
+                    ? <span class="tg-btn tg-btn--secondary pj-go">{link.label} <span aria-hidden="true">&rarr;</span></span>
                     : <span class="pj-soon">{link.label}</span>}
                 </div>
               </Wrap>
