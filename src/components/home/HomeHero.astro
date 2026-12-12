@@ -75,6 +75,7 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
 
   @media (max-width: 47.99rem) {
     .home-hero { grid-auto-rows: auto !important; }
+    .home-hero .tg-hero { padding-left: var(--space-3); } /* the 01 is smaller here, so it needs less room */
     .home-hero .tg-hero__title { font-size: 2.5rem; }
     .home-hero .tg-hero__sub { font-size: 1.25rem; }
     .home-peek { aspect-ratio: 1; }

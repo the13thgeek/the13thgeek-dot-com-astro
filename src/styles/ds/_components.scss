@@ -44,6 +44,12 @@
 .tg-hero--home .tg-hero__title { --num: .5; font-size: 3.5rem; }
 .tg-hero--home .tg-hero__title em { font-style: normal; color: var(--accent); }
 .tg-hero--home .tg-hero__sub { padding-left: 0; font-size: 1.618rem; }
+/* Home hero: every line of text starts on one left edge. The 01 hangs outside that edge like a tab:
+   the title drops the two-column grid, and the number is taken out of the flow (position: absolute) and
+   parked just left of the title (right: 100%), inside the card's padding. */
+.tg-hero--home { padding-left: calc(var(--space-3) + 1rem); } /* extra room on the left for the hanging 01 */
+.tg-hero--home .tg-hero__title { display: block; position: relative; }
+.tg-hero--home .tg-hero__title .tg-heading__num { position: absolute; top: 0; right: 100%; margin-right: .5em; }
 
 /* Button (was BtnCallToAction, Link, share buttons) */
 .tg-btn { display: inline-flex; align-items: center; gap: var(--space-0); font: 600 .8rem/1 var(--font-sans); letter-spacing: 2px; text-transform: uppercase; text-decoration: none; padding: 14px 28px; border-radius: var(--radius-control); border: 1px solid transparent; cursor: pointer; }
