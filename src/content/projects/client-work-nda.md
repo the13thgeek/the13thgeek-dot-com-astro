@@ -6,4 +6,9 @@ type: archived
 confidential: true
 order: 20
 tech: []
+# The kinds of work, kept general on purpose (no clients, industries or platforms).
+features:
+  - { title: Digital transformation, body: "turning paper-based processes into web apps, and modernizing websites." }
+  - { title: Application support (AMS), body: "maintaining and improving clients' existing systems." }
+  - { title: R&D, body: "evaluating platforms for client pitches." }
 ---

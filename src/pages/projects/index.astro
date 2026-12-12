@@ -102,6 +102,11 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
             <Tag variant="outline">Under NDA</Tag>
             <h3 class="tg-card__title pj-archive__title">{p.data.title}</h3>
             <p>{p.data.summary}</p>
+            {p.data.features && (
+              <ul class="pj-nda__areas">
+                {p.data.features.map((f) => <li><b>{f.title}:</b> {f.body}</li>)}
+              </ul>
+            )}
             <a class="tg-btn tg-btn--secondary pj-go" href="/profile#talk">Let's talk <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
@@ -156,6 +161,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
   .pj-nda { flex-direction: row; margin-top: var(--space-2); height: auto; }
   .pj-nda .tg-card__body { gap: 10px; }
   .pj-nda .pj-go { margin-top: 6px; }
+  .pj-nda__areas { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
   .pj-nda__static {
     flex: 0 0 34%; min-height: 200px; display: grid; place-items: center; position: relative;
     background-color: #1a1a1a;
