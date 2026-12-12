@@ -8,7 +8,8 @@ import { getAllProjects, hasPage, projectHref } from '../../lib/projects';
 
 const projects = await getAllProjects();
 const inProgress = projects.filter((p) => p.data.type === 'wip');
-const archive = projects.filter((p) => p.data.type === 'archived');
+const archive = projects.filter((p) => p.data.type === 'archived' && !p.data.confidential);
+const confidential = projects.filter((p) => p.data.confidential);
 
 // Card links: a page of its own, the live site, or nothing yet.
 // The return type is a union of two object shapes; `kind` tells them apart (a "discriminated union").
@@ -93,6 +94,18 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
           );
         })}
       </ul>
+
+      {confidential.map((p) => (
+        <div class="tg-card pj-nda">
+          <div class="pj-nda__static" aria-hidden="true"><span>No signal</span></div>
+          <div class="tg-card__body">
+            <Tag variant="outline">Under NDA</Tag>
+            <h3 class="tg-card__title pj-archive__title">{p.data.title}</h3>
+            <p>{p.data.summary}</p>
+            <a class="tg-btn tg-btn--secondary pj-go" href="/profile#talk">Let's talk <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+      ))}
     </Section>
   </div>
 </BaseLayout>
@@ -138,6 +151,23 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
     .pj-linked:hover { transform: none; }
   }
 
+  // NDA card: a full-width strip under the archive. The "static" is an SVG noise filter
+  // drawn by the browser, so it costs no image download. It never animates.
+  .pj-nda { flex-direction: row; margin-top: var(--space-2); height: auto; }
+  .pj-nda .tg-card__body { gap: 10px; }
+  .pj-nda .pj-go { margin-top: 6px; }
+  .pj-nda__static {
+    flex: 0 0 34%; min-height: 200px; display: grid; place-items: center; position: relative;
+    background-color: #1a1a1a;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, .35) 0 1px, transparent 1px 3px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .pj-nda__static span {
+    font: 700 .85rem/1 var(--font-sans); letter-spacing: .2em; text-transform: uppercase;
+    color: #fff; background: rgba(0, 0, 0, .75); padding: 10px 16px; border-radius: var(--radius-control);
+  }
+
   @media (max-width: 61.99rem) {
     .pj-archive { grid-template-columns: 1fr 1fr; }
   }
@@ -147,5 +177,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
     .pj-feature .tg-card__body { padding: var(--space-2); }
     .pj-feature .tg-card__title { font-size: 1.618rem; }
     .pj-archive { grid-template-columns: 1fr; }
+    .pj-nda { flex-direction: column; }
+    .pj-nda__static { flex-basis: auto; min-height: 160px; }
   }
 </style>

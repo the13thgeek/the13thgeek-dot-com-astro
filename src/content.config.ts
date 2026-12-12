@@ -56,7 +56,8 @@ const projectsCollection = defineCollection({
     type: z.enum(['wip', 'archived']),                   // In progress or Archive group
     layout: z.enum(['standard', 'caseStudy']).default('standard'),
     order: z.number().default(99),                       // lower comes first
-    image: z.string(),                                   // card/hero image, e.g. /assets/projects/x.webp
+    image: z.string().optional(),                        // card/hero image, e.g. /assets/projects/x.webp
+    confidential: z.boolean().default(false),            // NDA work: no image, no link, shown as a "No signal" card
     imageAlt: z.string().default(''),
     url: z.string().url().optional(),                    // live site
     repo: z.string().url().optional(),                   // public source code
@@ -93,6 +94,8 @@ const projectsCollection = defineCollection({
     }).optional(),
   }).refine((p) => p.layout !== 'caseStudy' || p.caseStudy, {
     message: 'layout: caseStudy needs a caseStudy block in the frontmatter',
+  }).refine((p) => p.confidential || p.image, {
+    message: 'every project needs an image, unless it is confidential',
   }),
 });
 
