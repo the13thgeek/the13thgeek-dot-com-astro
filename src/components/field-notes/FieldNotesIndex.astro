@@ -30,7 +30,6 @@ const isEmpty = !lead && page.data.length === 0;
     {topics.map((t) => (
       <a href={topicHref(t.slug)} aria-current={current?.slug === t.slug ? 'page' : undefined}>{t.name} <b>{t.count}</b></a>
     ))}
-    <RandomNoteLink class="fn-filters__random">Random <span aria-hidden="true">&rarr;</span></RandomNoteLink>
   </nav>
 
   {isEmpty && (
@@ -50,6 +49,7 @@ const isEmpty = !lead && page.data.length === 0;
 
   {lead && (
     <Section num={2} title={current ? `Latest in ${current.name}` : 'Latest'}>
+      <RandomNoteLink slot="more" class="tg-more">random entry</RandomNoteLink>
       <a class="tg-card fn-lead" href={noteHref(lead)}>
         <div class="fn-lead__media">
           {lead.data.featuredImage && <img src={lead.data.featuredImage} alt="" width="700" height="480" fetchpriority="high" />}
@@ -67,7 +67,8 @@ const isEmpty = !lead && page.data.length === 0;
   )}
 
   {page.data.length > 0 && (
-    <Section num={lead ? 3 : 2} title={page.currentPage === 1 ? 'Earlier entries' : `Earlier entries, page ${page.currentPage}`}>
+    <Section num={lead ? 3 : 2} title="Earlier entries">
+      {!lead && <RandomNoteLink slot="more" class="tg-more">random entry</RandomNoteLink>}
       <ul class="fn-feed">
         {page.data.map((note) => (
           <li>
@@ -98,7 +99,6 @@ const isEmpty = !lead && page.data.length === 0;
   .fn-filters b { font: 800 .85rem/1 var(--font-dot); color: var(--deep); }
   .fn-filters :global(a[aria-current="page"]) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
   .fn-filters a[aria-current="page"] b { color: var(--on-accent); }
-  .fn-filters :global(.fn-filters__random) { margin-left: auto; border-style: dashed; }
 
   /* Lead: image left, text right; stacks on small screens */
   .fn-lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); min-height: 440px; }
@@ -153,7 +153,6 @@ const isEmpty = !lead && page.data.length === 0;
     .fn-lead__media { aspect-ratio: 16 / 9; }
     .fn-lead__body { padding: var(--space-2); }
     .fn-lead__title { font-size: 1.75rem; }
-    .fn-filters :global(.fn-filters__random) { margin-left: 0; }
     .fn-empty { padding: var(--space-2); padding-bottom: 120px; }
     .fn-empty h2 { font-size: 1.9rem; }
   }

@@ -15,6 +15,7 @@ const { num, title, srText, more, id, class: className } = Astro.props;
   <div class="tg-section__head">
     <SectionHeading num={num} srText={srText}>{title}</SectionHeading>
     {more && <a class="tg-more" href={more.href}>{more.label}</a>}
+    <slot name="more" />{/* for a custom link, e.g. Field Notes' random entry */}
   </div>
   <slot />
 </section>
