@@ -140,7 +140,14 @@ const variantClass: Record<Variant, string> = {
       <div class="tg-tile tg-tile--light cs-f">
         <span class="cs-k">Impact &middot; as of {cs.impact.asOf}</span>
         <p class="cs-impact__intro">{cs.impact.intro}</p>
-        {cs.impact.stats.map((s) => <p><b class="cs-big cs-big--sm">{s.value}</b>{s.label}</p>)}
+        {cs.impact.stats.map((s) => (
+          <p>
+            <b class="cs-big cs-big--sm">
+              {s.from && <><span class="cs-from">{s.from}</span><span class="cs-arrow" aria-hidden="true">→</span><span class="tg-sr">to </span></>}{s.value}
+            </b>
+            {s.label}
+          </p>
+        ))}
       </div>
     </aside>
   </div>
@@ -238,6 +245,9 @@ const variantClass: Record<Variant, string> = {
   .cs-insp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
   .cs-insp b { display: block; }
   .cs-impact__intro { font-size: .95rem; }
+  /* Before → after pair: the old number is smaller and muted so the new one leads. */
+  .cs-from { font-size: 1.3rem; letter-spacing: 0; opacity: .6; }
+  .cs-arrow { font-size: 1.3rem; letter-spacing: 0; margin: 0 .3em; opacity: .6; }
 
   /* Release history */
   .cs-ver { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); }

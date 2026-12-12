@@ -98,13 +98,13 @@ caseStudy:
     - { name: The official PMC site, note: "always the source of truth" }
 
   impact:
-    asOf: "PMC week, Aug 23–30, 2026"
-    intro: "Compared with the same week of PMC 2024:"
+    asOf: "PMC week, Aug 2024 and Aug 2026"
+    intro: "Convention week, PMC 2024 → PMC 2026:"
     stats:
-      - { value: "440", label: "people used it, 4.4× the 100 in 2024" }
-      - { value: "4,876", label: "page views, up from 259" }
-      - { value: "2m 45s", label: "average time per person, up from 1m 2s" }
-      - { value: "89%", label: "of visitors on phones" }
+      - { from: "100", value: "440", label: "people used it (4.4×)" }
+      - { from: "259", value: "4,876", label: "page views" }
+      - { from: "1m 2s", value: "2m 45s", label: "average time per person" }
+      - { from: "86%", value: "89%", label: "of visitors on phones" }
 
   releases:
     - { version: v0.1, date: Aug 2024, note: "Launch: searchable panels and photo ops, built in 4 hours" }
