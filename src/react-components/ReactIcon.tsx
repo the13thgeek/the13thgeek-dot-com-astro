@@ -17,7 +17,7 @@ const ReactIcon = ({ id, className, decorative = false, width = "24", height = "
       aria-hidden={decorative ? "true" : undefined}
       role={decorative ? "presentation" : undefined}
     >
-      <use href={`/assets/global/icons.svg?id=67#${id}`} />
+      <use href={`/assets/global/icons.svg?id=68#${id}`} />
     </svg>
   )
 }

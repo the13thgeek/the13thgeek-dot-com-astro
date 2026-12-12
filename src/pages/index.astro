@@ -7,24 +7,18 @@ import Tag from '../components/ds/Tag.astro';
 import Button from '../components/ds/Button.astro';
 import ResumeButton from '../components/ds/ResumeButton.astro';
 import HomeHero from '../components/home/HomeHero.astro';
-import projects from '../data/projects.json';
+import { getHomeProjects, hasPage, projectHref } from '../lib/projects';
 import { getLatestFieldNotes, formatDate } from '../lib/fieldNotes';
 
-// Featured projects on Home: one big case-study card, two small row cards
-const byId = (id: string) => projects.find((p) => p.id === id)!;
-const homeProjects = {
-  lead: { ...byId('themainframe'), tag: 'Case study', blurb: 'A loyalty and progression platform for my Twitch community.' },
-  side: [
-    { ...byId('pmc-planner'), blurb: 'Schedules for Power Morphicon' },
-    { ...byId('the13thgeek'), blurb: 'This site, v2 in Astro' },
-  ],
-};
+// Featured projects on Home: the projects with a `home` block in their frontmatter, in order.
+// The first becomes the big card, the next two the small row cards.
+const [leadProject, ...sideProjects] = await getHomeProjects();
 
 // Latest Field Notes: newest as a big photo tile, the next two as cards with a 2-line excerpt
 const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
 ---
 <BaseLayout
-  title="the13thgeek™"
+  title="Home"
   description="Full-stack developer and designer building cohesive, accessible web experiences. Also a variety streamer."
   theme="home">
 
@@ -33,20 +27,22 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
 
     <Section num={2} title="Projects" more={{ href: '/projects/', label: 'more projects' }}>
       <Bento rowHeight="96px">
-        <a class="tg-card home-lead s-7 r-4" href={`/projects/${homeProjects.lead.id}/`} style="--accent:var(--cyan)">
-          <div class="tg-card__media home-lead__media" style={`background-image:url(/assets/home/${homeProjects.lead.img})`}></div>
-          <div class="tg-card__body home-lead__body">
-            <Tag>{homeProjects.lead.tag}</Tag>
-            <h3 class="tg-card__title">{homeProjects.lead.title}</h3>
-            <p>{homeProjects.lead.blurb}</p>
-          </div>
-        </a>
-        {homeProjects.side.map((p) => (
-          <a class="tg-card tg-card--row s-5 r-2" href={`/projects/${p.id}/`}>
-            <div class="tg-card__media" style={`background-image:url(/assets/home/${p.img})`}></div>
+        {leadProject && (
+          <a class="tg-card home-lead s-7 r-4" href={projectHref(leadProject)} style="--accent:var(--cyan)">
+            <div class="tg-card__media home-lead__media" style={`background-image:url(${leadProject.data.image})`}></div>
+            <div class="tg-card__body home-lead__body">
+              {leadProject.data.home?.tag && <Tag>{leadProject.data.home.tag}</Tag>}
+              <h3 class="tg-card__title">{leadProject.data.title}</h3>
+              <p>{leadProject.data.home?.blurb}</p>
+            </div>
+          </a>
+        )}
+        {sideProjects.slice(0, 2).map((p) => (
+          <a class="tg-card tg-card--row s-5 r-2" href={hasPage(p) ? projectHref(p) : '/projects/'}>
+            <div class="tg-card__media" style={`background-image:url(${p.data.image})`}></div>
             <div class="tg-card__body">
-              <h3 class="tg-card__title home-small-title">{p.title}</h3>
-              <p class="meta">{p.blurb}</p>
+              <h3 class="tg-card__title home-small-title">{p.data.title}</h3>
+              <p class="meta">{p.data.home?.blurb}</p>
             </div>
           </a>
         ))}

@@ -1,72 +1,30 @@
 ---
-import type { GetStaticPaths } from "astro";
-import GlobalLayout from '../../layouts/GlobalLayout.astro';
-import HeadingCard from '../../components/HeadingCard.astro';
-import SectionHeading from '../../components/SectionHeading.astro';
-import SectionContainer from '../../components/SectionContainer.astro';
-import ProjectBento from "../../components/ProjectBento.astro";
-import { getAllProjects, getBentoItemsWithTech } from '../../lib/projects';
-import { render } from "astro:content";
-import '../../styles/projects.scss';
+// One page per in-progress project that has a write-up. The project's `layout` field
+// picks the page type: the standard LayoutProject or the long-form LayoutCaseStudy.
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LayoutProject from '../../components/projects/LayoutProject.astro';
+import LayoutCaseStudy from '../../components/projects/LayoutCaseStudy.astro';
+import { getProjectsWithPages, getNextProject } from '../../lib/projects';
 
-export const getStaticPaths = ( async () => {
-    const projects = await getAllProjects();
-
-    return projects.map((project) => ({
-        params: { slug: project.id },
-        props: { project }
-    }));
+export const getStaticPaths = (async () => {
+  const projects = await getProjectsWithPages();
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }) satisfies GetStaticPaths;
 
 const { project } = Astro.props;
-const { Content } = await render(project);
-const bentoItems = getBentoItemsWithTech(project);
+const { Content } = await render(project);   // the Markdown body, ready to drop in as <Content />
+const next = await getNextProject(project);
 ---
-
-
-<GlobalLayout 
-  title={`${project.data.title} | the13thgeek`}
-  section="projects"
-  description={project.data.description}
-  ogImage={project.data.image}
-  path={`/projects/${project.id}/`}
+<BaseLayout
+  title={project.data.title}
+  description={project.data.caseStudy?.tagline ?? project.data.summary}
+  theme="projects"
 >
-    <SectionContainer>	
-		<HeadingCard>
-			<SectionHeading isStyled={false} headingType="h1" sectionNumber={1}>
-				{project.data.title}
-			</SectionHeading>
-			<p class="subtitle">Ideas brought to life</p>
-		</HeadingCard>
-	</SectionContainer>
-
-    <SectionContainer noTopMargin>
-        <SectionHeading sectionNumber={2} headingType='h2' slot="heading">Intro</SectionHeading>
-        <div class="project-intro">
-            <div class="image">
-                <img src="https://placehold.co/600x400" alt={project.data.title} />
-            </div>
-            <div class="content">
-                <span class="type">{project.data.type}</span>
-                <h3>{project.data.title}</h3>
-                <p>{project.data.description}</p>
-                {project.data.url && (
-                    <a href={project.data.url} target="_blank" rel="noopener noreferrer" class="project-link">Visit Project</a>
-                )}
-            </div>
-            
-        </div>
-    </SectionContainer>
-
-    <SectionContainer className="project-data">
-        <SectionHeading sectionNumber={3} headingType='h2'>Project Data</SectionHeading>
-        {project.data.bentoItems && project.data.bentoItems.length > 0 && (
-            <ProjectBento items={bentoItems} />
-        )}
-    </SectionContainer>
-
-    <SectionContainer className="project-info">
-        <SectionHeading sectionNumber={4} headingType='h2'>Information</SectionHeading>
-        <Content />
-    </SectionContainer>
-</GlobalLayout>
+  <div class="tg-container">
+    {project.data.layout === 'caseStudy'
+      ? <LayoutCaseStudy project={project} next={next}><Content /></LayoutCaseStudy>
+      : <LayoutProject project={project} next={next}><Content /></LayoutProject>}
+  </div>
+</BaseLayout>

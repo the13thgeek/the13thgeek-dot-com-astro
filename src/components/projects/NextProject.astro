@@ -1,0 +1,19 @@
+---
+// "Next project →" photo tile at the end of a project page.
+import { type Project, projectHref } from '../../lib/projects';
+interface Props { project: Project; class?: string; }
+const { project, class: className } = Astro.props;
+---
+<a class:list={['tg-tile', 'tg-tile--media', 'pj-next', className]} href={projectHref(project)}
+  style={`background-image:url(${project.data.image})`}>
+  <div class="tg-tile__body">
+    <span class="tg-tile__label">Next project <span aria-hidden="true">&rarr;</span></span>
+    <b>{project.data.title}</b>
+  </div>
+</a>
+
+<style>
+  .pj-next { min-height: 200px; text-decoration: none; }
+  .pj-next:hover b { text-decoration: underline; }
+  .pj-next:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+</style>
