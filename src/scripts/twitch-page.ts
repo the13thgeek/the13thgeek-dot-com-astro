@@ -140,7 +140,13 @@ function initFootage() {
 
 initFootage();
 // The four requests run at the same time; each section fills in as soon as its own data arrives
-getLive().then((live) => { if (live) showLive(live); });
+const livePromise = getLive();
+livePromise.then((live) => { if (live) showLive(live); });
 getRanking().then(showRanking);
-getVods().then(showVods);
+// While live, Twitch already lists the current broadcast as a VOD, with a broken "processing" thumbnail.
+// Drop it: anything started at or after the live stream, or with no real thumbnail yet.
+Promise.all([livePromise, getVods()]).then(([live, vods]) => {
+  const since = live ? Date.parse(live.started_at) : Infinity;
+  showVods(vods.filter((v) => Date.parse(v.created_at) < since && v.thumbnail_url && !v.thumbnail_url.includes('404_processing')));
+});
 getClips().then(showClips);
