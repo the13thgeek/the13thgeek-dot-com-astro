@@ -4,6 +4,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/ds/Section.astro';
 import Tag from '../../components/ds/Tag.astro';
+import Button from '../../components/ds/Button.astro';
+import ResumeButton from '../../components/ds/ResumeButton.astro';
 import { getAllProjects, hasPage, projectHref } from '../../lib/projects';
 
 const projects = await getAllProjects();
@@ -111,7 +113,10 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
                 {p.data.features.map((f) => <li><b>{f.title}:</b> {f.body}</li>)}
               </ul>
             )}
-            <a class="tg-btn tg-btn--secondary pj-go" href="/profile#talk">Let's talk <span aria-hidden="true">&rarr;</span></a>
+            <div class="pj-nda__acts">
+              <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
+              <ResumeButton variant="secondary" />
+            </div>
           </div>
         </div>
       ))}
@@ -164,7 +169,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
   // drawn by the browser, so it costs no image download. It never animates.
   .pj-nda { flex-direction: row; margin-top: var(--space-2); height: auto; }
   .pj-nda .tg-card__body { gap: 10px; }
-  .pj-nda .pj-go { margin-top: 6px; }
+  .pj-nda__acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
   .pj-nda__areas { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
   .pj-nda__static {
     flex: 0 0 34%; min-height: 200px; display: grid; place-items: center; position: relative;
