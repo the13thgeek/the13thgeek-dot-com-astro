@@ -1,0 +1,261 @@
+---
+// Profile (was /about). Dictionary card in third person; everything below in first person.
+// #Name and its IPA are placeholders on purpose (LAUNCH CHECKLIST: swap in the real ones).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ds/Section.astro';
+import Button from '../components/ds/Button.astro';
+import ResumeButton from '../components/ds/ResumeButton.astro';
+import HistoryCard from '../components/profile/HistoryCard.astro';
+import { site, socials } from '../config/site';
+import { workTech, workNonTech, volunteer, education, techSkills, peopleSkills, akaTags } from '../data/profile';
+
+const linkedin = socials.find((s) => s.icon === 'linkedin')!.href;
+const emailText = `${site.email.user}@${site.email.domain}`;
+
+// I.R.L. language tabs: one entry per language. `lang` sets the right font and pronunciation.
+const irlTabs = [
+  { id: 'en', label: 'English', lang: 'en' },
+  { id: 'ja', label: '日本語', lang: 'ja' },
+  { id: 'tl', label: 'Tagalog', lang: 'tl' },
+] as const;
+---
+<BaseLayout
+  title="Profile | the13thgeek™"
+  description="Full-stack developer and designer in Toronto: background, skills, and life off the screen."
+  theme="profile"
+  ogImage="/assets/global/seo-card-about.jpg">
+
+  <div class="tg-container">
+    <div class="tg-hero pf-hero">
+      <h1 class="tg-hero__title"><span class="tg-heading__num" aria-hidden="true">01</span>Profile</h1>
+      <p class="tg-hero__sub">The story of the person behind the code</p>
+    </div>
+
+    <div class="tg-bento pf-top" style="grid-auto-rows:minmax(96px, auto)">
+      <div class="tg-tile pf-who s-8 r-4">
+        <span class="pf-pill">Open to work!</span>
+        <span class="pf-role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</span>
+        <h2 class="pf-name">#Name<small>[ˈ#neɪm]</small></h2>
+        <p>#Name is a Toronto-based developer who codes with creativity, and surprisingly not always glued to his screen.<sup><a href="#fn1" id="fnref1" aria-label="Footnote 1">*</a></sup> He likes poutine, binging NBC comedies and staring up at the CN Tower.</p>
+        <div class="pf-acts">
+          <ResumeButton variant="primary" />
+          <Button href={linkedin} variant="secondary" icon="linkedin" external>LinkedIn</Button>
+        </div>
+        <p class="pf-foot" id="fn1"><span aria-hidden="true">*</span> (boldly) assuming video games don't count <a href="#fnref1" aria-label="Back to text">↩</a></p>
+      </div>
+
+      <div class="tg-tile pf-photo s-4 r-6">
+        <img src="/assets/about/profile-photo-bw.webp" alt="#Name in a leather jacket, smiling" width="650" height="660" />
+      </div>
+
+      <div class="tg-tile tg-tile--light s-8 r-2 pf-aka">
+        <ul class="pf-cloud" aria-label="Also known as">
+          {akaTags.map((t) => <li class="tg-tag">{t}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <Section num={2} title="Intro">
+      <div class="tg-bento" style="grid-auto-rows:auto">
+        <article class="tg-tile s-8 pf-intro">
+          <div class="tg-prose">
+            <p>With over a decade in web development, I've partnered with design agencies, consultants and organizations to redesign websites, modernize legacy platforms and build interactive digital experiences. I enjoy bridging the gap between design and development: turning polished mockups into fast, accessible and maintainable websites.</p>
+            <p>My toolkit has grown well beyond PHP and WordPress, now spanning React, Astro, Node.js, REST APIs, headless CMSs, and whatever new technology catches my curiosity.</p>
+            <p>I like video games too, though nothing makes me question my life choices more than a blue shell in Mario Kart. I insist I'm allergic to them, yet they somehow always manage to find me.</p>
+            <p>Away from the IDE window, I stream on Twitch, travel, photograph action figures, cosplay at comic conventions, and slowly but surely learn Japanese. More on that in I.R.L. below.</p>
+          </div>
+        </article>
+        <aside class="tg-tile tg-tile--deep s-4 pf-motto">
+          <p class="h3">Great Web development is equal parts engineering, design, and empathy.</p>
+          <p class="pf-motto__sub">Every project is a puzzle with real people on the other side of the screen.</p>
+          <img class="pf-lurk" src="/assets/about/geek-lurk.webp" alt="" width="200" height="200" loading="lazy" />
+        </aside>
+      </div>
+    </Section>
+
+    <Section num={3} title="Background">
+      <div class="tg-bento pf-bg" style="grid-auto-rows:auto">
+        <div class="pf-col s-4">
+          <HistoryCard fn="work" arg={'"tech"'} srTitle="Work history: tech" items={workTech} />
+          <HistoryCard fn="work" arg={'"non-tech"'} srTitle="Work history: non-tech" items={workNonTech} light />
+        </div>
+        <div class="pf-col s-4">
+          <HistoryCard fn="skills" arg={'"tech"'} srTitle="Skills: technical">
+            {Object.entries(techSkills).map(([group, list]) => (
+              <>
+                <h4>{group}</h4>
+                <p>{list.join(' · ')}</p>
+              </>
+            ))}
+          </HistoryCard>
+          <HistoryCard fn="skills" arg={'"people"'} srTitle="Skills: people" light>
+            <ul class="tg-tags pf-tags">
+              {peopleSkills.map((s) => <li class="tg-tag tg-tag--outline">{s}</li>)}
+            </ul>
+          </HistoryCard>
+        </div>
+        <div class="pf-col s-4">
+          <HistoryCard fn="volunteer" srTitle="Volunteer work" items={volunteer} />
+          <HistoryCard fn="education" srTitle="Education" items={education} light />
+        </div>
+      </div>
+    </Section>
+
+    <!-- I.R.L. copy is a draft: the person is rewriting it (all three languages). -->
+    <Section num={4} title="I.R.L.">
+      <div class="tg-bento" style="grid-auto-rows:auto">
+        <div class="tg-tile tg-tile--media s-5 pf-irl-photo" role="img" aria-label="#Name out and about"
+          style="background-image:url(/assets/about/photo-irl.webp)"></div>
+        <div class="tg-tile s-7 pf-irl">
+          <div class="pf-tabs" role="tablist" aria-label="Language">
+            {irlTabs.map((t, i) => (
+              <button role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1} lang={t.lang}>{t.label}</button>
+            ))}
+          </div>
+
+          <div role="tabpanel" id="panel-en" aria-labelledby="tab-en" lang="en">
+            <h3 class="h3">Off the Grid</h3>
+            <div class="tg-prose">
+              <p>When I'm not building things for the web, I'm usually streaming video games on Twitch, often in collabs and co-streams with friends, or catching a movie with them in an actual theatre. You'll also find me casually cosplaying at comic conventions, or wandering around Toronto with J-Pop and EDM in my ears. I also make time for running, (casual) photography and exploring new places: so far my travels have taken me to the United States, Japan, Hong Kong and Macau, and I'd love to see more.</p>
+              <p>I'm learning Japanese (JLPT N5 passed, N4 in progress), so you might spot the occasional Japanese post here, with translations, of course!</p>
+              <p>While not exactly a bookworm, I enjoy a good read! Some of my favourite authors are Kyle Higgins, Dan Brown and Suzanne Collins. I recently finished <em>Crash Test</em>, and I'm currently hooked on Dan Brown's latest, <em>The Secret of Secrets</em>.</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-ja" aria-labelledby="tab-ja" lang="ja" hidden>
+            <h3 class="h3">オフラインの生活</h3>
+            <p class="pf-notice"><b>警告:</b> 文法が間違っている可能性があります。</p>
+            <div class="tg-prose">
+              <p>#Nameはパソコンの前に忙しくないときは、友達と一緒に映画を見たり、Twitchでビデオゲームを楽しんだり、コミコンでコスプレをしたり、J-POPやEDMなどを聞きながらトロントを散歩してる事が多いです。また、時々ランニングや写真撮影、いろいろな新しい所を観光にも時間を割いています。今までアメリカ、日本、香港、マカオにいたことがあるんだけど、これはまだ冒険の始まりに過ぎません!</p>
+              <p>現在日本語を勉強しているので、このサイトで時々日本語で練習すると日本語の投稿が見られるかもしれません（訳するつもり、大丈夫なんです!）。</p>
+              <p>まだ本の虫にならないんですが、いい本を読むのが好きです。お気に入りの作家にはカイル・ヒギンズ、ダン・ブラウン、スザンヌ・コリンズなどがいます。最近「クラッシュ・テスト」を読み終え、現在はダン・ブラウンの新しいリリース「ザ・シクレット・オフ・シクレッツ」を読み込んでいます。</p>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="panel-tl" aria-labelledby="tab-tl" lang="tl" hidden>
+            <h3 class="h3">Buhay Off-screen</h3>
+            <div class="tg-prose">
+              <p>Kapag wala si #Name sa harap ng computer, madalas siyang lumalabas at nanood ng pelikula o naglalaro ng video games sa Twitch kasama ang mga kaibigan, nagko-cosplay sa mga conventions or kaya naglalakad lang sa Toronto habang nakikinig ng J-Pop at EDM. Minsan tumatakbo din siya, kumukuha ng litrato at namamasyal sa iba't-ibang lugar. Nakapasyal na siya sa Amerika, bansang Hapon, Hong Kong at Macau— at madami pasyang lugar na gustong mapasyalan!</p>
+              <p>Kasalukuyan siyang nag-aaral ng wikang Hapon, kaya minsan ay mapapansin ninyong nagpa-practice ako dito (may translation naman, okey lang yan!)</p>
+              <p>Hindi pa naman siya masyadong nahuhumaling sa pagbabasa, pero may mga nagugustuhan naman siyang mga babasahin. Paborito niya ang mga gawa nila Kyle Higgins, Dan Brown at Suzanne Collins. Kakatapos niya lang basahin yung <em>Crash Test</em> at kasalukuyan niya ngayong binabasa yung bagong nobelang sinulat ni Dan Brown na pinamagatang <em>The Secret of Secrets</em>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Section>
+
+    <Section num={5} title="Branding">
+      <div class="tg-bento" style="grid-auto-rows:minmax(96px, auto)">
+        <div class="tg-tile s-7 r-4 pf-brand">
+          <div class="tg-prose">
+            <p>The name <strong>the13thgeek</strong> goes back to my university days, when I shared C programming tips on our university forums. I wanted 13thgeek: &ldquo;13&rdquo; for my lucky number, &ldquo;geek&rdquo; because I was an IT student. The forum didn't allow usernames that began with a number, so it needed a prefix. I tried &ldquo;a&rdquo;, &ldquo;its&rdquo; and &ldquo;the&rdquo;, and &ldquo;the&rdquo; was the strongest.</p>
+            <p>The paint splatter stands for creativity without limits: it changes colour with each section of this site and takes on new looks for each stream season. The guardrail is the wordmark: &ldquo;the&rdquo; and &ldquo;geek&rdquo; never change, and the whole logo always tilts up at 5&deg;, while the middle is free to become a maple leaf, a neon heart or a Santa hat. Whatever lands in the centre, it's always recognizably the13thgeek.</p>
+          </div>
+        </div>
+        <div class="tg-tile tg-tile--chrome s-5 r-4 pf-brand-art" role="img" aria-label="the13thgeek logo and its variants"></div>
+      </div>
+    </Section>
+
+    <Section num={6} title="Let's Connect">
+      <div class="tg-tile tg-tile--accent tg-connect">
+        <img class="tg-emote tg-emote--peek" src="/assets/global/emotes/emote-peace.webp" alt="" width="150" height="150" loading="lazy" />
+        <div class="tg-connect__main">
+          <p class="h3">{emailText}</p>
+          <div class="tg-connect__actions">
+            <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
+            <ResumeButton />
+          </div>
+        </div>
+      </div>
+    </Section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Accessible tabs (WAI-ARIA pattern): click or arrow keys switch; only the active tab is in the Tab order
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.pf-tabs [role="tab"]'));
+
+  function select(tab: HTMLButtonElement) {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      // getElementById can return null, so `?.` skips it safely if a panel is missing
+      const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+      panel?.toggleAttribute('hidden', !on);
+    }
+    tab.focus();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      select(tabs[(keys[e.key] + tabs.length) % tabs.length]);
+    });
+  });
+</script>
+
+<style lang="scss">
+  .pf-hero { margin-top: var(--space-1); }
+  .pf-top { margin-top: var(--space-1); }
+
+  .pf-who { justify-content: center; gap: 14px; }
+  .pf-pill { align-self: flex-start; background: var(--accent); color: var(--on-accent); font: 700 .85rem/1 var(--font-sans); padding: 8px 14px; border-radius: var(--radius-pill); }
+  .pf-role { font-weight: 700; font-size: 1rem; margin-bottom: -6px; color: var(--deep); }
+  .pf-name { font-size: 3rem; font-weight: 800; line-height: 1; }
+  .pf-name small { font-size: 1rem; font-weight: 400; opacity: .8; margin-left: 8px; }
+  .pf-who p { font-size: 1.15rem; line-height: 1.6; max-width: 56ch; }
+  .pf-who sup a { display: inline-block; padding: 0 4px; text-decoration: none; color: inherit; }
+  .pf-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .pf-who .pf-foot { font-size: .85rem; color: var(--ink-muted); border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 4px; }
+  .pf-foot a { color: inherit; text-decoration: none; }
+
+  // B&W cut-out with the cyan/red chromatic offset: the Profile-only signature
+  .pf-photo { position: relative; background: var(--light); padding: 0; overflow: hidden; min-height: 420px; }
+  .pf-photo img {
+    position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 150%; max-width: none; height: auto;
+    filter: drop-shadow(-12px 0 0 var(--cyan)) drop-shadow(12px 0 0 var(--red));
+  }
+
+  .pf-aka { justify-content: center; }
+  .pf-cloud { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .pf-cloud .tg-tag { font-size: .95rem; padding: 8px 14px; background: var(--surface); }
+
+  .pf-intro { padding: var(--space-3) var(--space-4); }
+  .pf-motto { position: relative; justify-content: flex-start; color: var(--light); overflow: hidden; padding-bottom: 140px; }
+  .pf-motto .h3 { color: #fff; }
+  .pf-motto__sub { margin-top: 10px; max-width: 22ch; }
+  .pf-lurk { position: absolute; right: 16px; bottom: 0; width: 120px; height: auto; }
+
+  .pf-bg { align-items: start; }
+  .pf-col { display: flex; flex-direction: column; gap: 16px; }
+  .pf-tags { margin-top: 8px; }
+
+  .pf-irl-photo { min-height: 480px; background-position: 80% 50%; }
+  .pf-irl { gap: 14px; padding: var(--space-3); }
+  .pf-tabs { display: flex; gap: 6px; background: var(--surface-sunken); padding: 4px; border-radius: var(--radius-pill); align-self: flex-start; }
+  .pf-tabs button { border: 0; background: none; font: 600 .9rem/1 var(--font-sans); padding: 9px 16px; border-radius: var(--radius-pill); color: var(--ink); cursor: pointer; }
+  .pf-tabs button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+  .pf-irl [role="tabpanel"] { display: flex; flex-direction: column; gap: 14px; }
+  .pf-irl [role="tabpanel"][hidden] { display: none; }
+  .pf-notice { font-size: .9rem; color: var(--ink-muted); }
+
+  .pf-brand { justify-content: center; }
+  .pf-brand-art { padding: 0; background: var(--chrome) url(/assets/about/about-branding.webp) center / cover no-repeat; }
+
+  .tg-connect { min-height: 0; }
+
+  @media (max-width: 47.99rem) {
+    .pf-top, .pf-top + * { grid-auto-rows: auto !important; }
+    .pf-name { font-size: 2.25rem; }
+    .pf-intro { padding: var(--space-2); }
+    .pf-photo { min-height: 0; aspect-ratio: 1; }
+    .pf-photo img { width: 100%; } // full portrait in a square, so the face isn't cropped
+    .pf-irl-photo { min-height: 0; aspect-ratio: 4 / 3; }
+    .pf-brand-art { min-height: 0; aspect-ratio: 1; }
+  }
+</style>
