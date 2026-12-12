@@ -84,8 +84,12 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
                 rel={link.kind === 'link' && link.external ? 'noopener noreferrer' : undefined}>
                 <div class="tg-card__media" style={`background-image:url(${p.data.image})`}></div>
                 <div class="tg-card__body">
-                  <Tag variant="outline">Archived{p.data.years && ` · ${p.data.years}`}</Tag>
+                  <div class="pj-archive__top">
+                    <Tag variant="outline">Archived</Tag>
+                    {p.data.years && <span class="pj-years"><span class="tg-sr">Years: </span>{p.data.years}</span>}
+                  </div>
                   <h3 class="tg-card__title pj-archive__title">{p.data.title}</h3>
+                  <hr class="tg-card__rule" />
                   <p>{p.data.summary}</p>
                   {p.data.notes && <p class="pj-note">{p.data.notes}</p>}
                   <p class="tg-card__meta">{p.data.tech.join(' · ')}</p>
@@ -145,7 +149,11 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
   .pj-archive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
   .pj-archive .tg-card__body { gap: 10px; }
   .pj-archive__title { font-size: 1.3rem; }
-  .pj-note { font-size: .9rem; font-style: italic; color: var(--ink-muted); }
+  // Years in the pixel font. Cyan is too light for text on white (under 3:1), so --deep carries it
+  .pj-archive__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pj-years { font: 800 1rem/1 var(--font-dot); color: var(--deep); }
+  // Context note in a light accent box, with a thin accent edge
+  .pj-note { font-size: .9rem; line-height: 1.5; color: var(--ink); background: var(--light); border-left: 4px solid var(--accent); padding: 10px 12px; border-radius: 0 8px 8px 0; }
 
   .tg-card :global(.tg-tag) { align-self: start; }
   // The whole card is the link; the "button" is only its look (a real <button> or second <a>
