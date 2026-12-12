@@ -1,0 +1,43 @@
+---
+// A Background card: a code-style heading like work("tech") plus a list of history entries.
+// The code heading is decorative (aria-hidden); screen readers get the plain `srTitle` instead.
+import type { HistoryItem } from '../../data/profile';
+
+interface Props {
+  fn: string;            // the function name, e.g. "work"
+  arg?: string;          // the argument shown in brackets, e.g. '"tech"' (leave out for "()")
+  srTitle: string;       // what a screen reader announces, e.g. "Work history: tech"
+  items?: HistoryItem[]; // leave out to put your own content in the slot instead
+  light?: boolean;       // light tile variant
+}
+const { fn, arg = '', srTitle, items, light = false } = Astro.props;
+---
+<div class:list={['tg-tile', light && 'tg-tile--light', 'pf-card']}>
+  <h3 class="pf-code"><span aria-hidden="true">{fn}<span class="pf-code__arg">({arg})</span></span><span class="tg-sr">{srTitle}</span></h3>
+  {items ? (
+    <ul class="pf-hist">
+      {items.map((it) => (
+        <li>
+          <b>{it.org}</b>
+          <span>{it.role}</span>
+          <span class="meta">{it.place} &middot; <span class="pf-dot">{it.years}</span></span>
+        </li>
+      ))}
+    </ul>
+  ) : <slot />}
+</div>
+
+<style lang="scss">
+  .pf-card { min-height: 0; }
+  .pf-code { font: 700 1.3rem/1.2 var(--font-sans); }
+  .pf-code__arg { font-family: var(--font-dot); font-weight: 800; color: var(--accent); margin-left: 2px; }
+  .tg-tile--light .pf-code__arg { color: var(--deep); }
+  .pf-hist { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .pf-hist li { display: flex; flex-direction: column; gap: 2px; }
+  .pf-hist b { font-size: 1rem; }
+  .pf-hist span { font-size: .92rem; }
+  .pf-dot { font-family: var(--font-dot); font-weight: 800; }
+  // Slot content (skills) shares the card's type styles
+  .pf-card :global(h4) { font-size: .95rem; margin-top: 10px; color: var(--deep); }
+  .pf-card :global(p) { font-size: .92rem; }
+</style>

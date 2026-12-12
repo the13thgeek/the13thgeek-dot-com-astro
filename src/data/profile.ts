@@ -1,0 +1,47 @@
+// Profile page content that's really data (lists), kept out of the markup so it's easy to edit.
+
+// One entry in a history list. `years` is shown in the Doto dot font.
+export interface HistoryItem {
+  org: string;
+  role: string;
+  place: string;
+  years: string;
+}
+
+export const workTech: HistoryItem[] = [
+  { org: 'YuJa Canada', role: 'Web Developer & Designer, UI & Modernization Lead (sole web developer)', place: 'Toronto, ON', years: '2025-NOW' },
+  { org: 'Online Business Systems', role: 'Software Developer, Digital Transformation & AMS', place: 'Toronto, ON', years: '2021-2024' },
+  { org: 'Artis REIT', role: 'Full-Stack Web Developer, Marketing & Creative', place: 'Winnipeg, MB', years: '2014-2021' },
+  { org: 'Web Wizards, Inc', role: 'Web Developer', place: 'Winnipeg, MB', years: '2011-2013' },
+  { org: 'Tsukiden Global Solutions, Inc', role: 'Design Engineer II', place: 'Manila, PH', years: '2008-2011' },
+];
+
+export const workNonTech: HistoryItem[] = [
+  { org: 'Downtown Community Safety Partnership', role: 'CONNECT Team Member', place: 'Winnipeg, MB', years: '2020-2022' },
+  { org: 'Downtown Winnipeg BIZ', role: 'Downtown Watch Ambassador', place: 'Winnipeg, MB', years: '2017-2020' },
+];
+
+export const volunteer: HistoryItem[] = [
+  { org: 'The Momentum Centre', role: 'Board Member', place: 'Winnipeg, MB', years: '2018-2022' },
+  { org: 'Downtown Winnipeg BIZ', role: 'Downtown Watch Volunteer', place: 'Winnipeg, MB', years: '2014-2017' },
+  { org: 'Bike Week Winnipeg', role: 'Pit Stop Personnel', place: 'Winnipeg, MB', years: '2014-2017' },
+];
+
+export const education: HistoryItem[] = [
+  { org: 'Polytechnic University of the Philippines', role: 'BSc, Information Technology', place: 'Manila, PH', years: '2008' },
+];
+
+// Record<string, string[]>: an object whose keys are strings and whose values are lists of strings
+export const techSkills: Record<string, string[]> = {
+  'Back end & APIs': ['Node.js', 'Express', 'REST APIs', 'MySQL', 'PHP', 'Twitch API & OAuth', 'Sanity & WordPress (CMS)'],
+  'Front end': ['React', 'Astro', 'TypeScript', 'JavaScript ES6+', 'Vite', 'SASS/SCSS', 'Figma/Adobe XD to production'],
+  'DevOps & workflows': ['GitHub Actions', 'CI/CD', 'AI-assisted development (Claude, GitHub Copilot)', 'Fly.io', 'AWS', 'Agile/Scrum'],
+  'A11y': ['WCAG 2.1 / 2.2', 'Accessibility remediation', 'Legacy UX optimization'],
+};
+
+export const peopleSkills = [
+  'Cross-team coordination', 'Marketing & legal sign-off', 'Sprint planning & triage', 'Process improvement',
+  'End-to-end ownership', 'Mentoring', 'Empathy', 'Attention to detail', 'Problem-solving', 'Customer service',
+];
+
+export const akaTags = ['web dev', 'streamer', 'storyteller', 'movie & sitcom buff', 'plot-twist chaser', 'avgeek', 'traveller', 'cosplayer'];
