@@ -1,8 +1,9 @@
 // Talking to theCloud from the browser (the Twitch page and Home's Twitch tile).
 // theCloud holds the Twitch credentials and decides which channel to check; this file only knows its responses.
 //
-// Dev-only mock: on `npm run dev`, add ?twitch=live or ?twitch=offline to the URL to use sample data
-// instead of calling theCloud. In production builds `import.meta.env.DEV` is false, so the URL parameter
+// Dev-only mock: on `npm run dev`, add ?twitch=live or ?twitch=offline to the URL to fake the LIVE STATUS
+// (and the live snapshots). VODs, clips and theMainframe ranking always come from theCloud, so they show
+// real data in both states; if theCloud isn't reachable they fall back to sample data. In production builds `import.meta.env.DEV` is false, so the URL parameter
 // does nothing, unless PUBLIC_TWITCH_MOCK=true is set for a local `astro build && astro preview` test.
 // The deploy workflow never sets it.
 
@@ -87,20 +88,22 @@ export async function getLive(): Promise<LiveStream | null> {
 }
 
 export async function getVods(): Promise<Vod[]> {
-  if (mockMode()) return (await mock()).vods;
-  return (await cloudPost<Vod[]>('/twitch/live-vods')) ?? [];
+  const real = await cloudPost<Vod[]>('/twitch/live-vods');
+  if (real === null && mockMode()) return (await mock()).vods;
+  return real ?? [];
 }
 
 export async function getClips(): Promise<Clip[]> {
-  if (mockMode()) return (await mock()).clips;
-  return (await cloudPost<Clip[]>('/twitch/live-clips')) ?? [];
+  const real = await cloudPost<Clip[]>('/twitch/live-clips');
+  if (real === null && mockMode()) return (await mock()).clips;
+  return real ?? [];
 }
 
 /** Top 3 by EXP. [] = theCloud answered but nobody was active this past month; null = theCloud unreachable. */
 export async function getRanking(): Promise<RankItem[] | null> {
-  const m = mockMode();
-  if (m) return (await mock()).ranking;
-  return cloudPost<RankItem[]>('/mainframe/ranking', { rank_type: 'exp', items_to_show: 3 });
+  const real = await cloudPost<RankItem[]>('/mainframe/ranking', { rank_type: 'exp', items_to_show: 3 });
+  if (real === null && mockMode()) return (await mock()).ranking;
+  return real;
 }
 
 /** Minutes ago of each snapshot theCloud keeps. 0 is the current frame (the screen tile). */
