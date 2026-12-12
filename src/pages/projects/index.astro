@@ -1,5 +1,5 @@
 ---
-// Projects landing: 01 hero, 02 In progress (one wide card per row, image side alternates),
+// Projects landing: 01 hero, 02 Now building (one wide card per row, image side alternates),
 // 03 Archive (3-across cards that link out to the real site).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/ds/Section.astro';
@@ -21,9 +21,12 @@ const wipLink = (p: (typeof projects)[number]): CardLink =>
     ? { kind: 'link', href: projectHref(p), label: 'View project', external: false }
     : { kind: 'none', label: 'Write-up coming soon' };
 
+// Wayback Machine links get an honest label: the site has changed since I worked on it.
+const isArchiveCopy = (url: string) => url.includes('web.archive.org');
+
 const archiveLink = (p: (typeof projects)[number]): CardLink =>
   p.data.url
-    ? { kind: 'link', href: p.data.url, label: 'Visit site', external: true }
+    ? { kind: 'link', href: p.data.url, label: isArchiveCopy(p.data.url) ? 'View archived copy' : 'Visit site', external: true }
     : { kind: 'none', label: 'No longer online' };
 ---
 <BaseLayout
@@ -37,7 +40,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
       <p class="tg-hero__sub">Ideas brought to life</p>
     </div>
 
-    <Section num={2} title="In progress" class="pj-first">
+    <Section num={2} title="Now building" class="pj-first">
       <ul class="pj-list">
         {inProgress.map((p) => {
           const link = wipLink(p);
@@ -53,7 +56,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
                   <p>{p.data.summary}</p>
                   <p class="tg-card__meta">{p.data.tech.slice(0, 5).join(' · ')}</p>
                   {link.kind === 'link'
-                    ? <span class="pj-go">{link.label} <span aria-hidden="true">&rarr;</span></span>
+                    ? <span class="tg-btn tg-btn--primary pj-go">{link.label} <span aria-hidden="true">&rarr;</span></span>
                     : <span class="pj-soon">{link.label}</span>}
                 </div>
               </Wrap>
@@ -82,7 +85,7 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
                   {p.data.notes && <p class="pj-note">{p.data.notes}</p>}
                   <p class="tg-card__meta">{p.data.tech.join(' · ')}</p>
                   {link.kind === 'link'
-                    ? <span class="pj-go">{link.label} <span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens an external site)</span></span>
+                    ? <span class="tg-btn tg-btn--secondary pj-go">{link.label} <span aria-hidden="true">&#8599;</span><span class="tg-sr">(opens an external site)</span></span>
                     : <span class="pj-soon">{link.label}</span>}
                 </div>
               </Wrap>
@@ -118,13 +121,17 @@ const archiveLink = (p: (typeof projects)[number]): CardLink =>
   .pj-note { font-size: .9rem; font-style: italic; color: var(--ink-muted); }
 
   .tg-card :global(.tg-tag) { align-self: start; }
-  .pj-go { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--deep); }
+  // The whole card is the link; the "button" is only its look (a real <button> or second <a>
+  // inside a link isn't allowed, and would add an extra Tab stop for keyboard users).
+  .pj-go { margin-top: auto; align-self: start; }
+  .pj-feature .pj-go { margin-top: 8px; }
   .pj-soon { margin-top: auto; padding-top: 6px; font-weight: 600; color: var(--ink-muted); }
 
   // Only real links lift and underline on hover
   .pj-linked { transition: transform .2s; }
   .pj-linked:hover { transform: translateY(-3px); }
-  .pj-linked:hover .pj-go { text-decoration: underline; }
+  .pj-linked:hover .tg-btn--primary { background: var(--deep); color: #fff; }
+  .pj-linked:hover .tg-btn--secondary { background: var(--ink); color: var(--surface); }
   .pj-linked:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
   @media (prefers-reduced-motion: reduce) {
     .pj-linked { transition: none; }
