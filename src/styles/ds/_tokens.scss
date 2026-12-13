@@ -10,7 +10,7 @@
   // Brand hues
   --gold: #ffc300;
   --red: #d62839;   // darkened from #e63946 for AA contrast with white text
-  --cyan: #00bcd4;
+  --blue: #0a68ff;  // Azure: replaced cyan #00bcd4 on Projects (Dec 2026), vivid enough to match red and violet
   --green: #2e7d32;
   --violet: #9146ff;
 
@@ -33,7 +33,7 @@
 
 // On dark accents the heading bar sits under the letters instead of behind them.
 [data-theme="profile"]     { --bar-bottom: 0px; --accent: var(--red);    --on-accent: #ffffff; --deep: #660b10; --light: #ffccd1; }
-[data-theme="projects"]    {                    --accent: var(--cyan);   --on-accent: #212121; --deep: #004f57; --light: #c8f5fa; }
+[data-theme="projects"]    { --bar-bottom: 0px; --accent: var(--blue);   --on-accent: #ffffff; --deep: #082766; --light: #d6e5ff; }
 [data-theme="field-notes"] { --bar-bottom: 0px; --accent: var(--green);  --on-accent: #ffffff; --deep: #1b5e20; --light: #d4f4e0; }
 [data-theme="twitch"]      { --bar-bottom: 0px; --accent: var(--violet); --on-accent: #ffffff; --deep: #1e0f3a; --light: #e6dbff; }
 

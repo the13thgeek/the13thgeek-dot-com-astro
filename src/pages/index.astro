@@ -28,7 +28,7 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
     <Section num={2} title="Projects" more={{ href: '/projects/', label: 'more projects' }}>
       <Bento rowHeight="96px">
         {leadProject && (
-          <a class="tg-card home-lead s-7 r-4" href={projectHref(leadProject)} style="--accent:var(--cyan)">
+          <a class="tg-card home-lead s-7 r-4" href={projectHref(leadProject)} style="--accent:var(--blue)">
             <div class="tg-card__media home-lead__media" style={`background-image:url(${leadProject.data.image})`}></div>
             <div class="tg-card__body home-lead__body">
               {leadProject.data.home?.tag && <Tag>{leadProject.data.home.tag}</Tag>}

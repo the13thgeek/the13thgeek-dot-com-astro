@@ -35,7 +35,7 @@ export const site: SiteConfig = {
 export const nav = [
   { label: 'Home',        href: '/',            hue: 'var(--gold)',   theme: 'home' },
   { label: 'Profile',     href: '/profile',     hue: 'var(--red)',    theme: 'profile' },
-  { label: 'Projects',    href: '/projects',    hue: 'var(--cyan)',   theme: 'projects' },
+  { label: 'Projects',    href: '/projects',    hue: 'var(--blue)',   theme: 'projects' },
   { label: 'Field Notes', href: '/field-notes', hue: 'var(--green)',  theme: 'field-notes' },
   { label: 'Twitch',      href: '/twitch',      hue: 'var(--violet)', theme: 'twitch' },
 ] as const;
