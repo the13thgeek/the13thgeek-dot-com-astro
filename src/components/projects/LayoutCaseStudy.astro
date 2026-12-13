@@ -133,11 +133,11 @@ const variantClass: Record<Variant, string> = {
         <span class="cs-k">Built with</span>
         <ul class="tg-tags">{d.tech.map((t) => <Tag as="li" variant="outline">{t}</Tag>)}</ul>
       </div>
-      <div class="tg-tile tg-tile--chrome cs-f">
+      <div class="tg-tile tg-tile--light cs-f">
         <span class="cs-k">Inspired by</span>
         <ul class="cs-insp">{cs.inspiredBy.map((x) => <li><b>{x.name}</b> {x.note}</li>)}</ul>
       </div>
-      <div class="tg-tile tg-tile--light cs-f">
+      <div class="tg-tile tg-tile--deep cs-f">
         <span class="cs-k">Impact &middot; as of {cs.impact.asOf}</span>
         <p class="cs-impact__intro">{cs.impact.intro}</p>
         {cs.impact.stats.map((s) => (
@@ -236,12 +236,12 @@ const variantClass: Record<Variant, string> = {
   /* Story + sidebar */
   .cs-story { padding: var(--space-3) var(--space-4); }
   .cs-story :global(.tg-prose > h3:first-child) { margin-top: 0; }
-  .cs-story :global(blockquote) { margin: var(--space-2) 0; padding: 0 0 0 var(--space-2); border-left: 6px solid var(--accent); font-size: 1.5rem; line-height: 1.3; font-weight: 800; }
-  .cs-story :global(blockquote p) { margin: 0; }
+  .cs-story :global(blockquote) { margin: var(--space-2) 0; }
+  .cs-story :global(blockquote p) { margin: 0; background: none; border-radius: 0; font-size: 1.25rem; font-weight: 700; }
   .cs-story :global(.shot) { margin: var(--space-2) 0; }
   .cs-story :global(.shot img) { width: 100%; height: auto; display: block; border-radius: 8px; }
-  .cs-story :global(.shot--side) { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-2); align-items: end; background: var(--light); border-radius: var(--radius-md, 12px); padding: var(--space-2); }
-  .cs-story :global(.shot--side figcaption) { font-size: .95rem; line-height: 1.55; color: var(--ink); }
+  .cs-story :global(.shot--side) { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-2); align-items: end; background: var(--deep); color: #fff; border-radius: var(--radius-md, 12px); padding: var(--space-2); }
+  .cs-story :global(.shot--side figcaption) { font-size: .95rem; line-height: 1.55; color: inherit; }
   .cs-side { display: flex; flex-direction: column; gap: var(--space-1); }
   .cs-insp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; }
   .cs-insp b { display: block; }
