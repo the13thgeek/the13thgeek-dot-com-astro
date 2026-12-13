@@ -25,6 +25,7 @@ main[tabindex="-1"]:focus { outline: none; }
 // On dark surfaces the ring turns white so it stays visible
 .tg-footer :focus-visible, .tg-footer .tg-btn:focus-visible,
 .tg-band--deep :focus-visible, .tg-band--chrome :focus-visible { outline-color: #fff; }
+.tg-tile--deep :focus-visible, .tg-tile--deep .tg-btn:focus-visible { outline-color: #fff; }
 
 // Page container
 .tg-container {
