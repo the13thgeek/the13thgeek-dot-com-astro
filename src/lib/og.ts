@@ -20,7 +20,7 @@ type CardTheme = 'home' | 'profile' | 'projects' | 'field-notes' | 'twitch';
 const THEMES: Record<CardTheme, { accent: string; onAccent: string }> = {
   home:          { accent: '#ffc300', onAccent: '#212121' },
   profile:       { accent: '#d62839', onAccent: '#ffffff' },
-  projects:      { accent: '#00bcd4', onAccent: '#212121' },
+  projects:      { accent: '#0a68ff', onAccent: '#ffffff' },
   'field-notes': { accent: '#2e7d32', onAccent: '#ffffff' },
   twitch:        { accent: '#9146ff', onAccent: '#ffffff' },
 };

@@ -12,7 +12,7 @@ import Tag from '../../components/ds/Tag.astro';
 import Logo from '../../components/ds/Logo.astro';
 import { nav } from '../../config/site';
 
-const swatches = ['gold', 'red', 'cyan', 'green', 'violet'];
+const swatches = ['gold', 'red', 'blue', 'green', 'violet'];
 const roles = ['accent', 'deep', 'light', 'ink', 'surface', 'chrome'];
 ---
 <BaseLayout title="Design system" theme="home" noindex>
@@ -29,7 +29,7 @@ const roles = ['accent', 'deep', 'light', 'ink', 'surface', 'chrome'];
     <Section num={2} title="Colour">
       <Bento rowHeight="auto">
         {swatches.map((c) => (
-          <Tile span={2} style={`background:var(--${c});color:${c === 'gold' || c === 'cyan' ? '#212121' : '#fff'};min-height:110px`}>
+          <Tile span={2} style={`background:var(--${c});color:${c === 'gold' ? '#212121' : '#fff'};min-height:110px`}>
             <b>{c}</b>
           </Tile>
         ))}
