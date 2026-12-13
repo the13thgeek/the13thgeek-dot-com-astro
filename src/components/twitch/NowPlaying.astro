@@ -122,7 +122,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <style>
-  .np { padding: var(--space-2) 0 var(--space-3); overflow: hidden; }
+  .np {  --np-slide: 1120px; padding: var(--space-2) 0 var(--space-3); overflow: hidden; }
   .np__head { max-width: var(--container); margin: 0 auto var(--space-2); padding: 0 40px; display: flex; align-items: flex-end; justify-content: space-between; }
   .np__counter { font: 800 1.6rem/1 var(--font-dot); color: var(--deep); display: flex; align-items: baseline; gap: 6px; }
   .np__counter small { font-size: 1rem; opacity: .5; }
@@ -151,7 +151,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .swiper-slide-active .np__logo { animation: np-logo .6s ease-out both; }
   .swiper-slide-active .np__body > *:not(.np__logo) { animation: np-text .6s ease-out .12s both; }
 
-  .np__ctrl { max-width: var(--np-slide-max); margin: var(--space-2) auto 0; padding: 0 40px; display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
+  .np__ctrl { max-width: var(--np-slide); margin: var(--space-2) auto 0; padding: 0 40px; display: flex; align-items: center; justify-content: center; gap: var(--space-2); }
   .np__dots { display: flex; align-items: center; }
   /* 44px hit area, small visible pill inside */
   .np__dot { width: 24px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
