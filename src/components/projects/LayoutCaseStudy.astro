@@ -32,7 +32,7 @@ const variantClass: Record<Variant, string> = {
 </ol>
 
 <div class="tg-bento" style="grid-auto-rows:minmax(88px, auto)">
-  <div class="tg-tile tg-tile--deep cs-head s-7 r-5">
+  <div class="tg-tile tg-tile--deep cs-head s-7 r-4">
     <Tag class="cs-head__tag">{cs.badge}</Tag>
     <h1>{d.title}</h1>
     <hr class="tg-card__rule" />
@@ -45,7 +45,7 @@ const variantClass: Record<Variant, string> = {
       </div>
     )}
   </div>
-  <div class="tg-ticket cs-ticket s-5 r-5">
+  <div class="tg-ticket cs-ticket s-5 r-4">
     {[cs.ticket.slice(0, 2), cs.ticket.slice(2)].map((half, i) => (
       <div class:list={['tg-ticket__half', i === 1 && 'tg-ticket__half--next']}>
         {half.map((t) => (<><span class="tg-ticket__dir">{t.label}</span><span class="tg-ticket__title">{t.value}</span></>))}
