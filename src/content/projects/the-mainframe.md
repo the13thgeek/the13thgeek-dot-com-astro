@@ -30,7 +30,7 @@ caseStudy:
       body: "Seven rhythm-game libraries, from DDR 3rdMIX to ITGmania. Type !request in chat, or search and tap on the site. 486 requested so far."
     - title: Everything about you and the stream, on one screen.
       kicker: The dashboard
-      variant: chrome
+      variant: deep
       span: 6
       rows: 8
       image:
@@ -49,7 +49,7 @@ caseStudy:
       exp: 62
       body: "Chat, check in, redeem, request. EXP resets each season; what you collect is yours for good."
     - title: Check in, show up on stream
-      variant: deep
+      variant: light
       live: Live on stream
       image:
         src: /assets/projects/mainframe-playercard.webp

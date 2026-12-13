@@ -32,7 +32,7 @@ caseStudy:
       body: "The Monday before PMC 2024. Most of that time was typing the schedule into JSON by hand, straight off the official images."
     - title: Search it, filter it, on your phone.
       kicker: PMC 2026
-      variant: chrome
+      variant: deep
       span: 6
       rows: 8
       image:
@@ -51,7 +51,7 @@ caseStudy:
     - title: on phones
       big: "89%"
       icon: device-mobile
-      variant: deep
+      variant: light
       body: "392 of 440. The convention floor is where people check it, so phones came first."
     - title: photo ops in one list
       big: "155"

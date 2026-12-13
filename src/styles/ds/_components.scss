@@ -7,7 +7,7 @@
 .tg-tile { position: relative; overflow: hidden; border-radius: var(--radius-lg); padding: var(--space-3); background: var(--surface); color: var(--ink); display: flex; flex-direction: column; gap: var(--space-0); min-height: 120px; }
 .tg-tile--accent { background: var(--accent); color: var(--on-accent); }
 .tg-tile--light { background: var(--light); color: var(--ink); }
-.tg-tile--deep { background: var(--deep); color: #ffffff; }
+.tg-tile--deep { background: var(--deep); color: #ffffff; .tg-btn--primary { background: #fff; color: var(--deep); border-bottom-color: var(--light); } .tg-btn--secondary { background: transparent; color: #fff; border-color: #fff; } }
 .tg-tile--chrome { background: var(--chrome); color: var(--on-chrome); }
 .tg-tile--media { padding: 0; background: var(--chrome) center / cover no-repeat; color: #ffffff; justify-content: flex-end; }
 .tg-tile--media .tg-tile__body { display: flex; flex-direction: column; gap: 4px; padding: var(--space-4) var(--space-2) var(--space-2); background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.6) 40%, rgba(0,0,0,.88)); }
