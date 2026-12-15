@@ -60,7 +60,7 @@ caseStudy:
       kicker: Collect
       icon: cards
       rows: 3
-      body: "Spend channel points on a gacha pull, or earn them at events and through achievements. Some are limited or seasonal: my clear Valentine nameplate above was February 2026 only."
+      body: "Pull them from the gacha with channel points, or earn them at events, as a Top Fan or through achievements. Some are limited or seasonal: my clear Valentine nameplate above was February 2026 only."
     - title: The anniversary faction war
       kicker: Compete
       span: 6
@@ -155,9 +155,11 @@ Each request came with a Twitch ID, a username, what they did and a timestamp. T
 
 ### How it plays
 
-Everything you do on stream earns EXP: chatting, checking in with `!checkin`, redeeming channel points and requesting songs. Subs and VIPs earn 15% more, and there are 50 levels to climb each season.
+Almost everything you do on stream earns EXP: chatting (every few messages), checking in with `!checkin`, redeeming channel points and requesting songs. Some redeems count toward achievements too. Subs and VIPs earn 15% more, and there are 50 levels to climb each season.
 
-Channel points also buy gacha pulls. Each pull draws a nameplate from a weighted pool: most are common, some are rarer, subs and VIPs get a premium pool on top, and now and then the machine just says “try again”. Not everything is in the gacha, though. Some nameplates can only be earned, at events or through achievements. Equip the one you like, and that’s what chat sees when you check in.
+Nameplates come from a gacha you pull with a channel-point redeem. Every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”.
+
+Some nameplates can’t be pulled at all. Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set. Equip the one you like, and that’s what chat sees when you check in.
 
 ### Designing for what’s next
 
@@ -169,7 +171,7 @@ Everything you can earn is cosmetic. EXP resets each season, but collectibles st
 
 ### theCloud, the back end behind it all
 
-theCloud started as a fix for a different problem. This site already talked to the Twitch API, and theMainframe needed the same calls, but Twitch app tokens kept expiring. I automated the token refresh, then moved every Twitch call into one Node service so all my projects share one client and one token. theMainframe, the stream overlays, the Twitch extension and this site’s On Air section all run through it now.
+theCloud started as a fix for a different problem. This site already talked to the Twitch API, and theMainframe needed the same calls, but Twitch app tokens kept expiring. I automated the token refresh, then moved every Twitch call into one Node service so all my projects share one client and one token. Today it makes every Twitch request, grabs live thumbnails while I’m streaming, and powers theMainframe, the stream overlays, the Twitch extension and this site’s On Air section.
 
 ### What changed along the way
 
