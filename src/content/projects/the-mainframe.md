@@ -35,7 +35,7 @@ caseStudy:
       rows: 8
       image:
         src: /assets/projects/mainframe-dashboard.webp
-        alt: "theMainframe dashboard during a live stream: the live thumbnail, stream title, game and viewer count, plus my level, EXP bar and player card"
+        alt: "theMainframe dashboard during a live stream: the live thumbnail, stream title, game and viewer count, plus my level, EXP bar and equipped nameplate"
       body: "Live status, this week’s schedule, your level and your equipped nameplate. Built mobile-first, for phones and tablets."
     - title: Log in with Twitch
       kicker: Sign-in
@@ -47,21 +47,21 @@ caseStudy:
       icon: chart-line-up
       variant: chrome
       exp: 62
-      body: "Chat, check in, redeem, request. EXP resets each season; what you collect is yours for good."
+      body: "Chatting, checking in, redeeming and requesting all earn EXP, and subs and VIPs earn 15% more. EXP resets each season; what you collect is yours for good."
     - title: Check in, show up on stream
       variant: light
       live: Live on stream
       image:
         src: /assets/projects/mainframe-playercard.webp
-        alt: "My player card: the clear Valentine limited-edition “voulez-vous coucher avec moi?” design, showing level 7 and the13thgeek"
+        alt: "My nameplate: the clear Valentine limited-edition “voulez-vous coucher avec moi?” design, showing level 7 and the13thgeek"
         style: card
-      body: "Your card, name and level pop up on the overlay over WebSocket the moment you check in."
+      body: "Type !checkin and your nameplate, name and level pop up on the stream overlay, pushed over WebSocket the moment you check in."
     - title: Nameplates
       kicker: Collect
       icon: cards
       rows: 3
-      body: "From pulls, subs, events and achievements. Some are limited: my clear Valentine card above was February 2026 only."
-    - title: Anniversary Heist
+      body: "Pull them from the gacha with channel points, or earn them at events, as a Top Fan or through achievements. Some are limited or seasonal: my clear Valentine nameplate above was February 2026 only."
+    - title: The anniversary faction war
       kicker: Compete
       span: 6
       rows: 3
@@ -69,7 +69,7 @@ caseStudy:
         - { name: Delta, score: 346, color: "#7b2cbf", image: /assets/projects/heist-delta.webp }
         - { name: Sigma, score: 681, color: "#0f7c80", image: /assets/projects/heist-sigma.webp }
         - { name: Zeta, score: 647, color: "#b8860b", image: /assets/projects/heist-zeta.webp }
-      body: "Chat splits into factions that grab, steal and pass points live. In 2026, 27 players made 1,563 moves, and Sigma Collective finished on top."
+      body: "Every stream anniversary, chat splits into factions. In 2026’s Heist, 27 players made 1,563 moves to grab, steal and pass points, and Sigma Collective won. The winning faction and the other factions’ MVPs each get a Steam gift card."
     - title: Achievements
       kicker: Unlock
       icon: trophy
@@ -78,7 +78,7 @@ caseStudy:
       body: "33 to chase, earned on stream and at events. 88 unlocked so far, by 24 viewers."
 
   architecture:
-    intro: "Every way a viewer can interact ends up in the same place. Firebot turns chat and redeems into API calls, the site talks to the same API, and theCloud writes it all to one database and pushes the results back on stream."
+    intro: "Every way a viewer can interact ends up in the same place: theCloud, the Node back end I run for all my stream projects. Firebot turns chat and redeems into API calls, the site talks to the same API, and theCloud writes it all to one database and pushes the results back on stream."
     lanes:
       - label: From chat
         steps:
@@ -133,7 +133,7 @@ caseStudy:
 
   upNext:
     title: Season 4, badges and titles
-    body: "The stream’s next season moves from aviation to a futuristic Egyptian look, and theMainframe follows it. Next on the list: equip up to three badges and one title, using the loadout system that’s already in place."
+    body: "The stream’s next season moves from aviation to a futuristic Egyptian look, and theMainframe follows it. Next on the list: titles join the gacha alongside nameplates (some regular, some limited, seasonal or awarded), and you’ll equip up to three badges and one title, using the loadout system that’s already in place."
 ---
 
 ### It started with song requests
@@ -153,6 +153,14 @@ So I built my own. Viewers can type `!request Afronova` in chat, or open the sit
 
 Each request came with a Twitch ID, a username, what they did and a timestamp. That’s everything you need to track a viewer over time, so the song tool grew into an engagement engine: EXP, levels, check-ins, collectibles and leaderboards, all built on the plumbing I already had.
 
+### How it plays
+
+Almost everything you do on stream earns EXP: chatting (every few messages), checking in with `!checkin`, redeeming channel points and requesting songs. Some redeems count toward achievements too. Subs and VIPs earn 15% more, and there are 50 levels to climb each season.
+
+Nameplates come from a gacha you pull with a channel-point redeem. Every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”.
+
+Some nameplates can’t be pulled at all. Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set. Equip the one you like, and that’s what chat sees when you check in.
+
 ### Designing for what’s next
 
 I split **what you own** from **what you’re wearing**. Your collection is one table; your loadout (the active nameplate today, and up to three badges and one title later) is another. That split is what lets badges and titles slot in later without touching anything people have already collected.
@@ -160,6 +168,10 @@ I split **what you own** from **what you’re wearing**. Your collection is one 
 ### Keeping it fair
 
 Everything you can earn is cosmetic. EXP resets each season, but collectibles stay forever, so an event nameplate becomes a record that you were there.
+
+### theCloud, the back end behind it all
+
+theCloud started as a fix for a different problem. This site already talked to the Twitch API, and theMainframe needed the same calls, but Twitch app tokens kept expiring. I automated the token refresh, then moved every Twitch call into one Node service so all my projects share one client and one token. Today it makes every Twitch request, grabs live thumbnails while I’m streaming, and powers theMainframe, the stream overlays, the Twitch extension and this site’s On Air section.
 
 ### What changed along the way
 
