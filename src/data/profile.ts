@@ -34,15 +34,16 @@ export const education: HistoryItem[] = [
 
 // Record<string, string[]>: an object whose keys are strings and whose values are lists of strings
 export const techSkills: Record<string, string[]> = {
-  'Back end & APIs': ['Node.js', 'Express', 'REST APIs', 'MySQL', 'PHP', 'Twitch API & OAuth', 'Sanity & WordPress (CMS)'],
+  'Back end & APIs': ['Node.js', 'Express', 'REST APIs', 'WebSocket (real-time)', 'MySQL', 'PHP', 'Twitch API & OAuth', 'Sanity & WordPress (CMS)'],
   'Front end': ['React', 'Astro', 'TypeScript', 'JavaScript ES6+', 'Vite', 'SASS/SCSS', 'Figma/Adobe XD to production'],
   'DevOps & workflows': ['GitHub Actions', 'CI/CD', 'AI-assisted development (Claude, GitHub Copilot)', 'Fly.io', 'AWS', 'Agile/Scrum'],
   'A11y': ['WCAG 2.1 / 2.2', 'Accessibility remediation', 'Legacy UX optimization'],
+  'Game & community systems': ['Gamification (EXP, gacha, achievements)', 'Live-event design & balancing', 'Chatbot automation (Firebot)'],
 };
 
 export const peopleSkills = [
   'Cross-team coordination', 'Marketing & legal sign-off', 'Sprint planning & triage', 'Process improvement',
-  'End-to-end ownership', 'Mentoring', 'Empathy', 'Attention to detail', 'Problem-solving', 'Customer service',
+  'End-to-end ownership', 'Community building', 'Event design & hosting', 'Data-driven iteration', 'Mentoring', 'Empathy', 'Attention to detail', 'Problem-solving', 'Customer service',
 ];
 
-export const akaTags = ['web dev', 'streamer', 'storyteller', 'movie & sitcom buff', 'plot-twist chaser', 'avgeek', 'traveller', 'cosplayer'];
+export const akaTags = ['web dev', 'streamer', 'part-time game master', 'storyteller', 'movie & sitcom buff', 'plot-twist chaser', 'avgeek', 'traveller', 'cosplayer'];
