@@ -130,7 +130,7 @@ It ran in phases from May to a 12-hour stream in July:
 
 - **Check-ins:** every stream that a viewer checks into scores a point for their team.
 - **Mile Hype Club:** visiting friends’ streams and using their "secret" command scores 2 points for the viewer, and a point cut for the streamer's team too.
-- **Whack-A-Geek:** the 2024 reaction game grew up. A little [lurking](term:lurking) emote popped up on screen at random times during the stream, and the first viewer who types `!whack` scores.
+- **Whack-A-Geek:** the 2024 reaction game with a twist. A little [lurking](term:lurking) emote pops up on screen at random times during the stream, and the first viewer who types `!whack` scores.
 - **Decoys:** some pop-ups had a tongue-out face. Whack one and a buzzer goes off, and the player's whole team was grounded for the next real pop-up. This mechanic discouraged people from spamming the command, in addition to the cooldowns in place.
 - **High-Altitude Inversion:** occasionally, a red CAUTION sign pops up and flips the rules, so the decoys became the targets. Everyone had to slow down and look closely before typing!
 
