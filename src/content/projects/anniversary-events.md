@@ -51,7 +51,7 @@ caseStudy:
       icon: cards
       variant: light
       rows: 3
-      body: "A channel-point redeem whispers you a random item: a better steal, a shield, insurance, intel, a firewall, or a Flashpoint that drops the Diamond wherever it is."
+      body: "A channel-point redeem delivers a random item via a whisper: a steal-boost item, a shield, insurance, intel, a firewall, or a Flashpoint that drops the Diamond wherever it is."
     - title: moves in 22 rounds
       big: "1,563"
       icon: users
@@ -124,13 +124,13 @@ My Twitch channel's anniversary also takes place on my birthday, and I've made i
 
 ### 2025: Supersonic Showdown
 
-For the third anniversary I swapped the raffle for teams. Typing `!tourney` sorts viewers on one of three aviation-themed factions (Afterburner, Concorde or Stratos), picked to keep them balanced, they they get automatically awarded that team’s nameplate design for their profile. It showed up on stream every time they check in.
+For the third anniversary I swapped the raffle for teams. Typing `!tourney` sorts viewers on one of three aviation-themed factions (Afterburner, Concorde or Stratos), picked to keep them balanced, they get automatically awarded that team’s nameplate design for their profile. It showed up on stream every time they check in.
 
 It ran in phases from May to a 12-hour stream in July:
 
 - **Check-ins:** every stream that a viewer checks into scores a point for their team.
-- **Mile Hype Club:** visiting friends’ streams and using their "secret" command scored 2 points for viewer, and a point cut for the streamer's team too.
-- **Whack-A-Geek:** the 2024 reaction game grew up. A little [lurking](term:lurking) emote pops up on screen at random times during the stream, and the first viewer who types `!whack` scores.
+- **Mile Hype Club:** visiting friends’ streams and using their "secret" command scores 2 points for viewer, and a point cut for the streamer's team too.
+- **Whack-A-Geek:** the 2024 reaction game grew up. A little [lurking](term:lurking) emote popped up on screen at random times during the stream, and the first viewer who types `!whack` scores.
 - **Decoys:** some pop-ups had a tongue-out face. Whack one and a buzzer goes off, and the player's whole team was grounded for the next real pop-up. This mechanic discouraged people from spamming the command, in addition to the cooldowns in place.
 - **High-Altitude Inversion:** occasionally, a red CAUTION sign pops up and flips the rules, so the decoys became the targets. Everyone had to slow down and look closely before typing!
 
@@ -140,7 +140,7 @@ Stratos won with 1,177 points, ahead of Afterburner (864) and Concorde (674). Ev
 
 The Supersonic Showdown event rewarded whoever was watching closest. For the fourth anniversary I wanted a game where teams had to plan together, so I built a heist.
 
-There’s only one resouce - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity.
+There’s only one resource - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity.
 
 Players joined with `!tourney` and are sorted on whichever faction had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) whispered you a random item: a Lupin Protocol for boosted steal odds, a Smokescreen that blocks one steal attempt, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
 
@@ -152,7 +152,7 @@ By the later phases, defensive items were stacking up and the smallest syndicate
 - The Lupin Protocol boost went from 70% to 85%.
 - Holding the Diamond earned a point every 3 minutes, so a smaller team could score on a quiet stream.
 - Players can now pass to an enemy, and the receiver gets 2 points for it.
-- The holder at the end of a stream get a 10-point bonus instead of 5.
+- The holder at the end of a stream gets a 10-point bonus instead of 5.
 
 ### A storyteller, not an AI
 
@@ -164,4 +164,4 @@ After round 19 it was Zeta 444, Sigma 443. In the final round, three Flashpoints
 
 ### What I took from it
 
-Organizing these events don’t need a big audience for a real competition. I only needed teams people care about, rules that make them talk to each other, and the willingness to continuously balance and patch the game while it’s running.
+Organizing these events doesn’t need a big audience for a real competition. I only needed teams people care about, rules that make them talk to each other, and the willingness to continuously balance and patch the game while it’s running.
