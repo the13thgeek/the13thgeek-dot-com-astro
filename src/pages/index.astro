@@ -77,8 +77,6 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
       </Bento>
     </Section>
 
-    <!-- Offline state of the Twitch section. The live state (snapshot + "Join the stream")
-         becomes a React island when the Twitch page is rebuilt; keep these spans so nothing jumps. -->
     <Section num={4} title="Twitch" more={{ href: '/twitch/', label: 'more on Twitch' }} class="home-tight">
       <Bento rowHeight="96px">
         <div data-twitch="offline" class="tg-tile tg-tile--media s-8 r-3" role="img" aria-label="A collage of games I often stream"
@@ -91,7 +89,7 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
           <span class="tg-btn tg-btn--secondary home-play__btn">Channel info <span aria-hidden="true">&rarr;</span></span>
         </a>
         <div data-twitch="live" class="tg-tile tg-tile--media s-8 r-3" hidden>
-          <img alt="" class="tg-preview-thumb">
+          <img alt="" class="home-preview-thumb">
         </div>
         <div data-twitch="live" class="tg-tile tg-tile--accent s-4 r-3" data-theme="twitch" hidden>
           <h3 class="h3" data-live="title"></h3>
@@ -141,8 +139,7 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
   .home-play { text-decoration: none; justify-content: space-between; }
   .home-play p { margin-top: 8px; }
   .home-play__btn { align-self: start; color: var(--on-accent); border-color: var(--on-accent); }
-
-  .tg-preview-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .home-preview-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
   .tg-connect { min-height: 0; }
 
