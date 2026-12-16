@@ -138,7 +138,7 @@ caseStudy:
 
 ### It started with song requests
 
-theMainframe didn’t begin as a game. It began as a fix for my rhythm-game streams. I was using StreamerSonglist, but I play several games with different song libraries, and the tools I tried were built for one game at a time, with little room to customize how requests looked in OBS.
+theMainframe didn’t begin as a game. It began as a fix for my rhythm-game streams. I was using StreamerSonglist, but I play several games with different song libraries, and the tools I tried were built for one game at a time, with little room to customize how requests looked in [OBS](term:obs).
 
 So I built my own. Viewers can type `!request Afronova` in chat, or open the site: when a rhythm game is live, a searchable song list for that game appears and they can request straight from it. Either way, the request travels over WebSocket to an OBS browser source and lands on stream instantly.
 
@@ -155,9 +155,9 @@ Each request came with a Twitch ID, a username, what they did and a timestamp. T
 
 ### How it plays
 
-Almost everything you do on stream earns EXP: chatting (every few messages), checking in with `!checkin`, redeeming channel points and requesting songs. Some redeems count toward achievements too. Subs and VIPs earn 15% more, and there are 50 levels to climb each season.
+Almost everything you do on stream earns EXP: chatting (every few messages), checking in with `!checkin`, redeeming [channel points](term:channel-points) and requesting songs. Some [redeems](term:redeem) count toward achievements too. [Subs and VIPs](term:sub-vip) earn 15% more, and there are 50 levels to climb each season.
 
-Nameplates come from a gacha you pull with a channel-point redeem. Every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”.
+Nameplates come from a [gacha](term:gacha) you pull with a channel-point redeem. Every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”.
 
 Some nameplates can’t be pulled at all. Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set. Equip the one you like, and that’s what chat sees when you check in.
 
