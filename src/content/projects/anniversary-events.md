@@ -129,7 +129,7 @@ For the third anniversary I swapped the raffle for teams. Typing `!tourney` sort
 It ran in phases from May to a 12-hour stream in July:
 
 - **Check-ins:** every stream that a viewer checks into scores a point for their team.
-- **Mile Hype Club:** visiting friends’ streams and using their "secret" command scores 2 points for viewer, and a point cut for the streamer's team too.
+- **Mile Hype Club:** visiting friends’ streams and using their "secret" command scores 2 points for the viewer, and a point cut for the streamer's team too.
 - **Whack-A-Geek:** the 2024 reaction game grew up. A little [lurking](term:lurking) emote popped up on screen at random times during the stream, and the first viewer who types `!whack` scores.
 - **Decoys:** some pop-ups had a tongue-out face. Whack one and a buzzer goes off, and the player's whole team was grounded for the next real pop-up. This mechanic discouraged people from spamming the command, in addition to the cooldowns in place.
 - **High-Altitude Inversion:** occasionally, a red CAUTION sign pops up and flips the rules, so the decoys became the targets. Everyone had to slow down and look closely before typing!
@@ -142,7 +142,7 @@ The Supersonic Showdown event rewarded whoever was watching closest. For the fou
 
 There’s only one resource - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity.
 
-Players joined with `!tourney` and are sorted on whichever faction had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) whispered you a random item: a Lupin Protocol for boosted steal odds, a Smokescreen that blocks one steal attempt, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
+Players joined with `!tourney` and are sorted on whichever faction had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) delivers a random item to the player via a whisper: a Lupin Protocol for boosted steal odds, a Smokescreen that blocks one steal attempt, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
 
 ### Patch notes, mid-event
 
@@ -164,4 +164,4 @@ After round 19 it was Zeta 444, Sigma 443. In the final round, three Flashpoints
 
 ### What I took from it
 
-Organizing these events doesn’t need a big audience for a real competition. I only needed teams people care about, rules that make them talk to each other, and the willingness to continuously balance and patch the game while it’s running.
+A real competition doesn't need a big audience. I only needed teams people care about, rules that make them talk to each other, and the willingness to continuously balance and patch the game while it’s running.
