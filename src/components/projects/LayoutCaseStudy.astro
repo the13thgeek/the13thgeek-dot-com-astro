@@ -8,6 +8,7 @@ import Tag from '../ds/Tag.astro';
 import Icon from '../Icon.astro';
 import NextProject from './NextProject.astro';
 import { type Project } from '../../lib/projects';
+import { addFootnotes } from '../../lib/footnotes';
 
 interface Props {
   project: Project;
@@ -18,6 +19,9 @@ const d = project.data;
 // The schema only lets a caseStudy-layout project through when this block exists,
 // but TypeScript can't see that rule, so `!` tells it "trust me, it's there".
 const cs = d.caseStudy!;
+
+// The story's [word](term:key) links become numbered glossary footnotes (see lib/footnotes.ts)
+const story = addFootnotes(await Astro.slots.render('default'));
 
 // Tile colour → class. Record<A, B> is an object type whose keys are A and values are B.
 type Variant = (typeof cs.glance)[number]['variant'];
@@ -127,7 +131,21 @@ const variantClass: Record<Variant, string> = {
 
 <Section num={4} title="The story" class="cs-sec">
   <div class="tg-bento" style="grid-auto-rows:auto;align-items:start">
-    <article class="tg-tile s-8 cs-story"><div class="tg-prose"><slot /></div></article>
+    <article class="tg-tile s-8 cs-story">
+      <div class="tg-prose" set:html={story.html} />
+      {story.notes.length > 0 && (
+        <aside class="tg-fnotes" aria-labelledby="fnotes-title">
+          <h3 class="cs-k" id="fnotes-title">Glossary</h3>
+          <ol>
+            {story.notes.map((f) => (
+              <li id={`fn-${f.key}`}>
+                <b>{f.word}</b> <span class="tg-fnotes__meta">({f.meta})</span> {f.def} <a href={`#fnref-${f.key}`} aria-label={`Back to “${f.word}” in the text`}>↩</a>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )}
+    </article>
     <aside class="cs-side s-4">
       <div class="tg-tile cs-f">
         <span class="cs-k">Built with</span>

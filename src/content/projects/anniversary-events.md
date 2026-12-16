@@ -23,17 +23,8 @@ caseStudy:
       big: "4"
       icon: clock
       variant: light
-      body: "2023 was a raffle. 2024 added a month of spotting a giant emote for tickets. 2025 split chat into teams. 2026 became a full heist game."
-    - title: "2025: Supersonic Showdown"
-      kicker: Reflexes
-      variant: chrome
-      span: 6
-      body: "Three aviation teams earned points from check-ins, friends’ streams and Whack-A-Geek: the first !whack on a pop-up scores, a decoy grounds your whole team, and a CAUTION sign flips the rules. Stratos won with 1,177 of 2,715 points."
-    - title: chance a steal works
-      big: "50%"
-      icon: chart-line-up
-      variant: deep
-      body: "45% it fails and 5% the Diamond hits the floor. Steal from someone who isn’t holding it, and they get a point for the trouble."
+      rows: 3
+      body: "2023 was a raffle. 2024 added a month of spotting a giant emote for tickets. 2025 split chat into teams. 2026 became the full heist game below."
     - title: The Black Diamond Heist
       kicker: "2026 · Strategy"
       span: 6
@@ -43,6 +34,12 @@ caseStudy:
         - { name: Sigma, score: 681, color: "#0f7c80", image: /assets/projects/heist-sigma.webp }
         - { name: Zeta, score: 647, color: "#b8860b", image: /assets/projects/heist-zeta.webp }
       body: "One Diamond, three syndicates. Grab it, steal it, pass it to a teammate. The overlay shows the scores but never who’s holding it."
+    - title: chance a steal works
+      big: "50%"
+      icon: chart-line-up
+      variant: deep
+      rows: 3
+      body: "45% it fails and 5% the Diamond hits the floor. Steal from someone who isn’t holding it, and they get a point for the trouble."
     - title: hold limit
       big: "30 min"
       icon: clock
@@ -62,10 +59,15 @@ caseStudy:
       span: 6
       rows: 3
       body: "By 27 players across three syndicates. After round 19, Zeta led Sigma by a single point."
+    - title: Four commands, the whole game
+      kicker: "!grab · !steal · !pass · !use"
+      span: 6
+      rows: 2
+      body: "Grab a loose Diamond, steal it from a rival, pass it to a teammate, use your contraband. Simple enough that anyone could join mid-round."
     - title: A storyteller, not an AI
       kicker: the13throBOT
       span: 6
-      rows: 3
+      rows: 2
       body: "Over 600 scripted lines turn every move into heist commentary, and roast bad commands: “That’s a rollback. We don’t do rollback heists.”"
 
   architecture:
@@ -128,7 +130,7 @@ It ran in phases from May to a 12-hour stream in July:
 
 - **Check-ins:** every stream you checked into scored a point for your team.
 - **Mile Hype Club:** visiting friends’ streams and using their command scored points for you, and a point for their team too.
-- **Whack-A-Geek:** the 2024 emote grew up. A little lurking me popped up on screen, and the first `!whack` scored.
+- **Whack-A-Geek:** the 2024 emote grew up. A little [lurking](term:lurking) me popped up on screen, and the first `!whack` scored.
 - **Decoys:** some pop-ups had a tongue-out face. Whack one and a buzzer went off, and your whole team was grounded for the next real pop-up. That stopped people from spamming the command.
 - **High-Altitude Inversion:** a red CAUTION sign flipped the rules, so the decoys became the targets. Everyone had to slow down and look before typing.
 
@@ -140,7 +142,7 @@ Whack-A-Geek rewarded whoever was watching closest. For the fourth anniversary I
 
 There’s one Black Diamond. When it’s on the floor, the first `!grab` takes it. Rivals try `!steal`, and you have 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Passing back to the person who just passed to you is blocked. The overlay shows every syndicate’s score but never who’s holding the Diamond, so half the game is working that out from chat.
 
-Players joined with `!tourney` and landed on whichever syndicate had the fewest members. The Black Market added chaos. A channel-point redeem whispered you a random item: a Lupin Protocol for a better steal, a Smokescreen that blocks one, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
+Players joined with `!tourney` and landed on whichever syndicate had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) whispered you a random item: a Lupin Protocol for a better steal, a Smokescreen that blocks one, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
 
 ### Patch notes, mid-event
 

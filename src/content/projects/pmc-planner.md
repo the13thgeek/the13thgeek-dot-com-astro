@@ -121,7 +121,7 @@ caseStudy:
 
 ### A schedule you couldn't search
 
-Power Morphicon is the big Power Rangers and tokusatsu convention, every two years in Pasadena, and I've been attending since 2018. The official site was kept up to date, but the schedule itself was a column of JPEG images, one per room and day, and the photo ops lived in an embedded PDF viewer that didn't always load on phones.
+Power Morphicon is the big Power Rangers and [tokusatsu](term:tokusatsu) convention, every two years in Pasadena, and I've been attending since 2018. The official site was kept up to date, but the schedule itself was a column of JPEG images, one per room and day, and the photo ops lived in an embedded PDF viewer that didn't always load on phones.
 
 That meant pinch, zoom and pan across a dozen images to answer "when is that panel?". Font sizes changed from table to table, find-on-page couldn't see any of it, and a screen reader got nothing at all. Everyone in my group chat had the same complaint.
 
