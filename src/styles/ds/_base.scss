@@ -27,6 +27,9 @@ main[tabindex="-1"]:focus { outline: none; }
 .tg-band--deep :focus-visible, .tg-band--chrome :focus-visible { outline-color: #fff; }
 .tg-tile--deep :focus-visible, .tg-tile--deep .tg-btn:focus-visible { outline-color: #fff; }
 
+// Hidden attribute: hide an element from all users, including screen readers
+[hidden] { display: none !important; }
+
 // Page container
 .tg-container {
   max-width: var(--container);

@@ -9,6 +9,7 @@ import ResumeButton from '../components/ds/ResumeButton.astro';
 import HomeHero from '../components/home/HomeHero.astro';
 import { getHomeProjects, hasPage, projectHref } from '../lib/projects';
 import { getLatestFieldNotes, formatDate } from '../lib/fieldNotes';
+import { socials } from '../config/site';
 
 // Featured projects on Home: the projects with a `home` block in their frontmatter, in order.
 // The first becomes the big card, the next two the small row cards.
@@ -76,19 +77,25 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
       </Bento>
     </Section>
 
-    <!-- Offline state of the Twitch section. The live state (snapshot + "Join the stream")
-         becomes a React island when the Twitch page is rebuilt; keep these spans so nothing jumps. -->
     <Section num={4} title="Twitch" more={{ href: '/twitch/', label: 'more on Twitch' }} class="home-tight">
       <Bento rowHeight="96px">
-        <div class="tg-tile tg-tile--media s-8 r-3" role="img" aria-label="A collage of games I often stream"
+        <div data-twitch="offline" class="tg-tile tg-tile--media s-8 r-3" role="img" aria-label="A collage of games I often stream"
           style="background-image:url(/assets/home/gaming-default.jpg)"></div>
-        <a class="tg-tile tg-tile--accent s-4 r-3 home-play" href="/twitch/">
+        <a class="tg-tile tg-tile--accent s-4 r-3 home-play" href="/twitch/" data-twitch="offline">
           <div>
             <h3 class="h3">Let's Play!</h3>
             <p>Do you like co-op, horror, building and rhythm games and enjoy watching someone be so bad at them? Come by my channel and hang out!</p>
           </div>
           <span class="tg-btn tg-btn--secondary home-play__btn">Channel info <span aria-hidden="true">&rarr;</span></span>
         </a>
+        <div data-twitch="live" class="tg-tile tg-tile--media s-8 r-3" hidden>
+          <img alt="" class="home-preview-thumb">
+        </div>
+        <div data-twitch="live" class="tg-tile tg-tile--accent s-4 r-3" data-theme="twitch" hidden>
+          <h3 class="h3" data-live="title"></h3>
+          <p data-live="game"></p>
+          <Button href={socials.find((s) => s.label === 'Twitch')?.href} variant="secondary" external>Join the stream</Button>
+        </div>
       </Bento>
     </Section>
 
@@ -106,6 +113,10 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
     </Section>
   </div>
 </BaseLayout>
+
+<script>
+  import '../scripts/home-twitch.ts';
+</script>
 
 <style lang="scss">
   :global(.tg-section.home-tight) { padding-top: 0; }
@@ -128,6 +139,7 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
   .home-play { text-decoration: none; justify-content: space-between; }
   .home-play p { margin-top: 8px; }
   .home-play__btn { align-self: start; color: var(--on-accent); border-color: var(--on-accent); }
+  .home-preview-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
   .tg-connect { min-height: 0; }
 
