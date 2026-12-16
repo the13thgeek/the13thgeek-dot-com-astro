@@ -11,9 +11,9 @@ tech: ["Firebot", "Node.js", "Express", "MySQL on AWS", "WebSocket", "OBS", "Twi
 
 caseStudy:
   badge: "Case study · Yearly"
-  tagline: A live game for my stream’s birthday, rebuilt every year to beat the last one.
+  tagline: A live game for my stream’s anniversary event, rebuilt every year to beat the last one.
   ticket:
-    - { label: Role, value: "Solo: game design, back end, overlays, hosting" }
+    - { label: Role, value: "Solo: game design, backend, overlays, hosting" }
     - { label: Timeline, value: "Every July, since 2023" }
     - { label: Editions, value: "4, from a raffle to a heist" }
     - { label: Runs on, value: "Firebot, theCloud, OBS" }
@@ -71,7 +71,7 @@ caseStudy:
       body: "Over 600 scripted lines turn every move into heist commentary, and roast bad commands: “That’s a rollback. We don’t do rollback heists.”"
 
   architecture:
-    intro: "2026 ran on the same back end as theMainframe. Firebot handles the chat commands, cooldowns and timers, theCloud runs the game rules and keeps score in MySQL, and every change goes straight to the stream overlay."
+    intro: "2026 ran on the same backend as theMainframe. Firebot handles the chat commands, cooldowns and timers, theCloud runs the game rules and keeps score in MySQL, and every change goes straight to the stream overlay."
     lanes:
       - label: From chat
         steps:
@@ -120,43 +120,43 @@ caseStudy:
 
 ### From a raffle to a game
 
-Every year my channel has a birthday, and every year I try to top the last one. The first anniversary was a simple raffle. For the second, I stretched it into a month: a giant emote popped up on screen at random, and reacting to it earned raffle tickets. People started watching more closely, and that gave me an idea.
+My Twitch channel's anniversary also takes place on my birthday, and I've made it a point to host a small celebratory event annually. The first anniversary was a simple roulette raffle. For the second year, I stretched it into a month: a giant emote popped up on screen at random, and reacting to it earned viewers raffle tickets for the main event. People started watching more closely, and that gave me an idea.
 
 ### 2025: Supersonic Showdown
 
-For the third anniversary I swapped the raffle for teams. Typing `!tourney` put you on one of three aviation-themed teams (Afterburner, Concorde or Stratos), picked to keep them balanced, and gave you that team’s design for your profile. It showed up on stream every time you checked in.
+For the third anniversary I swapped the raffle for teams. Typing `!tourney` sorts viewers on one of three aviation-themed factions (Afterburner, Concorde or Stratos), picked to keep them balanced, they they get automatically awarded that team’s nameplate design for their profile. It showed up on stream every time they check in.
 
 It ran in phases from May to a 12-hour stream in July:
 
-- **Check-ins:** every stream you checked into scored a point for your team.
-- **Mile Hype Club:** visiting friends’ streams and using their command scored points for you, and a point for their team too.
-- **Whack-A-Geek:** the 2024 emote grew up. A little [lurking](term:lurking) me popped up on screen, and the first `!whack` scored.
-- **Decoys:** some pop-ups had a tongue-out face. Whack one and a buzzer went off, and your whole team was grounded for the next real pop-up. That stopped people from spamming the command.
-- **High-Altitude Inversion:** a red CAUTION sign flipped the rules, so the decoys became the targets. Everyone had to slow down and look before typing.
+- **Check-ins:** every stream that a viewer checks into scores a point for their team.
+- **Mile Hype Club:** visiting friends’ streams and using their "secret" command scored 2 points for viewer, and a point cut for the streamer's team too.
+- **Whack-A-Geek:** the 2024 reaction game grew up. A little [lurking](term:lurking) emote pops up on screen at random times during the stream, and the first viewer who types `!whack` scores.
+- **Decoys:** some pop-ups had a tongue-out face. Whack one and a buzzer goes off, and the player's whole team was grounded for the next real pop-up. This mechanic discouraged people from spamming the command, in addition to the cooldowns in place.
+- **High-Altitude Inversion:** occasionally, a red CAUTION sign pops up and flips the rules, so the decoys became the targets. Everyone had to slow down and look closely before typing!
 
 Stratos won with 1,177 points, ahead of Afterburner (864) and Concorde (674). Every Stratos player with at least 20 points, plus the top player on each of the other teams, won a $25 Steam gift card.
 
 ### 2026: The Black Diamond Heist
 
-Whack-A-Geek rewarded whoever was watching closest. For the fourth anniversary I wanted a game where teams had to plan together, so I built a heist.
+The Supersonic Showdown event rewarded whoever was watching closest. For the fourth anniversary I wanted a game where teams had to plan together, so I built a heist.
 
-There’s one Black Diamond. When it’s on the floor, the first `!grab` takes it. Rivals try `!steal`, and you have 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Passing back to the person who just passed to you is blocked. The overlay shows every syndicate’s score but never who’s holding the Diamond, so half the game is working that out from chat.
+There’s only one resouce - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity.
 
-Players joined with `!tourney` and landed on whichever syndicate had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) whispered you a random item: a Lupin Protocol for a better steal, a Smokescreen that blocks one, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
+Players joined with `!tourney` and are sorted on whichever faction had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) whispered you a random item: a Lupin Protocol for boosted steal odds, a Smokescreen that blocks one steal attempt, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
 
 ### Patch notes, mid-event
 
-By the last phase, defensive items were stacking up and the smallest syndicate was falling behind, so I rebalanced, the same way a live game ships patch notes:
+By the later phases, defensive items were stacking up and the smallest syndicate was falling behind, so I rebalanced, the same way a live-service game ships patch notes:
 
-- Contraband dropped from 500 to 200 channel points.
-- The Lupin Protocol went from 70% to 85%.
+- Contraband dropped price from 500 to 200 channel points.
+- The Lupin Protocol boost went from 70% to 85%.
 - Holding the Diamond earned a point every 3 minutes, so a smaller team could score on a quiet stream.
-- You could pass to an enemy, but they got 2 points for it.
-- The holder at the end of a stream got 10 points instead of 5.
+- Players can now pass to an enemy, and the receiver gets 2 points for it.
+- The holder at the end of a stream get a 10-point bonus instead of 5.
 
 ### A storyteller, not an AI
 
-The heist’s narrator, the13throBOT, runs on scripted lines, not generative AI. Every outcome has its own set: a clean steal, a fumble, passing to someone who isn’t registered, grabbing a Diamond you already hold. That keeps it instant and always right about the game state, and it lets me write the jokes. “Bold of @username to pass something they’re not holding. The crew is concerned...”
+The heist’s narrator, the13throBOT, runs on scripted lines, not generative AI. Every outcome has its own set: a clean steal, a fumble, passing to someone who isn’t registered, grabbing a Diamond the players already hold. That keeps it instant and always right about the game state, and it lets me write the jokes. “Bold of @username to pass something they’re not holding. The crew is concerned...”
 
 ### The finish
 
@@ -164,4 +164,4 @@ After round 19 it was Zeta 444, Sigma 443. In the final round, three Flashpoints
 
 ### What I took from it
 
-You don’t need a big audience for a real competition. You need teams people care about, rules that make them talk to each other, and the willingness to patch the game while it’s running.
+Organizing these events don’t need a big audience for a real competition. I only needed teams people care about, rules that make them talk to each other, and the willingness to continuously balance and patch the game while it’s running.
