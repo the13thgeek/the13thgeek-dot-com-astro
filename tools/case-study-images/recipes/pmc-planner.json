@@ -11,7 +11,7 @@
    "background": "accent",
    "layers": [
     {
-     "src": "../sources/pmc-planner/panels.png",
+     "src": "../sources/pmc-planner/pmc-panels.png",
      "type": "mobile",
      "anchor": "t",
      "x": 0.245,
@@ -20,7 +20,7 @@
      "rotate": 6
     },
     {
-     "src": "../sources/pmc-planner/guest.png",
+     "src": "../sources/pmc-planner/pmc-guest.png",
      "type": "mobile",
      "anchor": "t",
      "x": 0.755,
@@ -29,7 +29,7 @@
      "rotate": -6
     },
     {
-     "src": "../sources/pmc-planner/home.png",
+     "src": "../sources/pmc-planner/pmc-home.png",
      "type": "mobile",
      "anchor": "t",
      "x": 0.5,
@@ -47,47 +47,41 @@
    "background": "light",
    "layers": [
     {
-     "src": "../sources/pmc-planner/home.png",
+     "src": "../sources/pmc-planner/pmc-panels.png",
      "type": "mobile",
-     "anchor": "c",
-     "x": 0.265,
-     "y": 0.5,
-     "w": 0.232
+     "anchor": "t",
+     "x": 0.175,
+     "y": 0.07,
+     "w": 0.3
     },
     {
-     "src": "../sources/pmc-planner/panels.png",
+     "src": "../sources/pmc-planner/pmc-photo-ops.png",
      "type": "mobile",
-     "anchor": "c",
+     "anchor": "t",
      "x": 0.5,
-     "y": 0.5,
-     "w": 0.232
+     "y": 0.07,
+     "w": 0.3
     },
     {
-     "src": "../sources/pmc-planner/guest.png",
+     "src": "../sources/pmc-planner/pmc-guest.png",
      "type": "mobile",
-     "anchor": "c",
-     "x": 0.735,
-     "y": 0.5,
-     "w": 0.232
+     "anchor": "t",
+     "x": 0.825,
+     "y": 0.07,
+     "w": 0.3
     }
    ],
    "publish": "/assets/projects/pmc-trio.webp"
   },
   {
    "name": "guest-side",
-   "src": "../sources/pmc-planner/guest.png",
+   "src": "../sources/pmc-planner/pmc-guest.png",
    "type": "viewport",
    "outputs": [
     "shot-side"
    ],
    "publish": "/assets/projects/pmc-guest.webp",
-   "crop": [
-    0,
-    0,
-    1,
-    0.807
-   ],
-   "_site": "Story figure.shot--side; crop keeps the 520x1125 size the img tag in pmc-planner.md declares"
+   "_site": "Story figure.shot--side (520x1125, as the img tag in pmc-planner.md declares)"
   },
   {
    "name": "showcase",
@@ -102,7 +96,7 @@
    ],
    "layers": [
     {
-     "src": "../sources/pmc-planner/home.png",
+     "src": "../sources/pmc-planner/pmc-panels.png",
      "type": "mobile",
      "anchor": "c",
      "x": 0.265,
@@ -111,7 +105,7 @@
      "shadow": "soft"
     },
     {
-     "src": "../sources/pmc-planner/panels.png",
+     "src": "../sources/pmc-planner/pmc-photo-ops.png",
      "type": "mobile",
      "anchor": "c",
      "x": 0.5,
@@ -120,7 +114,7 @@
      "shadow": "soft"
     },
     {
-     "src": "../sources/pmc-planner/guest.png",
+     "src": "../sources/pmc-planner/pmc-guest.png",
      "type": "mobile",
      "anchor": "c",
      "x": 0.735,
@@ -134,19 +128,24 @@
   {
    "name": "zoom-search",
    "outputs": [
+    "figure-wide",
     "hero",
     "thumb"
    ],
-   "background": "background",
+   "background": "light",
    "layers": [
     {
-     "src": "../sources/pmc-planner/panels.png",
+     "src": "../sources/pmc-planner/pmc-search.png",
      "type": "mobile",
      "anchor": "t",
      "x": 0.5,
      "y": 0.05,
      "w": 0.56,
      "at": {
+      "figure-wide": {
+       "w": 0.36,
+       "y": 0.06
+      },
       "thumb": {
        "w": 0.62,
        "y": 0.05
@@ -154,33 +153,39 @@
      }
     },
     {
-     "src": "../sources/pmc-planner/panels.png",
+     "src": "../sources/pmc-planner/pmc-search.png",
      "type": "detail",
      "crop": [
-      20,
-      236,
-      445,
-      52
+      46,
+      522,
+      688,
+      88
      ],
      "w": 0.8,
      "border": "accent",
      "zoom_from": {
       "layer": 0,
       "rect": [
-       20,
-       236,
-       445,
-       52
+       46,
+       522,
+       688,
+       88
       ]
      },
      "at": {
+      "figure-wide": {
+       "w": 0.66
+      },
       "thumb": {
        "w": 0.88
       }
      }
     }
    ],
-   "_site": "Site idea: no component shows hero/thumb zoom callouts yet (see SKILL.md, Site ideas)"
+   "_site": "figure-wide: story figure.shot in Convention weekend. hero/thumb: no slot yet (see SKILL.md, Site ideas)",
+   "publish": {
+    "figure-wide": "/assets/projects/pmc-search-zoom.webp"
+   }
   },
   {
    "name": "bleed-phone",
