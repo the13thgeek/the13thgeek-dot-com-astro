@@ -1,0 +1,210 @@
+{
+  "palette": {
+    "background": "#f4f4f4",
+    "accent": "#ffc300",
+    "text": "#212121",
+    "chrome_bar": "#eeeeee",
+    "chrome_url": "#ffffff",
+    "phone_bezel": "#212121",
+    "surface": "#ffffff",
+    "sunken": "#eeeeee",
+    "muted": "#555555",
+    "line": "#dddddd",
+    "gold": "#ffc300",
+    "red": "#d62839",
+    "blue": "#0a68ff",
+    "green": "#2e7d32",
+    "violet": "#9146ff",
+    "chrome_dots": [
+      "#dddddd",
+      "#dddddd",
+      "#dddddd"
+    ],
+    "phone_rim": "#4a4a4a"
+  },
+  "tints": {
+    "home": {
+      "dark": "#332200",
+      "light": "#fff2b8"
+    },
+    "profile": {
+      "dark": "#660b10",
+      "light": "#ffccd1"
+    },
+    "projects": {
+      "dark": "#082766",
+      "light": "#d6e5ff"
+    },
+    "field-notes": {
+      "dark": "#1b5e20",
+      "light": "#d4f4e0"
+    },
+    "twitch": {
+      "dark": "#1e0f3a",
+      "light": "#e6dbff"
+    },
+    "mono": {
+      "dark": "#212121",
+      "light": "#f4f4f4"
+    }
+  },
+  "outputs": {
+    "thumb": {
+      "width": 800,
+      "height": 600,
+      "padding": 48,
+      "layout": "bleed"
+    },
+    "hero": {
+      "width": 1600,
+      "height": 900,
+      "padding": 96,
+      "layout": "bleed"
+    },
+    "inline": {
+      "width": 1200,
+      "height": null,
+      "padding": 48,
+      "layout": "center"
+    },
+    "figure": {
+      "width": 1200,
+      "height": null,
+      "padding": 0,
+      "layout": "center",
+      "rounded": false,
+      "shadow": false,
+      "_note": "LayoutCaseStudy .cs-figure img: CSS adds radius-md + shadow"
+    },
+    "card": {
+      "width": 800,
+      "height": null,
+      "padding": 0,
+      "layout": "center",
+      "rounded": false,
+      "shadow": false,
+      "_note": ".cs-pcard: CSS adds 10px radius, shadow, -3deg tilt"
+    },
+    "project": {
+      "width": 1200,
+      "height": 675,
+      "padding": 0,
+      "layout": "fill",
+      "rounded": false,
+      "shadow": false,
+      "_note": "frontmatter image: /assets/projects/<slug>.webp"
+    },
+    "figure-wide": {
+      "width": 1200,
+      "height": 675,
+      "padding": 0,
+      "layout": "center",
+      "rounded": false,
+      "shadow": false,
+      "_note": "cs-figure img at its 1200x675 attrs; CSS rounds and shadows it"
+    },
+    "showcase": {
+      "width": 2400,
+      "height": 1350,
+      "padding": 0,
+      "layout": "center",
+      "rounded": false,
+      "shadow": false,
+      "_note": "app showcase for use outside the site: 2x, transparent, whole phones"
+    }
+  },
+  "style": {
+    "corner_radius": 15,
+    "shadow": {
+      "offset_y": 20,
+      "blur": 50,
+      "opacity": 0.5
+    },
+    "browser_bar_ratio": 0.045,
+    "phone_bezel_ratio": 0.035,
+    "phone_aspect": 0.4615,
+    "logo_scale": 0.55,
+    "default_tint_strength": 1.0,
+    "radii": {
+      "chip": 4,
+      "control": 8,
+      "sm": 10,
+      "md": 15,
+      "lg": 25
+    },
+    "shadows": {
+      "figure": {
+        "offset_y": 20,
+        "blur": 50,
+        "opacity": 0.5
+      },
+      "card": {
+        "offset_y": 12,
+        "blur": 30,
+        "opacity": 0.45
+      },
+      "soft": {
+        "offset_y": 6,
+        "blur": 18,
+        "opacity": 0.14
+      }
+    },
+    "font": "Raleway",
+    "auto_shadow": {
+      "dark": "card",
+      "light": "soft",
+      "transparent": "card"
+    }
+  },
+  "export": {
+    "formats": [
+      "webp",
+      "avif"
+    ],
+    "webp_quality": 82,
+    "avif_quality": 60
+  },
+  "themes": {
+    "home": {
+      "accent": "#ffc300",
+      "deep": "#332200",
+      "light": "#fff2b8"
+    },
+    "profile": {
+      "accent": "#d62839",
+      "deep": "#660b10",
+      "light": "#ffccd1"
+    },
+    "projects": {
+      "accent": "#0a68ff",
+      "deep": "#082766",
+      "light": "#d6e5ff"
+    },
+    "field-notes": {
+      "accent": "#2e7d32",
+      "deep": "#1b5e20",
+      "light": "#d4f4e0"
+    },
+    "twitch": {
+      "accent": "#9146ff",
+      "deep": "#1e0f3a",
+      "light": "#e6dbff"
+    }
+  },
+  "grid": {
+    "_note": "the13thgeek 2.0 .tg-bento: 12 cols, 120px rows, 1rem gap; content width assumes 1400 container minus 40px gutters",
+    "content_width": 1320,
+    "columns": 12,
+    "row": 120,
+    "gap": 16,
+    "scale": 2
+  },
+  "tile_sets": {
+    "tiles": [
+      "s4r3",
+      "s6r3",
+      "s4r4",
+      "s8r3"
+    ]
+  }
+}

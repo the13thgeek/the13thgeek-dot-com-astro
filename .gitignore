@@ -26,3 +26,6 @@ pnpm-debug.log*
 
 # other stuff
 Photoshop/
+# case-study image renders (approved images get copied into public/)
+tools/case-study-images/out/
+__pycache__/
