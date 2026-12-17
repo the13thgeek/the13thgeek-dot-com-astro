@@ -1,0 +1,181 @@
+{
+ "slug": "site-history",
+ "theme": "projects",
+ "out": "../out/site-history",
+ "assets": [
+  {
+   "src": "../sources/site-history/2013.png",
+   "type": "full",
+   "name": "2013",
+   "crop": [
+    0,
+    0,
+    1538,
+    2293
+   ],
+   "url": "the13thgeek.net",
+   "outputs": [
+    "figure"
+   ]
+  },
+  {
+   "src": "../sources/site-history/2016.png",
+   "type": "full",
+   "name": "2016",
+   "url": "the13thgeek.net",
+   "outputs": [
+    "figure"
+   ]
+  },
+  {
+   "src": "../sources/site-history/2024.jpg",
+   "type": "full",
+   "name": "2024",
+   "url": "the13thgeek.com",
+   "outputs": [
+    "figure"
+   ]
+  },
+  {
+   "src": "../sources/site-history/2026.png",
+   "type": "full",
+   "name": "2026",
+   "url": "beta-v2a.the13thgeek.com",
+   "outputs": [
+    "figure"
+   ]
+  },
+  {
+   "name": "stack",
+   "outputs": [
+    "hero",
+    "project"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/site-history/2013.png",
+     "type": "full",
+     "crop": [
+      0,
+      0,
+      1538,
+      2293
+     ],
+     "url": "the13thgeek.net",
+     "x": 0.05,
+     "y": 0.05,
+     "w": 0.6
+    },
+    {
+     "src": "../sources/site-history/2016.png",
+     "type": "full",
+     "url": "the13thgeek.net",
+     "x": 0.15,
+     "y": 0.15,
+     "w": 0.6
+    },
+    {
+     "src": "../sources/site-history/2024.jpg",
+     "type": "full",
+     "url": "the13thgeek.com",
+     "x": 0.25,
+     "y": 0.25,
+     "w": 0.6
+    },
+    {
+     "src": "../sources/site-history/2026.png",
+     "type": "full",
+     "url": "beta-v2a.the13thgeek.com",
+     "x": 0.35,
+     "y": 0.35,
+     "w": 0.6
+    }
+   ]
+  },
+  {
+   "name": "strip",
+   "outputs": [
+    "1600x420"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/site-history/2013.png",
+     "type": "full",
+     "crop": [
+      0,
+      0,
+      1538,
+      2293
+     ],
+     "url": "the13thgeek.net",
+     "anchor": "c",
+     "x": 0.13,
+     "y": 0.5,
+     "w": 0.235
+    },
+    {
+     "src": "../sources/site-history/2016.png",
+     "type": "full",
+     "url": "the13thgeek.net",
+     "anchor": "c",
+     "x": 0.377,
+     "y": 0.5,
+     "w": 0.235
+    },
+    {
+     "src": "../sources/site-history/2024.jpg",
+     "type": "full",
+     "url": "the13thgeek.com",
+     "anchor": "c",
+     "x": 0.623,
+     "y": 0.5,
+     "w": 0.235
+    },
+    {
+     "src": "../sources/site-history/2026.png",
+     "type": "full",
+     "url": "beta-v2a.the13thgeek.com",
+     "anchor": "c",
+     "x": 0.87,
+     "y": 0.5,
+     "w": 0.235
+    }
+   ]
+  },
+  {
+   "name": "pair",
+   "outputs": [
+    "1600x620"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/site-history/2013.png",
+     "type": "full",
+     "crop": [
+      0,
+      0,
+      1538,
+      2293
+     ],
+     "url": "the13thgeek.net",
+     "anchor": "c",
+     "x": 0.26,
+     "y": 0.5,
+     "w": 0.46
+    },
+    {
+     "src": "../sources/site-history/2026.png",
+     "type": "full",
+     "url": "beta-v2a.the13thgeek.com",
+     "anchor": "c",
+     "x": 0.74,
+     "y": 0.5,
+     "w": 0.46
+    }
+   ]
+  }
+ ]
+}
