@@ -43,7 +43,7 @@
    "src": "../sources/site-history/2026.png",
    "type": "full",
    "name": "2026",
-   "url": "beta-v2a.the13thgeek.com",
+   "url": "the13thgeek.com",
    "outputs": [
     "figure"
    ],
@@ -52,8 +52,7 @@
   {
    "name": "stack",
    "outputs": [
-    "hero",
-    "project"
+    "hero"
    ],
    "background": "light",
    "layers": [
@@ -90,13 +89,62 @@
     {
      "src": "../sources/site-history/2026.png",
      "type": "full",
-     "url": "beta-v2a.the13thgeek.com",
+     "url": "the13thgeek.com",
      "x": 0.35,
      "y": 0.35,
      "w": 0.6
     }
    ],
    "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
+  },
+  {
+   "name": "key-art",
+   "outputs": [
+    "project"
+   ],
+   "background": "accent",
+   "layers": [
+    {
+     "src": "../sources/site-history/2013.png",
+     "type": "full",
+     "crop": [
+      0,
+      0,
+      1538,
+      2293
+     ],
+     "url": "the13thgeek.net",
+     "x": 0.05,
+     "y": 0.05,
+     "w": 0.6
+    },
+    {
+     "src": "../sources/site-history/2016.png",
+     "type": "full",
+     "url": "the13thgeek.net",
+     "x": 0.15,
+     "y": 0.15,
+     "w": 0.6
+    },
+    {
+     "src": "../sources/site-history/2024.jpg",
+     "type": "full",
+     "url": "the13thgeek.com",
+     "x": 0.25,
+     "y": 0.25,
+     "w": 0.6
+    },
+    {
+     "src": "../sources/site-history/2026.png",
+     "type": "full",
+     "url": "the13thgeek.com",
+     "x": 0.35,
+     "y": 0.35,
+     "w": 0.6
+    }
+   ],
+   "_site": "Frontmatter image: for the13thgeek.com project (four eras stacked on the Projects accent)",
+   "publish": "/assets/projects/the13thgeek.webp"
   },
   {
    "name": "strip",
@@ -141,7 +189,7 @@
     {
      "src": "../sources/site-history/2026.png",
      "type": "full",
-     "url": "beta-v2a.the13thgeek.com",
+     "url": "the13thgeek.com",
      "anchor": "c",
      "x": 0.87,
      "y": 0.5,
@@ -175,7 +223,7 @@
     {
      "src": "../sources/site-history/2026.png",
      "type": "full",
-     "url": "beta-v2a.the13thgeek.com",
+     "url": "the13thgeek.com",
      "anchor": "c",
      "x": 0.74,
      "y": 0.5,
