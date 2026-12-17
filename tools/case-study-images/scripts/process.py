@@ -7,11 +7,12 @@ site-ready images: cropped, framed, tinted, shadowed, placed on a brand
 background, exported as WebP + AVIF at preset sizes.
 
 Single asset:
-  python process.py --src home.png --type full --outputs thumb,hero,og \
+  python process.py --src home.png --type full --outputs shot,hero \
       --slug pmc-planner --name home --url pmc.the13thgeek.com --out ./out
 
 Whole case study from a manifest:
-  python process.py --manifest case-study.json --out ./out --preview
+  python process.py --manifest recipes/pmc-planner.json --preview
+  python process.py --manifest recipes/pmc-planner.json --publish   # copy into public/
 
 Only dependency: Pillow >= 11 (AVIF support built in from 11.2+; older
 Pillow needs `pip install pillow-avif-plugin`).
@@ -19,12 +20,15 @@ Pillow needs `pip install pillow-avif-plugin`).
 import argparse
 import json
 import os
+import re
+import shutil
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, features
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CONFIG = os.path.join(HERE, "..", "config", "presets.json")
+PUBLIC_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "public"))
 SS = 3  # supersample factor for antialiased masks
 
 ASSET_TYPES = ("full", "viewport", "mobile", "logo", "detail")
@@ -72,16 +76,20 @@ def crop_to_aspect(img, crop, W, H, pad=0.0):
 
 
 def span_size(key, cfg):
-    """'s6r3' -> exact pixel size of a .tg-bento tile spanning 6 cols x 3 rows (at grid scale)."""
-    import re
-    m = re.fullmatch(r"s(\d+)r(\d+)", key)
+    """'s6r3' -> pixel size of a .tg-bento tile spanning 6 cols x 3 rows (at grid scale).
+    Rows use grid.row (case study / project pages); 's6r3@home' uses grid.rows["home"].
+    Row heights are minimums: a tile grows when its text needs more room."""
+    m = re.fullmatch(r"s(\d+)r(\d+)(?:@([\w-]+))?", key)
     if not m:
         return None
     g = cfg["grid"]
     cols, rows = int(m[1]), int(m[2])
+    if m[3] and m[3] not in g.get("rows", {}):
+        raise SystemExit(f"Unknown grid page '{m[3]}'. Known: {', '.join(g.get('rows', {}))}")
+    row = g["rows"][m[3]] if m[3] else g["row"]
     colw = (g["content_width"] - (g["columns"] - 1) * g["gap"]) / g["columns"]
     w = cols * colw + (cols - 1) * g["gap"]
-    h = rows * g["row"] + (rows - 1) * g["gap"]
+    h = rows * row + (rows - 1) * g["gap"]
     return round(w * g["scale"]), round(h * g["scale"])
 
 
@@ -126,7 +134,13 @@ def rgb(h):
 
 def load_config(path):
     with open(path) as f:
-        return json.load(f)
+        cfg = json.load(f)
+    # Section themes double as tints (deep -> dark, light -> light), so each
+    # colour lives in one place: "themes", which mirrors _tokens.scss.
+    tints = {k: {"dark": t["deep"], "light": t["light"]} for k, t in cfg.get("themes", {}).items()}
+    tints.update(cfg.get("tints", {}))
+    cfg["tints"] = tints
+    return cfg
 
 
 def cover(img, w, h, focus_y=0.0, focus_x=0.5):
@@ -497,7 +511,7 @@ def build(src, asset, out_key, cfg):
     atype = asset["type"]
     original = src
     src = apply_crop(src, asset.get("crop"))
-    frame = asset.get("frame", True)
+    frame = asset.get("frame", spec.get("frame", True))
     shadow = asset.get("shadow", spec.get("shadow", True))
     radius = st["corner_radius"] if asset.get("rounded", spec.get("rounded", True)) else 0
     focus_y = asset.get("focus_y", 0.0 if atype in ("full", "mobile") else 0.5)
@@ -677,7 +691,7 @@ def contact_sheet(paths, out_path, thumb_w=420):
 
 
 # ---------------------------------------------------------------- driver
-def process_asset(asset, out_dir, cfg, base_dir="."):
+def process_asset(asset, out_dir, cfg, base_dir=".", publish=False):
     slug = asset.get("slug", "case")
     if asset.get("layers"):
         name = asset.get("name", "composite")
@@ -699,8 +713,27 @@ def process_asset(asset, out_dir, cfg, base_dir="."):
         base = os.path.join(out_dir, f"{slug}-{name}-{out_key}")
         files = export(img, base, cfg, asset.get("formats"))
         print(f"  {name} -> {out_key} {img.width}x{img.height}: " + ", ".join(os.path.basename(f) for f in files))
+        target = publish_path(asset, out_key)
+        if target:
+            webp = f"{base}.webp"
+            dest = os.path.join(PUBLIC_DIR, target.lstrip("/"))
+            if publish and os.path.exists(webp):
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                shutil.copyfile(webp, dest)
+                print(f"     published: public{target}")
+            else:
+                print(f"     site path: public{target}")
         written += files
     return written
+
+
+def publish_path(asset, out_key):
+    """The asset's "publish" field: one site path (for a single output) or
+    {output: path}. Paths are as the site uses them, e.g. /assets/projects/pmcplanner.webp."""
+    p = asset.get("publish")
+    if isinstance(p, dict):
+        return p.get(out_key)
+    return p
 
 
 def main():
@@ -708,11 +741,11 @@ def main():
     ap.add_argument("--manifest", help="JSON manifest describing a whole case study")
     ap.add_argument("--src")
     ap.add_argument("--type", choices=ASSET_TYPES)
-    ap.add_argument("--outputs", help="comma list, e.g. thumb,hero,inline,og")
+    ap.add_argument("--outputs", help="comma list, e.g. shot,figure-wide,s6r3, or WxH")
     ap.add_argument("--slug", default="case")
     ap.add_argument("--name")
     ap.add_argument("--url", help="text for the browser URL pill")
-    ap.add_argument("--tint", help="tint name from presets.json (accent, mono, blog, twitch, about...)")
+    ap.add_argument("--tint", help="tint name: a section theme (home, profile, projects, field-notes, twitch) or mono")
     ap.add_argument("--tint-strength", type=float)
     ap.add_argument("--background", help="palette name, hex, or 'transparent'")
     ap.add_argument("--layout", choices=("center", "bleed"))
@@ -724,6 +757,8 @@ def main():
     ap.add_argument("--config", default=DEFAULT_CONFIG)
     ap.add_argument("--out", help="output folder (default: the manifest's \"out\", else ../out/<slug> next to the recipes)")
     ap.add_argument("--preview", action="store_true", help="also write _preview.png contact sheet")
+    ap.add_argument("--publish", action="store_true",
+                    help="copy each WebP that has a \"publish\" path into the repo's public/ folder")
     a = ap.parse_args()
 
     cfg = load_config(a.config)
@@ -742,15 +777,19 @@ def main():
         defaults = {k: v for k, v in m.items() if k != "assets"}
         for asset in m["assets"]:
             merged = {**defaults, **asset}
-            written += process_asset(merged, a.out, cfg, base_dir)
+            written += process_asset(merged, a.out, cfg, base_dir, a.publish)
     else:
         if not (a.src and a.type and a.outputs):
             ap.error("--src, --type and --outputs are required without --manifest")
         asset = {
             "src": a.src, "type": a.type, "outputs": a.outputs.split(","),
             "slug": a.slug, "name": a.name, "url": a.url, "tint": a.tint,
-            "frame": not a.no_frame, "shadow": not a.no_shadow, "rounded": not a.square,
         }
+        # Only override the output preset when a flag asks for it: site images
+        # ship square and shadowless because the page's CSS adds both.
+        if a.no_frame: asset["frame"] = False
+        if a.no_shadow: asset["shadow"] = False
+        if a.square: asset["rounded"] = False
         if a.tint_strength is not None: asset["tint_strength"] = a.tint_strength
         if a.background: asset["background"] = a.background
         if a.layout: asset["layout"] = a.layout

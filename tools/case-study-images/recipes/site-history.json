@@ -16,7 +16,8 @@
    "url": "the13thgeek.net",
    "outputs": [
     "figure"
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
    "src": "../sources/site-history/2016.png",
@@ -25,7 +26,8 @@
    "url": "the13thgeek.net",
    "outputs": [
     "figure"
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
    "src": "../sources/site-history/2024.jpg",
@@ -34,7 +36,8 @@
    "url": "the13thgeek.com",
    "outputs": [
     "figure"
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
    "src": "../sources/site-history/2026.png",
@@ -43,7 +46,8 @@
    "url": "beta-v2a.the13thgeek.com",
    "outputs": [
     "figure"
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
    "name": "stack",
@@ -91,7 +95,8 @@
      "y": 0.35,
      "w": 0.6
     }
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
    "name": "strip",
@@ -142,7 +147,8 @@
      "y": 0.5,
      "w": 0.235
     }
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
    "name": "pair",
@@ -175,7 +181,8 @@
      "y": 0.5,
      "w": 0.46
     }
-   ]
+   ],
+   "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   }
  ]
 }

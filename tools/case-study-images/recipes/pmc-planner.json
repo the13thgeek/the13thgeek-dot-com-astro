@@ -36,7 +36,8 @@
      "y": 0.07,
      "w": 0.35
     }
-   ]
+   ],
+   "publish": "/assets/projects/pmcplanner.webp"
   },
   {
    "name": "figure",
@@ -69,7 +70,24 @@
      "y": 0.5,
      "w": 0.232
     }
-   ]
+   ],
+   "publish": "/assets/projects/pmc-trio.webp"
+  },
+  {
+   "name": "guest-side",
+   "src": "../sources/pmc-planner/guest.png",
+   "type": "viewport",
+   "outputs": [
+    "shot-side"
+   ],
+   "publish": "/assets/projects/pmc-guest.webp",
+   "crop": [
+    0,
+    0,
+    1,
+    0.807
+   ],
+   "_site": "Story figure.shot--side; crop keeps the 520x1125 size the img tag in pmc-planner.md declares"
   },
   {
    "name": "showcase",
@@ -110,7 +128,8 @@
      "w": 0.232,
      "shadow": "soft"
     }
-   ]
+   ],
+   "_site": "Not on the site: for use elsewhere (README, socials)"
   },
   {
    "name": "zoom-search",
@@ -160,7 +179,8 @@
       }
      }
     }
-   ]
+   ],
+   "_site": "Site idea: no component shows hero/thumb zoom callouts yet (see SKILL.md, Site ideas)"
   },
   {
    "name": "bleed-phone",
@@ -180,7 +200,8 @@
      "w_h": 0.62,
      "rotate": -8
     }
-   ]
+   ],
+   "_site": "Site idea: glance tiles cannot show bleed images yet (see SKILL.md, Site ideas)"
   },
   {
    "name": "bleed-browser",
@@ -200,7 +221,8 @@
      "y": 0.24,
      "w_h": 1.6
     }
-   ]
+   ],
+   "_site": "Site idea: glance tiles cannot show bleed images yet (see SKILL.md, Site ideas)"
   },
   {
    "name": "bleed-pair",
@@ -229,7 +251,8 @@
      "y": 0.24,
      "w_h": 0.5
     }
-   ]
+   ],
+   "_site": "Site idea: glance tiles cannot show bleed images yet (see SKILL.md, Site ideas)"
   }
  ]
 }
