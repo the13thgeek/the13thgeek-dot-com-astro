@@ -192,7 +192,7 @@
     }
   },
   "grid": {
-    "_note": "the13thgeek 2.0 .tg-bento: 12 cols, 1rem gap; content width = 1400 container minus 2 x 40px gutters. Rows are minimums (tiles grow with their text). 'row' is the case study / project pages' minmax(88px, auto); use s4r3@home for Home's 96px rows",
+    "_note": "the13thgeek 2.0 .tg-bento: 12 cols, 1rem gap; content width = 1400 container minus 2 x 40px gutters. Rows are minimums (tiles grow with their text). 'row' is the case study / project pages' minmax(88px, auto); use s4r3@home for Home's 96px rows. tile_pad = a glance tile's left padding (space-3, 2.618rem), used by rightN outputs",
     "content_width": 1320,
     "columns": 12,
     "row": 88,
@@ -203,7 +203,9 @@
       "default": 120
     },
     "gap": 16,
-    "scale": 2
+    "scale": 2,
+    "tile_pad": 41.89,
+    "right_aspect": 0.62
   },
   "tile_sets": {
     "tiles": [

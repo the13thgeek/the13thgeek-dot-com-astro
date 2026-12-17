@@ -93,6 +93,21 @@ def span_size(key, cfg):
     return round(w * g["scale"]), round(h * g["scale"])
 
 
+def right_size(key, cfg):
+    """'right3' -> a bleed-right image for a glance tile spanning 3 columns: the tile width minus
+    its left padding (the image runs through the right padding to the tile edge), at grid scale.
+    Height = width x grid.right_aspect, or give it: 'right3x180' (CSS px)."""
+    m = re.fullmatch(r"right(\d+)(?:x(\d+))?", key)
+    if not m:
+        return None
+    g = cfg["grid"]
+    cols = int(m[1])
+    colw = (g["content_width"] - (g["columns"] - 1) * g["gap"]) / g["columns"]
+    w = cols * colw + (cols - 1) * g["gap"] - g["tile_pad"]
+    h = int(m[2]) if m[2] else w * g.get("right_aspect", 0.62)
+    return round(w * g["scale"]), round(h * g["scale"])
+
+
 def expand_outputs(outputs, cfg):
     out = []
     for o in outputs:
@@ -111,6 +126,9 @@ def output_spec(key, cfg):
     """Named preset, bento span ('s6r3'), or ad-hoc 'WxH' / 'Wx' (auto height)."""
     if key in cfg["outputs"]:
         return cfg["outputs"][key]
+    sz = right_size(key, cfg)
+    if sz:
+        return {"width": sz[0], "height": sz[1], "padding": 0, "layout": "fill", "rounded": False, "shadow": False}
     sz = span_size(key, cfg)
     if sz:
         return {"width": sz[0], "height": sz[1], "padding": round(min(sz) * 0.06),
