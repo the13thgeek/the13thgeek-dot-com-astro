@@ -162,6 +162,11 @@ Schedules move a lot in the last week. Power Morphicon reached out and offered m
 
 It mattered on the floor, too. One attendee told me the Planner was the only way they found out about a Lightspeed Rescue group photo op, because it wasn't listed on the official site.
 
+<figure class="shot">
+  <img src="/assets/projects/pmc-search-zoom.webp" width="1200" height="675" loading="lazy" alt="PMC Planner Panels page on a phone with “Lightspeed” typed in the search box, shown enlarged, and the matching panel, Continuing the Legacy, listed below">
+  <figcaption><b>Type it, find it.</b> A search for “Lightspeed” on the Panels page. Every panel, room and guest is real text, so one word narrows the whole schedule.</figcaption>
+</figure>
+
 <figure class="shot shot--side">
   <img src="/assets/projects/pmc-ig-story.webp" width="440" height="660" loading="lazy" alt="Instagram Story from @officialpowermorphicon: “We heavily recommend people take advantage of this awesome fan project and support it’s creator @the13thgeek”, over my post announcing PMC Planner 2026">
   <figcaption><b>The official account noticed.</b> Power Morphicon shared the Planner in an Instagram Story: “We heavily recommend people take advantage of this awesome fan project.” For a fan project, that's the best review there is.</figcaption>

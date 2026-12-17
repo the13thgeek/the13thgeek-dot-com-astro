@@ -29,6 +29,7 @@ Needs Python 3 with `pip install -r tools/case-study-images/requirements.txt`
 ## Workflow
 
 1. **Clean the captures.** Phone captures first: most visitors are on phones.
+   Use the full-resolution originals (390px @2x = 780 wide), not shrunk copies.
    Remove notices, banners and scrollbars, and stitch scrolled captures so a
    phone screen is full:
    `python scripts/stitch.py top.png scrolled.png -o sources/<slug>/page.png --trim-right 15 --remove-color d6ffdf`
@@ -113,12 +114,16 @@ Next project tile sits under a dark scrim. **Safe zone:** the image must still
 read with only the centre ~50% of its width visible. (The OG card currently
 crops from the left; see Site ideas.)
 
-### App showcase (`figure-wide`, 1200 × 675, and `showcase`, 2400 × 1350)
+### Glance figure (`figure-wide`, 1200 × 675)
+Three phones on the theme `light`, big enough to read at tile size: 30% of
+width each, centres at 17.5 / 50 / 82.5%, tops at y 7%, bottoms running off
+the edge. No tilt. Order follows the user's path: landing, task, result.
+Whole small phones (try 1) read too small in a span-6 tile.
+
+### App showcase (`showcase`, 2400 × 1350)
 Whole phones side by side, nothing cropped, no tilt: 23% of width each,
-centres at 26.5 / 50 / 73.5%, vertically centred. `figure-wide` sits on the
-theme `light` and goes in a glance figure tile. `showcase` is transparent
-(WebP, AVIF and PNG) for use outside the site. Order follows the user's path:
-landing, task, result.
+centres at 26.5 / 50 / 73.5%, vertically centred. Transparent (WebP, AVIF and
+PNG) for use outside the site.
 
 ### Story side shot (`shot-side`, 520 wide)
 One phone screen beside its caption in the story (`figure.shot--side`). Type
@@ -130,8 +135,10 @@ One detail of a screen, enlarged and laid exactly over its original
 (`zoom_from` with the element's crop box; placement is automatic). Phone large
 and bottom-cropped (56% of width on hero, 62% on thumb); callout 80% / 88%,
 outlined in the theme accent. No wedge (`style: "wedge"` exists but is off).
-One callout per image, always a real crop. Not on the site yet: `hero` is
-16:9 so it could go in a glance figure; `thumb` has no 4:3 slot.
+One callout per image, always a real crop. On the site as a story
+`figure.shot` at `figure-wide` (phone 36% at y 6%, callout 66%, so the
+results show under the search box): `pmc-search-zoom.webp`. `hero` could also
+go in a span-6 glance figure; `thumb` has no 4:3 slot.
 
 ### Bleed tiles (`tiles`, or any span such as `s6r3`)
 Bento tile images where the device leaves by the right or bottom edge.
@@ -178,8 +185,9 @@ examine later; each needs site code, so don't add them to a page unasked.
 
 - **Bleed tiles in glance.** Add a `bleed` value to the glance `image.style`
   enum and render it with the CSS above.
-- **Zoom callouts.** `hero` fits a glance figure as is; `thumb` (4:3) would
-  need a new tile style.
+- **Zoom callouts in glance.** A zoom already works as a story figure; a
+  glance tile needs span 6 to be readable, and `thumb` (4:3) would need a new
+  tile style.
 - **Website evolution.** A slider or timeline for the aligned frames, and a
   block for the strip, stack or then-vs-now pair (the13thgeek.com page).
 - **AVIF.** A picture element with an AVIF source would save bytes; the tool
