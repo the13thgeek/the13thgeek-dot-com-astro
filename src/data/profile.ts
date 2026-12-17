@@ -11,7 +11,7 @@ export interface HistoryItem {
 
 export const workTech: HistoryItem[] = [
   { org: 'YuJa Canada', role: 'Web Developer & Designer, UI & Modernization Lead (sole web developer)', place: 'Toronto, ON', years: '2025-NOW' },
-  { org: 'Online Business Systems', note: 'Now part of CGI', role: 'Software Developer, Digital Transformation & AMS', place: 'Toronto, ON', years: '2021-2024' },
+  { org: 'Online Business Systems', note: 'Now part of CGI', role: 'Jr. Software Developer, Digital Transformation & AMS', place: 'Toronto, ON', years: '2021-2024' },
   { org: 'Artis REIT', note: 'Now RFA Financial', role: 'Full-Stack Web Developer, Marketing & Creative', place: 'Winnipeg, MB', years: '2014-2021' },
   { org: 'Web Wizards, Inc', role: 'Web Developer', place: 'Winnipeg, MB', years: '2011-2013' },
   { org: 'Tsukiden Global Solutions, Inc', role: 'Design Engineer II', place: 'Manila, PH', years: '2008-2011' },
@@ -34,16 +34,18 @@ export const education: HistoryItem[] = [
 
 // Record<string, string[]>: an object whose keys are strings and whose values are lists of strings
 export const techSkills: Record<string, string[]> = {
-  'Back end & APIs': ['Node.js', 'Express', 'REST APIs', 'WebSocket (real-time)', 'MySQL', 'PHP', 'Twitch API & OAuth', 'Sanity & WordPress (CMS)'],
-  'Front end': ['React', 'Astro', 'TypeScript', 'JavaScript ES6+', 'Vite', 'SASS/SCSS', 'Figma/Adobe XD to production'],
-  'DevOps & workflows': ['GitHub Actions', 'CI/CD', 'AI-assisted development (Claude, GitHub Copilot)', 'Fly.io', 'AWS', 'Agile/Scrum'],
-  'A11y': ['WCAG 2.1 / 2.2', 'Accessibility remediation', 'Legacy UX optimization'],
+  'Frontend': ['React', 'Astro', 'TypeScript', 'JavaScript ES6+', 'Vite', 'SASS/SCSS', 'Figma/Adobe XD to production'],
+  'Backend & APIs': ['Node.js', 'Express', 'REST APIs', 'WebSocket (real-time)', 'MySQL/MariaDB', 'PHP', 'Twitch API & OAuth', 'Sanity & WordPress (CMS)'],
+  'DevOps & workflows': ['Git','GitHub Actions', 'CI/CD', 'AI-assisted development (Claude, GitHub Copilot)', 'Fly.io', 'AWS', 'Agile/Scrum'],
+  'Accessibility & UX': ['WCAG 2.1/2.2 AA auditing & remediation', 'Screen-reader testing', 'Information architecture', 'Legacy UX modernization'],
   'Game & community systems': ['Gamification (EXP, gacha, achievements)', 'Live-event design & balancing', 'Chatbot automation (Firebot)'],
 };
 
 export const peopleSkills = [
-  'Cross-team coordination', 'Marketing & legal sign-off', 'Sprint planning & triage', 'Process improvement',
-  'End-to-end ownership', 'Community building', 'Event design & hosting', 'Data-driven iteration', 'Mentoring', 'Empathy', 'Attention to detail', 'Problem-solving', 'Customer service',
+  'Cross-team coordination', 'Stakeholder communication', 'Intake & prioritization', 'Sprint planning & triage',
+  'Proposal writing & content governance', 'Dependency mapping', 'Process improvement', 'End-to-end ownership',
+  'Technical mentorship', 'Community building', 'Event design & hosting', 'Data-driven iteration',
+  'Empathy', 'Customer service',
 ];
 
 export const akaTags = ['web dev', 'streamer', 'part-time game master', 'storyteller', 'movie & sitcom buff', 'plot-twist chaser', 'avgeek', 'traveller', 'cosplayer'];
