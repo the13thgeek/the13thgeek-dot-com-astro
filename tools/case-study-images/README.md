@@ -9,8 +9,14 @@ pip install -r requirements.txt
 python scripts/process.py --manifest recipes/pmc-planner.json --preview
 ```
 
-Output lands in `out/<slug>/` (gitignored). Copy approved images into
-`public/assets/projects/<slug>/`.
+Output lands in `out/<slug>/` (gitignored). Each recipe asset that the site
+uses has a `publish` path (the flat `public/assets/projects/` folder, under the
+name the page already uses). Once the preview is approved, `--publish` copies
+those WebP files into `public/`:
+
+```sh
+python scripts/process.py --manifest recipes/pmc-planner.json --publish
+```
 
 How to use it, the house rules and every recipe: `.claude/skills/case-study-images/SKILL.md`.
 Visual reference: https://claude.ai/artifact/PSkQ1xhPPdyJXyj39KCNmX

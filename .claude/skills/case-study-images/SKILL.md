@@ -1,6 +1,6 @@
 ---
 name: case-study-images
-description: Style the13thgeek.com v2 case-study imagery (project key art, case-study figures, zoom callouts, bento bleed tiles, website-evolution sets) from screenshots Aldreich supplies, using the recipes and presets in tools/case-study-images.
+description: Style the13thgeek.com v2 case-study imagery (project key art, case-study figures, story screenshots, zoom callouts, bento bleed tiles, website-evolution sets) from screenshots Aldreich supplies, using the recipes and presets in tools/case-study-images.
 ---
 
 # Case-study images for the13thgeek.com v2
@@ -13,18 +13,18 @@ Everything lives in `tools/case-study-images/`:
 
 | Path | What it is |
 | --- | --- |
-| `scripts/process.py` | Renders a recipe: crops, frames, tints, composites, exports WebP + AVIF |
+| `scripts/process.py` | Renders a recipe: crops, frames, tints, composites, exports WebP (AVIF/PNG on request) |
 | `scripts/stitch.py` | Cleans captures first: stitches scrolled captures, removes notices by colour, trims scrollbars |
 | `config/presets.json` | The look in numbers: palette, section themes, grid, shadows, output sizes. Change style here, not in code |
 | `recipes/<slug>.json` | One manifest per project. The source of truth for every image of that project |
 | `sources/<slug>/` | Cleaned captures the recipes read |
-| `out/` | Render output (gitignored). Copy approved files into `public/` |
+| `out/` | Render output (gitignored). `--publish` copies approved files into `public/` |
 
 Visual reference, signed off by Aldreich: the recipe board
 https://claude.ai/artifact/PSkQ1xhPPdyJXyj39KCNmX
 
 Needs Python 3 with `pip install -r tools/case-study-images/requirements.txt`
-(Pillow 11.2+ for AVIF, numpy for stitching).
+(Pillow 11.2+ if a recipe asks for AVIF, numpy for stitching).
 
 ## Workflow
 
@@ -35,29 +35,61 @@ Needs Python 3 with `pip install -r tools/case-study-images/requirements.txt`
 2. **Write or extend the recipe** in `recipes/<slug>.json`, copying the
    closest existing recipe (`pmc-planner.json` for apps, `site-history.json`
    for website evolution). Set `theme` to the project's section.
-3. **Render with a preview:**
+3. **Give each image the site uses a `publish` path**: the path the page
+   already uses (frontmatter `image:`, a glance `image.src`, or an img tag in
+   the Markdown story). One string for a single output, or `{output: path}`.
+   Images without one stay in `out/`.
+4. **Render with a preview:**
    `python scripts/process.py --manifest recipes/<slug>.json --preview`
-4. **Look at `out/<slug>/_preview.png`** (and any image you're unsure of)
+5. **Look at `out/<slug>/_preview.png`** (and any image you're unsure of)
    before showing anything. Check for cut-off devices, covered content and
-   empty space at the sides.
-5. **Hand over.** Approved images go to `public/assets/projects/<slug>/`
-   (the featured image to `/assets/projects/<slug>.webp`, as frontmatter
-   expects). Everything in `public/` deploys; nothing in `tools/` does.
+   empty space at the sides, and that key art passes the safe zone below.
+6. **Hand over.** Once Aldreich approves:
+   `python scripts/process.py --manifest recipes/<slug>.json --publish`
+   copies each published WebP into `public/`. Everything in `public/`
+   deploys; nothing in `tools/` does.
+
+## Where images live on the site
+
+`public/assets/projects/` is **flat**: no per-project folders. Files keep the
+names the content already uses, which are not always the slug: the featured
+image is whatever frontmatter `image:` says (`pmcplanner.webp`,
+`themainframe.webp`, `anniversary-events.webp`). New images get a short
+`<project>-<what>.webp` name (`pmc-trio.webp`, `mainframe-dashboard.webp`).
+The tool's own output names (`<slug>-<name>-<output>.webp`) never go into
+`public/` as they are; `publish` renames them.
+
+The site serves **WebP only**: plain img tags and CSS `background-image`, no
+picture element. Don't publish AVIF or PNG.
+
+| Where | Size on the page (1400px desktop) | Output |
+| --- | --- | --- |
+| Frontmatter `image:` (key art) | cover-cropped, up to ~900px wide | `project` 1600 × 900 |
+| Glance tile `image.style: figure` (`.cs-figure`) | span 6: ~569px wide | `figure-wide` 1200 × 675 |
+| Glance tile `image.style: card` (`.cs-pcard`) | span 3: ~234px wide | `card` 520 wide |
+| Story `figure.shot` | ~791px wide, CSS rounds 8px | `shot` 1200 wide |
+| Story `figure.shot--side` | fixed 260px column on a deep panel | `shot-side` 520 wide |
+
+`.cs-figure` hard-codes `width="1200" height="675"` on its img, so a glance
+figure must be 16:9. Story img tags carry their own width and height: keep
+them equal to the published file's size.
 
 ## House rules
 
 - **The theme sets the colour.** Backgrounds, outlines and tints come from the
   theme's `accent`, `deep` and `light`. No other hues. The repo's
   `src/styles/ds/_tokens.scss` is the source of truth for token values; if it
-  changes, update `presets.json` to match.
+  changes, update `themes` in `presets.json` to match (tints read from there,
+  so there is one place to edit).
 - **The site's CSS owns the corners.** Figures and tile images ship
   square-cornered with no outer shadow: `.cs-figure` adds radius-md and its
-  shadow, `.tg-tile` clips at radius-lg. Only composites have shadows inside them.
+  shadow, `.shot` rounds 8px, `.tg-tile` clips at radius-lg. Only composites
+  have shadows inside them.
 - **Shadows follow the ground** (automatic): card shadow on accent, deep or
   transparent grounds; soft polaroid shadow on light grounds.
 - **Plain, consistent devices.** Browser frames have neutral #ddd dots. Phones
   always use the dark bezel with its lighter rim, plus a status strip so the
-  camera never covers content.
+  camera never covers content. Story side shots are the plain screen, no frame.
 - **Focus outlines stay** in captures: they show the work is accessible.
 - **No baked-in words.** Years, labels and captions stay as HTML next to the
   image. Images carry only the UI. Alt text is written in the page, not here.
@@ -69,48 +101,68 @@ Needs Python 3 with `pip install -r tools/case-study-images/requirements.txt`
 Values below are the defaults in `recipes/pmc-planner.json`; adjust per
 project only when the result needs it.
 
-### Featured key art (`project`, 1200 × 675)
+### Featured key art (`project`, 1600 × 900)
 The project's cover: frontmatter `image:`. Three phones on the theme
 `accent`: centre 35% of width at y 7%, sides 30% at y 15%, tilted ±6°.
 Bottom runs off the edge. Desktop-first projects: a browser window in the
 centre instead.
 
+The site always cover-crops it: the Home side cards show about a square from
+the centre, the project hero tile about the middle 73%, and the bottom of the
+Next project tile sits under a dark scrim. **Safe zone:** the image must still
+read with only the centre ~50% of its width visible. (The OG card currently
+crops from the left; see Site ideas.)
+
 ### App showcase (`figure-wide`, 1200 × 675, and `showcase`, 2400 × 1350)
 Whole phones side by side, nothing cropped, no tilt: 23% of width each,
 centres at 26.5 / 50 / 73.5%, vertically centred. `figure-wide` sits on the
-theme `light`; `showcase` is transparent (WebP, AVIF and PNG) for use outside
-the site. Order follows the user's path: landing, task, result.
+theme `light` and goes in a glance figure tile. `showcase` is transparent
+(WebP, AVIF and PNG) for use outside the site. Order follows the user's path:
+landing, task, result.
+
+### Story side shot (`shot-side`, 520 wide)
+One phone screen beside its caption in the story (`figure.shot--side`). Type
+`viewport` with no frame, cropped from the bottom to the height the img tag
+declares (`guest-side` in `pmc-planner.json`).
 
 ### Zoom callout (`hero` 1600 × 900, `thumb` 800 × 600)
 One detail of a screen, enlarged and laid exactly over its original
 (`zoom_from` with the element's crop box; placement is automatic). Phone large
 and bottom-cropped (56% of width on hero, 62% on thumb); callout 80% / 88%,
 outlined in the theme accent. No wedge (`style: "wedge"` exists but is off).
-One callout per image, always a real crop.
+One callout per image, always a real crop. Not on the site yet: `hero` is
+16:9 so it could go in a glance figure; `thumb` has no 4:3 slot.
 
 ### Bleed tiles (`tiles`, or any span such as `s6r3`)
 Bento tile images where the device leaves by the right or bottom edge.
-Transparent; exported at the span's exact size at 2× from the grid in
-`presets.json`. Sized from tile height (`w_h`) and placed from the right edge
-(`x: 1`, `dx`, `min_x`) so one setting works for every span. Variants: phone
-(tilted −8°), browser, pair. In the page: `position: absolute; right: 0;
-bottom: 0; width: 100%; height: 100%; object-fit: cover` and `alt=""`. No
-floating crop cards.
+Transparent; exported at the span's size at 2× from the grid in
+`presets.json`. Rows are 88px (case study and project pages); add `@home` for
+Home's 96px rows (`s4r3@home`). Rows are minimums: a tile grows when its text
+needs room, so the page crops the image. Sized from tile height (`w_h`) and
+placed from the right edge (`x: 1`, `dx`, `min_x`) so one setting works for
+every span. Variants: phone (tilted −8°), browser, pair. In the page:
+`position: absolute; right: 0; bottom: 0; width: 100%; height: 100%;
+object-fit: cover; object-position: right bottom` and `alt=""`, so extra
+height crops the top-left empty space, never the device. No floating crop
+cards. Not on the site yet (see Site ideas).
 
 ### Website evolution (`recipes/site-history.json`)
 Each version cropped to its first screen at 16:10 in an identical browser
 frame, with the URL of its era. Outputs: aligned frames (`figure`) for a
 slider or timeline, a stack (oldest at the back), a four-up strip, and a
 then-vs-now pair. Years go in HTML captions. Small old captures: shrink the
-frame, never upscale past ~1.25×.
+frame, never upscale past ~1.25×. Not on the site yet (see Site ideas); a
+single 16:10 frame can go in a story `figure.shot` today.
 
 ## Recipe fields (quick reference)
 
 Asset: `src`, `type` (`full` | `viewport` | `mobile` | `logo` | `detail`),
-`name`, `outputs` (preset names, `s<cols>r<rows>`, `WxH`, or `tiles`),
-`crop` `[x, y, w, h]` (pixels, or fractions ≤ 1), `url`, `tint` (theme name),
-`background` (`accent` | `deep` | `light` | `background` | hex | `transparent`),
-`layout` (`center` | `bleed` | `fill`), `focus_y`, `formats`.
+`name`, `outputs` (preset names, `s<cols>r<rows>[@home]`, `WxH`, or `tiles`),
+`crop` `[x, y, w, h]` (pixels, or fractions ≤ 1), `url`, `tint` (theme name
+or `mono`), `background` (`accent` | `deep` | `light` | `background` | hex |
+`transparent`), `layout` (`center` | `bleed` | `fill`), `frame`, `focus_y`,
+`formats`, `publish` (site path, or `{output: path}`). Keys starting with `_`
+are notes and are ignored.
 
 Composite: `layers` instead of `src`. Each layer takes the asset fields plus
 `x`, `y` (fractions of the canvas), `anchor` (`tl` `t` `tr` `l` `c` `r` `bl`
@@ -118,6 +170,25 @@ Composite: `layers` instead of `src`. Each layer takes the asset fields plus
 `dy` (multiples of the layer's own size), `min_x`, `rotate`, `border`,
 `shadow` (`card` | `soft` | `figure` | false; default automatic),
 `zoom_from` `{layer, rect}`, and `at` `{output: {…overrides}}` per output size.
+
+## Site ideas (recipes the site can't show yet)
+
+These recipes work, but no page has a place for them. They are for Aldreich to
+examine later; each needs site code, so don't add them to a page unasked.
+
+- **Bleed tiles in glance.** Add a `bleed` value to the glance `image.style`
+  enum and render it with the CSS above.
+- **Zoom callouts.** `hero` fits a glance figure as is; `thumb` (4:3) would
+  need a new tile style.
+- **Website evolution.** A slider or timeline for the aligned frames, and a
+  block for the strip, stack or then-vs-now pair (the13thgeek.com page).
+- **AVIF.** A picture element with an AVIF source would save bytes; the tool
+  can export it per recipe (`formats`).
+- **OG card crop.** `og/[...card].jpg.ts` crops key art 430 × 550 from the
+  left, which cuts the centre phone in half on three-phone art. `centre` would
+  match the safe zone.
+- **Glance figure size.** `.cs-figure` could take width and height from the
+  data instead of a fixed 1200 × 675.
 
 ## Not covered yet
 

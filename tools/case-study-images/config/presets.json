@@ -23,30 +23,11 @@
     "phone_rim": "#4a4a4a"
   },
   "tints": {
-    "home": {
-      "dark": "#332200",
-      "light": "#fff2b8"
-    },
-    "profile": {
-      "dark": "#660b10",
-      "light": "#ffccd1"
-    },
-    "projects": {
-      "dark": "#082766",
-      "light": "#d6e5ff"
-    },
-    "field-notes": {
-      "dark": "#1b5e20",
-      "light": "#d4f4e0"
-    },
-    "twitch": {
-      "dark": "#1e0f3a",
-      "light": "#e6dbff"
-    },
     "mono": {
       "dark": "#212121",
       "light": "#f4f4f4"
-    }
+    },
+    "_note": "Section tints come from themes (deep -> dark, light -> light); add only extra tints here"
   },
   "outputs": {
     "thumb": {
@@ -74,25 +55,25 @@
       "layout": "center",
       "rounded": false,
       "shadow": false,
-      "_note": "LayoutCaseStudy .cs-figure img: CSS adds radius-md + shadow"
+      "_note": "LayoutCaseStudy .cs-figure img: CSS adds radius-md + shadow. The img tag is hard-coded to 1200x675, so prefer figure-wide there"
     },
     "card": {
-      "width": 800,
+      "width": 520,
       "height": null,
       "padding": 0,
       "layout": "center",
       "rounded": false,
       "shadow": false,
-      "_note": ".cs-pcard: CSS adds 10px radius, shadow, -3deg tilt"
+      "_note": ".cs-pcard in a span-3 glance tile is ~234px wide; CSS adds 10px radius, card shadow, -3deg tilt"
     },
     "project": {
-      "width": 1200,
-      "height": 675,
+      "width": 1600,
+      "height": 900,
       "padding": 0,
       "layout": "fill",
       "rounded": false,
       "shadow": false,
-      "_note": "frontmatter image: /assets/projects/<slug>.webp"
+      "_note": "frontmatter image: (see the recipe's publish path). Shown cover-cropped: Home lead ~763px wide, Projects list ~770px, project hero ~896px, Home side cards ~square from the centre, OG card 430x550 from the left"
     },
     "figure-wide": {
       "width": 1200,
@@ -102,6 +83,25 @@
       "rounded": false,
       "shadow": false,
       "_note": "cs-figure img at its 1200x675 attrs; CSS rounds and shadows it"
+    },
+    "shot": {
+      "width": 1200,
+      "height": null,
+      "padding": 0,
+      "layout": "center",
+      "rounded": false,
+      "shadow": false,
+      "_note": "story figure.shot: full width of the s-8 story tile (~791px). CSS rounds 8px; set width/height on the img to the file's size"
+    },
+    "shot-side": {
+      "width": 520,
+      "height": null,
+      "padding": 0,
+      "layout": "center",
+      "rounded": false,
+      "shadow": false,
+      "frame": false,
+      "_note": "story figure.shot--side: fixed 260px column on a deep panel, so 520 = 2x. Plain screen, no device frame"
     },
     "showcase": {
       "width": 2400,
@@ -158,11 +158,11 @@
   },
   "export": {
     "formats": [
-      "webp",
-      "avif"
+      "webp"
     ],
     "webp_quality": 82,
-    "avif_quality": 60
+    "avif_quality": 60,
+    "_note": "The site serves WebP only (plain img and CSS background-image). Add avif/png per asset in a recipe's formats, e.g. for showcase"
   },
   "themes": {
     "home": {
@@ -192,10 +192,16 @@
     }
   },
   "grid": {
-    "_note": "the13thgeek 2.0 .tg-bento: 12 cols, 120px rows, 1rem gap; content width assumes 1400 container minus 40px gutters",
+    "_note": "the13thgeek 2.0 .tg-bento: 12 cols, 1rem gap; content width = 1400 container minus 2 x 40px gutters. Rows are minimums (tiles grow with their text). 'row' is the case study / project pages' minmax(88px, auto); use s4r3@home for Home's 96px rows",
     "content_width": 1320,
     "columns": 12,
-    "row": 120,
+    "row": 88,
+    "rows": {
+      "case-study": 88,
+      "project": 88,
+      "home": 96,
+      "default": 120
+    },
     "gap": 16,
     "scale": 2
   },
