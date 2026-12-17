@@ -153,6 +153,25 @@ object-fit: cover; object-position: right bottom` and `alt=""`, so extra
 height crops the top-left empty space, never the device. No floating crop
 cards. Not on the site yet (see Site ideas).
 
+Use this corner bleed only where the text can sit clear of the device (text
+at the top, device low and right). When a tile has text below the image, use
+the right-edge bleed instead: a bottom cut-off above text looks like a
+mistake.
+
+### Right-edge bleed (`right<cols>`, e.g. `right3`)
+For a glance tile with text below or beside the image. The device or card
+runs off the right edge only and is whole at the top and bottom, so nothing
+under it is covered. The image is as wide as the tile minus its left padding
+(`grid.tile_pad`, space-3) at 2×. Height is width × `grid.right_aspect`
+(0.62), or set it in CSS px: `right3x180`. Transparent, square-cornered, with
+the automatic card shadow. Place the layer from the left (`anchor: "l"`,
+`x: 0`) with `w` over 1 so it runs past the right edge, for example
+`w: 1.12, rotate: -3` for a card. In the page: `display: block; width:
+calc(100% + var(--space-3)); margin-right: calc(-1 * var(--space-3));
+height: auto`, so it fills through the right padding to the tile edge. The
+tile's own `overflow: hidden` and radius-lg do the clipping. Not on the site
+yet (see Site ideas).
+
 ### Website evolution (`recipes/site-history.json`)
 Each version cropped to its first screen at 16:10 in an identical browser
 frame, with the URL of its era. Outputs: aligned frames (`figure`) for a
@@ -164,7 +183,8 @@ single 16:10 frame can go in a story `figure.shot` today.
 ## Recipe fields (quick reference)
 
 Asset: `src`, `type` (`full` | `viewport` | `mobile` | `logo` | `detail`),
-`name`, `outputs` (preset names, `s<cols>r<rows>[@home]`, `WxH`, or `tiles`),
+`name`, `outputs` (preset names, `s<cols>r<rows>[@home]`, `right<cols>[x<h>]`,
+`WxH`, or `tiles`),
 `crop` `[x, y, w, h]` (pixels, or fractions ≤ 1), `url`, `tint` (theme name
 or `mono`), `background` (`accent` | `deep` | `light` | `background` | hex |
 `transparent`), `layout` (`center` | `bleed` | `fill`), `frame`, `focus_y`,
@@ -183,8 +203,13 @@ Composite: `layers` instead of `src`. Each layer takes the asset fields plus
 These recipes work, but no page has a place for them. They are for Aldreich to
 examine later; each needs site code, so don't add them to a page unasked.
 
-- **Bleed tiles in glance.** Add a `bleed` value to the glance `image.style`
-  enum and render it with the CSS above.
+- **Bleed tiles in glance.** Add `bleed-right` and `bleed-corner` values to
+  the glance `image.style` enum (`content.config.ts`) and render them in
+  `LayoutCaseStudy.astro` with the CSS above. For a corner bleed, the tile's
+  text needs `position: relative; z-index: 1` above the image, and the tile
+  shouldn't use `cs-f--end`. First candidate: theMainframe's "Check in, show up
+  on stream" player card (right-edge bleed, text below), when that case study
+  comes up.
 - **Zoom callouts in glance.** A zoom already works as a story figure; a
   glance tile needs span 6 to be readable, and `thumb` (4:3) would need a new
   tile style.
