@@ -22,8 +22,6 @@ I gave them breakfast and sent them on their way to their parents as I won't be 
 
 [Marvel Studios' Black Widow | Official Trailer](https://www.youtube.com/watch?v=ybji16u608U)
 
-Black Widow
-
 I haven't been to the movies since **The Rise of Skywalker** back in 2019 and before the pandemic hit. Recently, my city's case counts have been steadily declining and the restrictions have been lifted. Our local movie theatres have resumed operating and are now admitting fully-vaccinated people.
 
 I don't know why my social media feed was littered with negative reactions about the movie, but I actually enjoyed it! At first I thought it was an origin story, but turns out it's like a "side quest" for Natasha that takes place between Civil War and Infinity War.
