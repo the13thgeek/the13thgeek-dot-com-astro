@@ -39,6 +39,7 @@ const glanceTile = z.object({
   variant: z.enum(['white', 'light', 'chrome', 'deep', 'accent', 'violet']).default('white'),
   span: z.number().int().min(3).max(12).default(3),   // columns out of 12
   rows: z.number().int().min(1).max(8).default(4),    // 88px rows
+  tabletSpan: z.union([z.literal(6), z.literal(12)]).optional(), // width under 992px; leave out to use the default
   kicker: z.string().optional(),                       // small uppercase label
   big: z.string().optional(),                          // big number, e.g. "3,653"
   icon: z.string().optional(),                         // sprite id from public/assets/global/icons.svg
