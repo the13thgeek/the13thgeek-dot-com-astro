@@ -1,0 +1,35 @@
+{
+  "title": "A steal-back in a round’s final minute",
+  "date": "Jul 21, 2026",
+  "note": "Real chat, sped up. Viewer names are made up.",
+  "users": {
+    "captainkumquat": {"color": "#f2c14e"},
+    "foxglove_jr": {"color": "#f2c14e"},
+    "neonsardine": {"color": "#2ec4c9"},
+    "pixelmochi": {"color": "#2ec4c9"},
+    "stardustvault": {"color": "#2ec4c9"},
+    "the13throBOT": {"color": "#ff7eb6", "bot": true}
+  },
+  "lines": [
+    [0, "foxglove_jr", "!steal @neonsardine"],
+    [1, "the13throBOT", "💎 @foxglove_jr makes the swap mid-gallery. @neonsardine is off the grid. The clock resets — and starts again for @foxglove_jr."],
+    [1, "neonsardine", "nice"],
+    [4, "neonsardine", "!pass @stardustvault"],
+    [5, "the13throBOT", "❌ Inventory check: @neonsardine has nothing. Attempted pass cancelled."],
+    [13, "stardustvault", "!steal foxglove_jr"],
+    [14, "the13throBOT", "💎 A perfectly timed handshake. @foxglove_jr gains trust. @stardustvault gains the Black Diamond."],
+    [14, "foxglove_jr", "!pass @captainkumquat"],
+    [15, "the13throBOT", "❌ OHHH—bold attempt from @foxglove_jr! Unfortunately... that's not how possession works!"],
+    [26, "stardustvault", "!pass pixelmochi"],
+    [27, "the13throBOT", "💎 Smooth transfer! @stardustvault to @pixelmochi. Sigma Collective stays in control."],
+    [48, "foxglove_jr", "😱😱😱"],
+    [50, "stardustvault", "pixelmochi get that final pass in!!"],
+    [59, "captainkumquat", "daymmmm sigma is catching up"],
+    [60, "pixelmochi", "!pass @neonsardine"],
+    [61, "the13throBOT", "💎 OHHH! Textbook relay! @pixelmochi hands off to @neonsardine and keeps Sigma Collective's operation rolling!"],
+    [68, "the13throBOT", "💎 Asset recovery is in progress. Who has the Black Diamond?"],
+    [75, "the13throBOT", "💎 The round is over. @neonsardine kept their grip to the end. Sigma Collective walks away with the bonus. +5 points."],
+    [76, "neonsardine", "!pass @stardustvault"],
+    [96, "stardustvault", "the timing with the results music too"]
+  ]
+}

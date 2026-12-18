@@ -1,0 +1,18 @@
+{
+  "title": "A Smokescreen, and the review that followed",
+  "date": "Jun 21, 2026",
+  "note": "Real chat, sped up. Viewer names are made up.",
+  "users": {
+    "lowtidelullaby": {"color": "#f2c14e"},
+    "pixelmochi": {"color": "#2ec4c9"},
+    "the13throBOT": {"color": "#ff7eb6", "bot": true}
+  },
+  "lines": [
+    [0, "the13throBOT", "🏴‍☠️ @pixelmochi just acquired contraband. The intel is in their DMs — don't keep it waiting."],
+    [20, "lowtidelullaby", "!steal pixelmochi"],
+    [21, "the13throBOT", "💨❌ @lowtidelullaby walks right into it. @pixelmochi's smokescreen triggers instantly. No diamond, no trace, no chance."],
+    [32, "lowtidelullaby", "Farted in my face"],
+    [82, "pixelmochi", "I don't smoke"],
+    [99, "pixelmochi", "I just fart"]
+  ]
+}
