@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Events"]
 tags: ["ai-kon", "convention", "cosplay", "kamen-rider", "super-sentai"]
 featuredImage: "/assets/field-notes/67089996_10156032378471058_8957204388011573248_n.webp"
+featuredImageAlt: "Me in my Kyoryu Red suit flashing peace signs in a sunny backyard"
 wpId: 225
 wpSlug: "ai-kon-winnipeg-2019"
 ---
@@ -21,10 +22,10 @@ Suprisingly, Ai-Kon had a Power Rangers panel so it was a must for me to attend 
 
 I'm equally surprised later in the evening when I changed out of my Ranger costume into Geiz, as Kamen Rider is obviously more niche, meaning an even smaller fanbase... but at least a dozen people recognized me! They were amazed at how accurate my cosplay was, but little did they knew that I actually bought Geiz's full gear from the official [Premium Bandai Shop](https://p-bandai.jp/) in Japan. They sell the actors' actual civilian clothes there as a clothing line! Couldn't get any more accurate than that! :D
 
-*   ![](/assets/field-notes/67089996_10156032378471058_8957204388011573248_n.webp)
-*   ![](/assets/field-notes/img_20190726_235439_555.webp)
-*   ![](/assets/field-notes/20190726_201611.webp)
-*   ![](/assets/field-notes/20190726_202051.webp)
+*   ![Me in my Kyoryu Red suit flashing peace signs in a sunny backyard](/assets/field-notes/67089996_10156032378471058_8957204388011573248_n.webp)
+*   ![Me in the Kyoryu Red suit with the helmet under my arm in the Power Rangers panel room](/assets/field-notes/img_20190726_235439_555.webp)
+*   ![Selfie as Geiz in the black and red civilian outfit, holding up a Ridewatch](/assets/field-notes/20190726_201611.webp)
+*   ![Me as Geiz posing with a Kiriya Kujo (Ex-Aid) cosplayer](/assets/field-notes/20190726_202051.webp)
 
 ## Day Two - Sunday
 
@@ -40,15 +41,15 @@ My ranger mashup costume for this day turned out to be a success! It looked way 
 
 Overall Ai-Kon was a success! I wish I could go on all three days next year. I really should be managing my scheduling more effectively.
 
-*   ![](/assets/field-notes/20190728_121021.webp)
-*   ![](/assets/field-notes/20190728_121036.webp)
-*   ![](/assets/field-notes/20190728_131804.webp)
-*   ![](/assets/field-notes/20190728_141425.webp)
-*   ![](/assets/field-notes/20190728_144235.webp)
-*   ![](/assets/field-notes/67661557_10156038266426058_1892659548951412736_n.webp)
-*   ![](/assets/field-notes/67692000_2554392204582023_690553019468611584_o.webp)
-*   ![](/assets/field-notes/67703777_10215070447459737_846218057503211520_n.webp)
-*   ![](/assets/field-notes/67764158_10156039196351058_5399479073162395648_n.webp)
+*   ![Me as the Red Ranger and a friend as the Green Ranger in a close-up pose](/assets/field-notes/20190728_121021.webp)
+*   ![The Green Ranger and me as the Red Ranger in battle stances on the convention floor](/assets/field-notes/20190728_121036.webp)
+*   ![Me as the Armoured Red Ranger with the helmet off, holding it and the Zeo Staff](/assets/field-notes/20190728_131804.webp)
+*   ![Me as the Red Ranger crossing staffs with a Saiyaman cosplayer](/assets/field-notes/20190728_141425.webp)
+*   ![Me as the Red Ranger pretending to drink a can of Red Bull through the helmet](/assets/field-notes/20190728_144235.webp)
+*   ![The Green Ranger and me as the Red Ranger posing beside a giant white robot](/assets/field-notes/67661557_10156038266426058_1892659548951412736_n.webp)
+*   ![The Green and Red Rangers in battle stances at Ai-Kon, with the Ai-Kon logo in the corner](/assets/field-notes/67692000_2554392204582023_690553019468611584_o.webp)
+*   ![The Red Ranger and Green Ranger posing](/assets/field-notes/67703777_10215070447459737_846218057503211520_n.webp)
+*   ![Close-up of me as the Armoured Red Ranger striking a pose with the Zeo Staff](/assets/field-notes/67764158_10156039196351058_5399479073162395648_n.webp)
 
 ## Cosplay Information
 

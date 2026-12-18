@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["Cool Stuff", "happy-holidays"]
 featuredImage: "/assets/field-notes/20191225_142844-1.webp"
+featuredImageAlt: "My desk corner lit with blue LED light, with a lamp, speakers, a Voltes V box and a small figure"
 wpId: 713
 wpSlug: "happy-holidays"
 ---
@@ -23,7 +24,7 @@ The LED strip is driving me nuts as the power supply is emitting a low-but-distu
 
 I've been enjoying the downtime now. Finally found the time to clean up my room, dust off the action figure shelves and organize the cables. It felt so satisfying now that I've gotten rid of a bunch of forgotten stuff sitting around taking space, I've managed to find this little piece after almost a year:
 
-![](/assets/field-notes/20191225_102014.webp)
+![A tiny metal wheel piece from my Chogokin Voltes V, found on the floor](/assets/field-notes/20191225_102014.webp)
 
 It's a tiny piece of wheels that belonged to my Chogokin Voltes V figure - a rare and expensive find from my Japan trip back in 2016. I had the entire mecha displayed on my nightstand for a while, but a pair of the wheels fell off and went missing. I did not notice it was missing until I decided to switch up displays and pack up the figure. I was disheartened when I saw that one of the vehicles on the mecha had missing wheels and initial search efforts were fruitless. With a heavy heart, I accepted the loss and packed the whole thing back in its box... back in 2017!
 

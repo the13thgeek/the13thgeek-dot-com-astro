@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Cool Stuff"]
 tags: ["tamagotchi"]
 featuredImage: "/assets/field-notes/tmgc-0905-01.webp"
+featuredImageAlt: "Two Tamagotchi Meets devices side by side, a white one and a sparkly blue Fantasy one"
 wpId: 372
 wpSlug: "tamagotchi-breeding-experiment"
 ---
@@ -15,26 +16,26 @@ I've been running this ~~latest version~~ (link no longer available) of the Tama
 
 On my Blue Fantasy version I managed to breed a rare "Clock" Tamagotchi, one of the coolest characters ever raised. The clock genes are distributed throughout Tamagotchi kiosks in Japan, so it's pretty much a region-exclusive, but thanks to the app - almost anyone can look for a character that they like and mix with them.
 
-![](/assets/field-notes/tmgc-0905-01.webp)
+![Two Tamagotchi Meets devices side by side, a white one and a sparkly blue Fantasy one](/assets/field-notes/tmgc-0905-01.webp)
 
 Curiosity got the better of me; so got this idea of mixing these two creatures and see what the offspring's going to look like!
 
 Just like the earlier Tamagotchi versions, these ones are equipped with an infrared (IR) transmitter which is used to communicate between devices, and unsurprisingly, **propose** is one of the options that can be selected during the connection phase.
 
-![](/assets/field-notes/tmgc-0905-02.webp "Connection in progress...")
+![The two Tamagotchi devices facing each other mid-connection, screens showing the link](/assets/field-notes/tmgc-0905-02.webp "Connection in progress...")
 
 After the connection has been completed, I was shown a wedding scene. Wow, cutting to the chase I see!
 
-*   ![](/assets/field-notes/tmgc-0905-03.webp "Wedding bells")
-*   ![](/assets/field-notes/tmgc-0905-04.webp "Sealed with a kiss")
+*   ![Tamagotchi wedding scene in front of a chapel on the blue Fantasy device](/assets/field-notes/tmgc-0905-03.webp "Wedding bells")
+*   ![The two Tamagotchi characters kissing on the Fantasy device's screen](/assets/field-notes/tmgc-0905-04.webp "Sealed with a kiss")
 
 Not too long after, they separated ways and each were given their respective eggs.
 
-![](/assets/field-notes/tmgc-0905-05.webp "I can only run one Tamagotchi device at a time, so the Blue Fantasy goes back into its box for now...")
+![Both Tamagotchi devices showing each character back home after the wedding](/assets/field-notes/tmgc-0905-05.webp "I can only run one Tamagotchi device at a time, so the Blue Fantasy goes back into its box for now...")
 
 The egg hatches into what looks like a red baby blob.
 
-![](/assets/field-notes/tmgc-0905-06.webp "It's a boy!")
+![A red baby Tamagotchi hatched on the white device](/assets/field-notes/tmgc-0905-06.webp "It's a boy!")
 
 It's going to take about 2 human days for it to become a full-grown adult, so until then, we'll see how strong (or weak) those clock genes are!
 

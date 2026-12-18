@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Cool Stuff", "Journal"]
 tags: ["food", "friends"]
 featuredImage: "/assets/field-notes/japanese-diy-candy-kracie-poppin-cookin-doughnut-kit.webp"
+featuredImageAlt: "Box of the Kracie Popin' Cookin' doughnut candy kit, showing decorated mini doughnuts"
 wpId: 812
 wpSlug: "expectation-vs-reality"
 ---
@@ -15,7 +16,7 @@ Today I had a friend over and we bought of one those cute Japanese DIY snack kit
 
 It was pretty straightforward and despite my limited Japanese I was able to read and follow the instructions at the back. It was a fun experience, but the caveat that I completely overlooked until it was time to decorate the tiny little donuts - they were not as easy as they look!
 
-![](/assets/field-notes/20210723_1057118589209922463229909.webp "Expectation vs Reality")
+![The doughnut kit box next to my four finished mini doughnuts, which look far messier than the box art](/assets/field-notes/20210723_1057118589209922463229909.webp "Expectation vs Reality")
 
 So there you have it - expectation vs reality, lol!
 

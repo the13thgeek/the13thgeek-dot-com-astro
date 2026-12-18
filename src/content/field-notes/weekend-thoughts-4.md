@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["kamen-rider", "nycc", "tamagotchi", "travel"]
 featuredImage: "/assets/field-notes/the13thgeek-nycc.webp"
+featuredImageAlt: "My Canadian passport next to a red Kyoryuger figure"
 wpId: 470
 wpSlug: "weekend-thoughts-4"
 ---
@@ -23,7 +24,7 @@ Kamen Rider Zero One continues to amaze me. Five episodes in and the writing, hu
 
 Premium Bandai has began selling the characters' outfits on their website, and I'm already eyeing that Engrish-ridden **Corned Beef** hoodie to use as a future cosplay:
 
-![](/assets/field-notes/kamen-rider-zero-one-hoodie.webp)
+![Bandai store listing for the Kamen Rider Zero-One Corned Beef hoodie](/assets/field-notes/kamen-rider-zero-one-hoodie.webp)
 
 8,800 yen translates to roughly $100 CAD, and that still excludes any possible middleman fees so it's gonna be one heck on an expensive hoodie, but it's not priority at the moment... maybe I'll reconsider if I have enough funds left after NYCC.
 
@@ -37,10 +38,10 @@ This year I will try my best not to cram on my homework and begin working on the
 
 I'm still running my Tamagotchi and I've been hunting again on the app for any Clock-gene bearing Tamagotchis to breed with. It's been around 6 generations of disappointing mixes until I met another one earlier today...
 
-![](/assets/field-notes/tamagotchi-app.webp)
+![Two Tamagotchi characters outside a cafe in the Tamagotchi app](/assets/field-notes/tamagotchi-app.webp)
 
 Unfortunately, after my character hatched their egg, my device suddenly went blank and has reset itself! :(
 
-![](/assets/field-notes/tamagotchi-reset.webp)
+![My Tamagotchi On showing a blank reset screen at 12:00 am](/assets/field-notes/tamagotchi-reset.webp)
 
 I've read enough stories of people having their devices randomly reset on them, and apparently it's a known defect that even the English versions were not safe from it. I tweeted the official Tamagotchi channel about it but I'm not expecting any decent or helpful response. There goes my 17 generations worth of in-game items and unlocks... :(

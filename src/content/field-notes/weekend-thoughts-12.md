@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["kamen-rider", "movies", "tamagotchi", "tech"]
 featuredImage: "/assets/field-notes/20210904_062806.webp"
+featuredImageAlt: "A river at dawn, framed by trees along the riverwalk"
 wpId: 975
 wpSlug: "weekend-thoughts-12"
 ---
@@ -20,7 +21,7 @@ Thanks to the Watch4, it made me motivated again to do early morning weekend run
 
 Remember Tamagotchi Smart? I managed to snag a preorder for the Nov 23rd release, but I got a little bit of luck and managed to get ahold of an early-release version!
 
-![](/assets/field-notes/tumblr_3b12ad100c64625e188cc1123991d0d4_c4352c89_1280.webp)
+![Tamagotchi Smart 25th Anniversary lottery sale advertisement](/assets/field-notes/tumblr_3b12ad100c64625e188cc1123991d0d4_c4352c89_1280.webp)
 
 Bandai made a special-edition 25th Anniversary version early release! It features an all-white body (as a homage to the very first Tamagotchi design released in 1996, and it comes with a SmaCard featuring nostalgic items and pixel-based raisable characters. This was supposedly only released through a lottery in Japan but it looks like many people won the said lottery and some were selling theirs online. I managed to find someone selling theirs for a reasonable price (some were already scalped like crazy), and I couldn't pass up the opportunity to get it early so I bit the bullet. I'm keeping my preorder as I like the mint blue one as well.
 
@@ -28,7 +29,7 @@ It's on its way to Canada in the mail, but it looks like it's on track to arrive
 
 * * *
 
-![](/assets/field-notes/shang-chi-poster.webp)
+![Shang-Chi and the Legend of the Ten Rings movie poster](/assets/field-notes/shang-chi-poster.webp)
 
 If you haven't seen Shang-Chi yet, I highly recommend it. My roommate and I watched it last night and it was a fun ride! Simu is a good actor and there are a couple of side characters that stood out and at times stole the show! That much I'll say :)
 
@@ -36,7 +37,7 @@ If anyone's curious, there's a mid- and post-credits scene!
 
 * * *
 
-![](/assets/field-notes/revice.webp)
+![Kamen Rider Revice and Vice standing together in a scene from the show](/assets/field-notes/revice.webp)
 
 The new Kamen Rider series - Kamen Rider Revice, premiered today! Wow, it felt like not too long ago when Saber was announced. Unfortunately I never got too much into it and fell out halfway through. Knights and medieval stuff isn't really my thing.
 

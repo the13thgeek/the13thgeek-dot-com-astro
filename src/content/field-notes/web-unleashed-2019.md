@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Events", "Journal"]
 tags: ["fitc", "tech-conference", "toronto", "web-dev", "web-unleashed-2019"]
 featuredImage: "/assets/field-notes/fitc-web-unleashed-1.webp"
+featuredImageAlt: "Web Unleashed 2019 hall, with a Corvid booth advertising accelerated web app development"
 wpId: 428
 wpSlug: "web-unleashed-2019"
 ---
@@ -69,7 +70,7 @@ This is seriously one of my favourite topics! I've been hit by a ton on nostalgi
 *   Back then, `<script>` tags inside `<head>` were cool... at least not until Google said that it wasn't exactly a good idea a few years later!
 *   **_ALERT!!!_** Everyone's favourite debugging tool for JavaScript... until I realized I have inadvertently entered an infinite `alert()` loop and I had to Ctrl-Alt-Del my way out of the browser!
 *   I've seen these very user-friendly error messages way too many times and it used to scare the crap out of me!  
-    ![](/assets/field-notes/javascript-error-dialog.webp)
+    ![An Internet Explorer script error dialog projected on a conference screen](/assets/field-notes/javascript-error-dialog.webp)
 
 * * *
 

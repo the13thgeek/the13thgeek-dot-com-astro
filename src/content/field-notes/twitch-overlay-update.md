@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Tech Blog"]
 tags: ["twitch", "graphic design", "animation"]
 featuredImage: "/assets/field-notes/twitch-overlay-update-featured.webp"
+featuredImageAlt: "My Twitch overlay's in-flight entertainment style screen showing a Geek x Nerd collab and a Boarding sign"
 sanityId: "ffc688be-7930-42cc-aacd-2fe687b9ac3c"
 ---
 
@@ -21,32 +22,32 @@ In designing these overlays, I primarily used Adobe Photoshop to design the asse
 Here's a run-through of the changes/updates I've made for the new setup:
 
 
-![](/assets/field-notes/twitch-overlay-update-01.webp)
+![Side-by-side of my Season 2 and Season 3 stream intro screens](/assets/field-notes/twitch-overlay-update-01.webp)
 
 The intro screen retains most of the elements from the previous design, but I added a corner-pin effect to make it look like the slideshow is displayed from the in-flight entertainment screen. The music player is carried over as well. Another fun touch I added is the fake flight safety video that will play on the "screen" before I officially begin the stream. Early birds should be able to catch it!
 
 
-![](/assets/field-notes/twitch-overlay-update-02.webp)
+![Season 2 and Season 3 versions of the stinger transition, styled as train doors closing](/assets/field-notes/twitch-overlay-update-02.webp)
 
 The next thing that viewers will catch is the new stinger transition. For these things, I am mostly inspired by the shutter transitions used in the game beatmania IIDX. S2's colour scheme was green+white and I used those colours to create a futuristic train door. Same goes for S3, but with the new colours blue+white and a new layered door design.
 
 
-![](/assets/field-notes/twitch-overlay-update-03.webp)
+![Season 2 and Season 3 Just Chatting layouts with webcam, chat and info console](/assets/field-notes/twitch-overlay-update-03.webp)
 
 The MC/Chatting screen got a fresh update as well. Compared to S2, I've added the date as well to go with the local time display. There are now two "consoles" (designed to mimic an airplane seat console) on the top and bottom of the screens to display relevant stream information. The bottom console can also dynamically switch to a scrolling ticker for events such as follows, subscriptions and other alerts.
 
 
-![](/assets/field-notes/twitch-overlay-update-04.webp)
+![Season 2 and Season 3 gameplay layouts with the bottom info console](/assets/field-notes/twitch-overlay-update-04.webp)
 
 The main program screen carries over many of the elements from the MC screen, including the consoles. I decided to maintain the general layout of the game screen, chat and webcam because I still find this layout very effective and worth keeping. Initially I thought of making the game screen bigger but I've always been concerned of the chat and webcam widgets blocking some of the game. I've always preferred to keep the chat in the video to provide context for VOD watchers and for accessibility reasons.
 
 
-![](/assets/field-notes/twitch-overlay-update-05.webp)
+![Season 2 and Season 3 break screens](/assets/field-notes/twitch-overlay-update-05.webp)
 
 The Break screen is a clone of the intro screen, with the in-flight entertainment system (IFE) style intact. The only difference is that the IFE now plays viewer-created clips of the stream while music is playing. Part of a future update I'm working on is that I will be adding commands that viewers can use to "switch" channels on the IFE. Channels include the slideshow (as shown in the Intro), clips, music player and possibly a few selected VODs.
 
 
-![](/assets/field-notes/twitch-overlay-update-06.webp)
+![Season 2 and Season 3 dance stream layouts with step cam and chat](/assets/field-notes/twitch-overlay-update-06.webp)
 
 Another screen that got a major update is the screen I use for dance game streams like DDR (Dance Dance Revolution). For this setup I use my secondary overhead camera to capture my entire movement, I'm using a free online service (Streamer Songlist) to let viewers request songs.
 

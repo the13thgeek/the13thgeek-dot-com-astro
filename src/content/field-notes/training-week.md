@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["food", "friends"]
 featuredImage: "/assets/field-notes/20210820_0825542193955745235891658.webp"
+featuredImageAlt: "My handwritten name card on a training room table, with breakfast and coffee"
 wpId: 865
 wpSlug: "training-week"
 ---
@@ -19,4 +20,4 @@ To be fair, we learned a lot over the past 2 days at it wasn't just hours and ho
 
 It was great that I get to hang out and spend more time with my coworkers as I only work a few shifts a week - and for our last training day we all chipped in and bought around $300 worth of sushi for lunch!
 
-![](/assets/field-notes/20210820_1313561061256190958983812.webp "We loooove our sushi :)")
+![A long table covered in trays of sushi and maki rolls](/assets/field-notes/20210820_1313561061256190958983812.webp "We loooove our sushi :)")

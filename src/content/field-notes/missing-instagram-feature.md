@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["rants"]
 featuredImage: "/assets/field-notes/erqdnq5xyay5lw9.webp"
+featuredImageAlt: "Instagram's share sheet with a Send button beside each friend's name, the names blacked out"
 wpId: 777
 wpSlug: "missing-instagram-feature"
 ---

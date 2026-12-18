@@ -19,7 +19,7 @@ For this year's 25th anniversary of the Tamagotchi toy (originally came out in 1
 
 I really liked the mint colour and I managed to snag a preorder off Amazon Japan together with the first Smart Cards! The Tamagotchi Smart Cards are used like a physical DLC in which it lets the device download new raisable characters, wallpapers, food, clothing and even watch faces.
 
-![](/assets/field-notes/tmgcsmart.webp "Preorder secured! 😁")
+![Amazon Japan listing for the Tamagotchi Smart in Mint Blue with a preorder bonus](/assets/field-notes/tmgcsmart.webp "Preorder secured! 😁")
 
 This one's not out until November 23rd, but at least I no longer have to worry about scalpers and whatnot. And I will for sure be posting about it when it comes out - I can write up some translations and impressions with it as well.
 

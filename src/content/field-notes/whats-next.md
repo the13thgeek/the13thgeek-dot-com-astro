@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Tech Blog"]
 tags: []
 featuredImage: "/assets/field-notes/whats-next-featured.webp"
+featuredImageAlt: "Code editor file tree for the site's React components"
 sanityId: "fbdd40f7-a4e2-4286-9607-d6218f7f7de5"
 ---
 

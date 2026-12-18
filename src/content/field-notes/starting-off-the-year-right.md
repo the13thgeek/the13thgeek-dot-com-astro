@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["friends"]
 featuredImage: "/assets/field-notes/nye22-23.webp"
+featuredImageAlt: "Side by side: '#22' light-painted in the dark, and me in headphones holding a gadget to my forehead"
 wpId: 1053
 wpSlug: "starting-off-the-year-right"
 ---
@@ -49,7 +50,7 @@ I was planning to just stream and play some Splatoon and Mario Kart on Twitch\* 
 
 * * *
 
-![](/assets/field-notes/nye22-23.webp "2022 vs 2023")
+![Side by side: '#22' light-painted in the dark, and me in headphones holding a gadget to my forehead](/assets/field-notes/nye22-23.webp "2022 vs 2023")
 
 It's **really** crazy how things can change in a matter of one year. Looking at the two photos above, it's like looking at two different variants of myself. I like the new one better. Looks like I'm off to a promising start to the year.
 

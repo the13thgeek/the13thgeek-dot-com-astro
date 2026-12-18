@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["ramblings", "rants"]
 featuredImage: "/assets/field-notes/win10-update-stuck-on-restarting-1.webp"
+featuredImageAlt: "A blue Windows screen that just says Restarting"
 wpId: 783
 wpSlug: "starting-over-again"
 ---
@@ -25,4 +26,4 @@ So yes, I'm not giving up just yet!
 
 _Restarting..._
 
-![](/assets/field-notes/win10-update-stuck-on-restarting-1.webp)
+![A blue Windows screen that just says Restarting](/assets/field-notes/win10-update-stuck-on-restarting-1.webp)

@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Tech Blog"]
 tags: ["upskill", "Power Morphicon", "React"]
 featuredImage: "/assets/field-notes/morphin-the-codebase-vol-1-featured.webp"
+featuredImageAlt: "My Power Morphicon 2024 Planner page with panel and photo op tabs, a search box and the Friday schedule"
 sanityId: "10819255-429c-4903-8a9b-f7da0673b555"
 ---
 
@@ -19,7 +20,7 @@ This summer, PMC will take place in its usual venue in Pasadena and I would usua
 Let's start off with the Panels schedule:
 
 
-![](/assets/field-notes/morphin-the-codebase-vol-1-01.webp)
+![The official panel schedule as image files, shown on desktop and mobile](/assets/field-notes/morphin-the-codebase-vol-1-01.webp)
 
 Their current implementation uses a vertical list of JPEG files, one for each room and day. While it does the job for the most part, convention attendees with diverse visual activities and are on their mobile devices find it challenging to look through the lists to find the convention panels that might interest them.
 
@@ -28,7 +29,7 @@ On both desktop and mobile, the JPEG images can be clicked and be zoomed in. It 
 The same applies for the website's Photo Ops schedule:
 
 
-![](/assets/field-notes/morphin-the-codebase-vol-1-02.webp)
+![The official photo op schedule as an embedded PDF viewer, shown on desktop and mobile](/assets/field-notes/morphin-the-codebase-vol-1-02.webp)
 
 In this case, the site uses an embedded PDF viewer. This poses the same usability issues as the Panels, in addition to the possibility of the embedded PDF not rendering at all depending on what device the user views the page on.
 
@@ -41,7 +42,7 @@ Currently I have been taking online courses to upskill while job-hunting, and I 
 The Monday before the convention weekend, I sat down and coded a basic SPA (single-page application) for this:
 
 
-![](/assets/field-notes/morphin-the-codebase-vol-1-03.webp)
+![My Power Morphicon 2024 Planner page with panel and photo op tabs, a search box and the Friday schedule](/assets/field-notes/morphin-the-codebase-vol-1-03.webp)
 
 It's a barebones React Vite app that reads off two JSON files, one each for panels and photo-ops. I could only load and loop through the JSON and display them as a basic table, but thanks to a few online tutorials and some friends doing some basic code review I managed to make a client-side search work.
 
@@ -50,7 +51,7 @@ The entire project only took about 4 hours to code and deploy, what took the bul
 I published it on GitHub pages, posted a Tweet about it!
 
 
-![](/assets/field-notes/morphin-the-codebase-vol-1-04.webp)
+![My tweet sharing the searchable Power Morphicon panels schedule, with 25 likes and 1.8K views](/assets/field-notes/morphin-the-codebase-vol-1-04.webp)
 
 With tokusatsu being a very niche fandom and myself not having a huge following, this was considered substantial. I've had friends tell me they used mine throughout the convention! I even get a heads-up from some people if they notice updates so I can update mine as well!
 
@@ -59,7 +60,7 @@ I was able to keep the information updated until the day my group and I had to f
 
 
 
-![](/assets/field-notes/morphin-the-codebase-vol-1-05.webp)
+![Google Analytics for Aug 18 to 28, 2024: 101 active users, 262 views, peaking just before the convention](/assets/field-notes/morphin-the-codebase-vol-1-05.webp)
 
 After the convention, a few people reached out to me and said they liked my implementation and suggested I reach out to the PMC organizers and see if I can help them out. I've tried reaching the main organizer Scott Zilner himself, but I have not received a response.
 
