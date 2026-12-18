@@ -11,9 +11,9 @@ wpId: 225
 wpSlug: "ai-kon-winnipeg-2019"
 ---
 
-I've always made it a point to make sure I attend [Ai-Kon](http://ai-kon.org/), Winnipeg's annual anime and Japanese culture convention. It always runs on a weekend in July from Friday all the way until Sunday. Unfortunately I did not make it to the Saturday one (the busiest day) as I had prior commitments but I made the most out of it.
+I've always made it a point to make sure I attend [Ai-Kon](https://ai-kon.org/), Winnipeg's annual anime and Japanese culture convention. It always runs on a weekend in July from Friday all the way until Sunday. Unfortunately I did not make it to the Saturday one (the busiest day) as I had prior commitments but I made the most out of it.
 
-### **Day One** - Friday
+## Day One - Friday
 
 I had a short first day at the convention as I had to go to work during the day, but I managed to squeeze in two cosplays - _Kyoryu Red_ from _Zyuden Sentai Kyoryuger_ (aka Power Rangers Dino Charge) and _Geiz Myokoin_ from _Kamen Rider Zi-O_!
 
@@ -22,15 +22,11 @@ Suprisingly, Ai-Kon had a Power Rangers panel so it was a must for me to attend 
 I'm equally surprised later in the evening when I changed out of my Ranger costume into Geiz, as Kamen Rider is obviously more niche, meaning an even smaller fanbase... but at least a dozen people recognized me! They were amazed at how accurate my cosplay was, but little did they knew that I actually bought Geiz's full gear from the official [Premium Bandai Shop](https://p-bandai.jp/) in Japan. They sell the actors' actual civilian clothes there as a clothing line! Couldn't get any more accurate than that! :D
 
 *   ![](/assets/field-notes/67089996_10156032378471058_8957204388011573248_n.webp)
-    
 *   ![](/assets/field-notes/img_20190726_235439_555.webp)
-    
 *   ![](/assets/field-notes/20190726_201611.webp)
-    
 *   ![](/assets/field-notes/20190726_202051.webp)
-    
 
-### Day Two - Sunday
+## Day Two - Sunday
 
 I was expecting Sunday to be low-key as it's the last day of the convention. I figured this would be the perfect way to debut my upgraded Mighty Morphin' Red Ranger costume to a more relaxed crowd. Upgraded in the sense that I got new parts and did a few changes to the OG costume design. I basically made a mashup of the OG Red, Green and Gold Rangers to come up with a mix of my own - the Red Dragon King! It's basically the Red Ranger with the addition of Green's golden arm bands, Dragon Shield, textured suit pattern and Gold Ranger's Zeo Staff. It looked modern and screams "power"!
 
@@ -45,35 +41,26 @@ My ranger mashup costume for this day turned out to be a success! It looked way 
 Overall Ai-Kon was a success! I wish I could go on all three days next year. I really should be managing my scheduling more effectively.
 
 *   ![](/assets/field-notes/20190728_121021.webp)
-    
 *   ![](/assets/field-notes/20190728_121036.webp)
-    
 *   ![](/assets/field-notes/20190728_131804.webp)
-    
 *   ![](/assets/field-notes/20190728_141425.webp)
-    
 *   ![](/assets/field-notes/20190728_144235.webp)
-    
 *   ![](/assets/field-notes/67661557_10156038266426058_1892659548951412736_n.webp)
-    
 *   ![](/assets/field-notes/67692000_2554392204582023_690553019468611584_o.webp)
-    
 *   ![](/assets/field-notes/67703777_10215070447459737_846218057503211520_n.webp)
-    
 *   ![](/assets/field-notes/67764158_10156039196351058_5399479073162395648_n.webp)
-    
 
-### Cosplay Information
+## Cosplay Information
 
 If there's anyone reading here who's interested in cosplaying, here's where I got my cosplays from for your reference:
 
 _Geiz Myokoin (Year 2068 Battle Suit) - Kamen Rider Zi-O (2018)_  
-[Long-sleeved T-shirt](https://p-bandai.jp/item/item-1000130694/)  
-[Long Pants](https://p-bandai.jp/item/item-1000130695/)  
-[Harness](https://p-bandai.jp/item/item-1000130697/)
+~~Long-sleeved T-shirt~~ (link no longer available)  
+~~Long Pants~~ (link no longer available)  
+~~Harness~~ (link no longer available)
 
 _Kyoryu Red - Zyuden Sentai Kyoryuger (2013)_  
-Helmet, underhood, boots - [Aniki Cosplay](https://aniki-cosplay.myshopify.com/)  
+Helmet, underhood, boots - ~~Aniki Cosplay~~ (link no longer available)  
 Body suit - [Ravseams](https://www.facebook.com/ravseams/)  
 Shoulder armour shield, dino chest badge - [ACT Studios](https://www.instagram.com/arsramdha/)  
 Cuffs, belt - [Studio Boheme](https://www.facebook.com/cosplaystudioboheme/)  
@@ -82,7 +69,7 @@ Glove claws - [NDW Design](https://www.instagram.com/ndwdesign/)
 Belt buckle - [Oli Mansfield](https://www.instagram.com/spaceranger335/)
 
 _Red Dragon King - Original (2019)_  
-Helmet, underhood - [Aniki Cosplay](https://aniki-cosplay.myshopify.com/)  
+Helmet, underhood - ~~Aniki Cosplay~~ (link no longer available)  
 Body suit - [Stephen Lynch](https://www.instagram.com/shardpool1/)  
 Dragon shield, armbands - [Maniac221](https://www.instagram.com/maniac221/)  
 Boot and arm cuffs - [TJ](https://www.instagram.com/6th.ranger.wpg/)  

@@ -15,15 +15,11 @@ Thanks to that Colorado Low\*, it dumped a few feet of snow in my province and t
 
 ...and it's only October!!!
 
-![](/assets/field-notes/mbstorm-2.webp)
-
 Even the autumn leaves are equally as confused as I was!
 
 For a quick second I even thought they might suspend work because of the winds and the heavy snowfall, but then again it's Winnipeg. It's not that we can't leave home and do our usual stuff, but many people got stuck in the snow and it crippled public transit. I was even late for work for half an hour Friday morning, but everyone knew what was going in anyway.
 
-![](/assets/field-notes/mbstorm-1.webp)
-
-Okay snow, can you please go away now? I still need my nice comfy fall weather.
+![](/assets/field-notes/mbstorm-1.webp "Okay snow, can you please go away now? I still need my nice comfy fall weather.")
 
 * * *
 

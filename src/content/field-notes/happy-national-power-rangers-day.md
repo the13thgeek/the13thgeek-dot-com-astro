@@ -13,10 +13,6 @@ wpSlug: "happy-national-power-rangers-day"
 
 I've been a huge fan of the Power Rangers since the very first episode aired on TV in August 28, 1993, exactly 26 years ago... and possibly even before that, thanks to my local channels airing tokusatsu favourites like _Bioman_, _Masked Rider Black_ and _Space Sheriff Shaider_.
 
-![](/assets/field-notes/power-rangers-group-team.webp)
-
-Mighty Morphin Power Rangers
-
 Kids tend to gravitate towards these shows but most have outgrown them as soon as they hit puberty - I wasn't one of those. I reached the point when the characters and the storyline are no longer targeted towards my age group but I managed to stay a fan as there's many things and concepts that made me appreciate the series even more despite the fact that I no longer have much TV time due to increased school work and responsibilities growing up. Some of them are:
 
 ![](/assets/field-notes/power-rangers-dino.webp)

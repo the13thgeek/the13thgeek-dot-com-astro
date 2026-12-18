@@ -15,9 +15,7 @@ ManyFest is finally over - it's that busy time of the year for me as I help the 
 
 It was fun overall, though I wasn't able to see everything as we were stuck in our posts for the entire shift as opposed to least year's rotations. I think I Only saw the part of the festival were most of the food trucks and the rides are, but that's pretty much it. I hope they bring back the rotations next year.
 
-![](/assets/field-notes/manyfest-beavertails.webp)
-
-Beaver Tails
+![](/assets/field-notes/manyfest-beavertails.webp "Beaver Tails")
 
 The lines for the food trucks are so long, particularly Beaver Tails one which I have been eyeing for the entire shift but I never made it. I could only look... for now :P
 
@@ -29,7 +27,7 @@ Quite a restful (but not enough) day!
 
 * * *
 
-Remember that [breeding experiment](https://the13thgeek.com/2019/09/05/tamagotchi-breeding-experiment/) a few days ago? For some reason the adult looked nothing like his parents - it was an uninteresting mix of genes from \[probably\] his great-grandparents or something.
+Remember that [breeding experiment](/field-notes/tamagotchi-breeding-experiment/) a few days ago? For some reason the adult looked nothing like his parents - it was an uninteresting mix of genes from \[probably\] his great-grandparents or something.
 
 I was disappointed that I ended up marrying him on the app right away.
 
@@ -39,9 +37,7 @@ Yeah, that boring orange blob was _that_ character. I married him up with this T
 
 Right after the marriage they hatched an egg that brought about twin baby boys!
 
-![](/assets/field-notes/tamagotchi-meets-twins.webp)
-
-Fraternal twins? Let's see how these guys end up becoming...
+![](/assets/field-notes/tamagotchi-meets-twins.webp "Fraternal twins? Let's see how these guys end up becoming...")
 
 * * *
 
@@ -61,9 +57,7 @@ This is one of the things that I like the most about Super Sentai and Kamen Ride
 
 Another part of this second episode that I find impressive was the debut of the series' second Rider, Fuwa as _Kamen Rider_ _Vulcan_. The transformation scene was well-done and made to look as practical and realistic as possible. As opposed to the usual Rider-style transformations where the character inserts a gimmick item into their belt buckles, Vulcan had to transform using a gun (something that only Sentai usually does) and punch its bullet mid-air to activate his armour.
 
-![](/assets/field-notes/kr-zero-one-shootingwolf-1.webp)
-
-Of course, Vulcan's suit design matches the whole AI/futuristic aesthetic as well.
+![](/assets/field-notes/kr-zero-one-shootingwolf-1.webp "Of course, Vulcan's suit design matches the whole AI/futuristic aesthetic as well.")
 
 ![](/assets/field-notes/kr-zero-one-shootingwolf-2.webp)
 

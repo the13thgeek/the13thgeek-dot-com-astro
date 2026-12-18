@@ -15,8 +15,6 @@ Hello, New York! Let's roll!
 
 It's both my first time being here in the Big Apple and it's my very first New York Comic Con as well!
 
-![](/assets/field-notes/nycc-day-one.webp)
-
 The whole thing takes place for 4 days here at the Javits Center, and it's already busy despite being a Thursday!
 
 ![](/assets/field-notes/nycc-d1-lobby.webp)
@@ -28,9 +26,7 @@ My first stop was the Funko booth earlier - as expected, there was a huge line, 
 Next stop was the Goodsmile Company booth - the line was long so I didn't bother lining up today, but checking out the booth gave me a reason to smile... :)
 
 *   ![](/assets/field-notes/nycc-d1-figma-splatoon.webp)
-    
 *   ![](/assets/field-notes/nycc-d1-figma-genos.webp)
-    
 
 I recently acquired the DX Edition of the figma Splatoon Girls and I've been waiting for them to release the boys. Looks like this confirms that one is on the way, but it looks like they're only releasing the Splatoon Boy from the first game. Quite disappointing, but hey, it's better than nothing!
 
@@ -64,10 +60,6 @@ I met a couple more cool cosplayers in the convention floor. At that point I fel
 
 Before my friends and I left the convention floor to call it a day, I managed to have my photo taken with a couple of other cosplayers as well.
 
-![](/assets/field-notes/nycc-d1-thor.webp)
+![](/assets/field-notes/nycc-d1-thor.webp "I proved to Mr. Thor that even Bugsters are worthy!")
 
-I proved to Mr. Thor that even Bugsters are worthy!
-
-![](/assets/field-notes/nycc-d1-apriloneil.webp)
-
-Also, I think I'll be featured on Channel 6 News tonight!
+![](/assets/field-notes/nycc-d1-apriloneil.webp "Also, I think I'll be featured on Channel 6 News tonight!")

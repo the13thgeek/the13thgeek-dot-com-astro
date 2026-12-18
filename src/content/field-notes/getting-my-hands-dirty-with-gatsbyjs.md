@@ -17,19 +17,13 @@ My employer is awesome enough to let me attend a Web Developer-focused conferenc
 
 Our workshop for today is led by [Wes Bos](https://wesbos.com/), and based off my acquaintances he's a good instructor so I did not pass up the opportunity.
 
-![](/assets/field-notes/workshop-0.webp)
+![](/assets/field-notes/workshop-0.webp "'This includes you, WordPress devs!\" Hey, that's me! :D")
 
-'This includes you, WordPress devs!" Hey, that's me! :D
-
-![](/assets/field-notes/workshop-1.webp)
-
-Setting up my dev environment
+![](/assets/field-notes/workshop-1.webp "Setting up my dev environment")
 
 Wes has provided clear instructions on how to set up our workshop dev environment but I had a very rocky start as I was unable to get my Gatsby environment completely set up. Every time I try to run the `npm install` command it throws me an error about the missing `pngquant` library.
 
-![](/assets/field-notes/workshop-2.webp)
-
-This error threw me off tracks for a good half an hour!
+![](/assets/field-notes/workshop-2.webp "This error threw me off tracks for a good half an hour!")
 
 Wes tried his best to assist and based off the answers we saw on StackOverflow, the error is mostly fixed by installing the latest version of Microsoft's _Visual Studio Community Edition_ so I jumped right away to the Microsoft site and was bewildered that the whole thing requires a download of a couple of gigabytes!
 
@@ -51,9 +45,7 @@ First impressions with Gatsby:
 *   I like the modular approach to things - reminds me of my old projects when I was still learning Visual Basic back in university.
 *   Converting `<a href>` to `<Link to>` reminds me of .NET when converting a Page Control into a Server Control `runat="server"`; and I like that it supports an `activeClassName`. I had to do some witchcraft in PHP to make that work!
 
-![](/assets/field-notes/workshop-4.webp)
-
-Lunch!
+![](/assets/field-notes/workshop-4.webp "Lunch!")
 
 Just right after lunch time I was surprised at how quick we were able to build a functional 4-page website that loads lightning-fast. It gives me the impression that all the pages are coded in a single HTML file and it's just using some JavaScript wizardry to render content on the page.
 
@@ -61,9 +53,10 @@ The more functional parts were taught in the afternoon - converting several mark
 
 We came up with this function in `gatsby-node.js` that does exactly that:
 
+```js
 async function turnMDXIntoPages({ graphql, actions }) {
   // 1 query all tips
-  const { data } = await graphql(\`
+  const { data } = await graphql(`
   query {
       allMdx(filter: { frontmatter: { type: { eq: "tip" } } }) {
         nodes {
@@ -74,29 +67,31 @@ async function turnMDXIntoPages({ graphql, actions }) {
         }
       }
     }
-  \`);
+  `);
   // 2 loop each tip
   const tips = data.allMdx.nodes;
   tips.forEach( tip=> {
       actions.createPage({
           // url
-          path: \`/tip/${tip.frontmatter.slug}\`,
+          path: `/tip/${tip.frontmatter.slug}`,
           // what React component should render
-          component: path.resolve(\`./src/components/templates/Tip.js\`),
+          component: path.resolve(`./src/components/templates/Tip.js`),
           context: {
               id: tip.id,
           }
       });
   } )
 };
+```
 
 Then we began to import an external JSON file and treat it like a database like with the MDX files, but this time only the importing part was taught - Wes challenged us to generate an index page (list) of the items in the imported JSON and their respective "single" pages.
 
 Suddenly I had this flashback in university when our programming instructor would teach us a basic code construct (e.g. a for-loop) and challenge us to "expand" it (e.g. "do a Fibonacci sequence) and the first person to solve it gets extra points. No extra points this time, but I rose up to the challenge. I had to be creative on this one as I'm completely new to Gatsby but what I did was I cloned the turnMDXIntoPages function into a new one and began to tinker with the code since in theory, the logic pretty much remains the same. It took me at least half an hour or so, but with great effort I came up with:
 
+```js
 async function turnUsersIntoPages({ graphql, actions }) {
   // 1 query all users
-  const {data} = await graphql(\`
+  const {data} = await graphql(`
   query {
       allUser {
         nodes {
@@ -107,35 +102,30 @@ async function turnUsersIntoPages({ graphql, actions }) {
         }
       }
     }
-  \`);
+  `);
   //console.log(data.allUser);
   // 2 loop each user
   const users = data.allUser.nodes;
   users.forEach( user=> {
       actions.createPage({
           // url
-          path: \`/user/${user.username}\`,
+          path: `/user/${user.username}`,
           // what React component should render
-          component: path.resolve(\`./src/components/templates/User.js\`),
+          component: path.resolve(`./src/components/templates/User.js`),
           context: {
               username: user.username,
           }
       });
   } )
 };
+```
 
 I think I spent the most time changing the GraphQL code. To be honest I'm still very intimidated by it despite its simple syntax. I've spent too much time in SQL that I had to resist the temptation not to look up an SQL-to-GraphQL converter online for this. Despite that, I'm glad that Node has included the GraphiQL UI, it helped a lot in testing and assembling queries in a sea of unknown objects. In the end it worked, thanks to Wes being responsive to me raising my hands every 5 minutes because I encounter a compilation error that I do not understand, lol! Thanks, Wes!
 
 He distributed some of his trademark stickers and pencils to everyone at the workshop. It makes a good set of souvenirs!
 
-*   ![](/assets/field-notes/wesbos-pencil.webp)
-    
-    "Never stop making things" - from your friend Wes Bos
-    
-*   ![](/assets/field-notes/wesbos-stickers.webp)
-    
-    Bos Stickers!
-    
+*   ![](/assets/field-notes/wesbos-pencil.webp "\"Never stop making things\" - from your friend Wes Bos")
+*   ![](/assets/field-notes/wesbos-stickers.webp "Bos Stickers!")
 
 It was a lot to take in, but at the end of the session I didn't feel overwhelmed at all. I began thinking of any possible best use-cases where I can try and start implementing Gatsby (on a smaller scale to start, of course) in my future projects. I may not completely understand 100% of what we did today, it's a good jumpstart. That's how I learned HTML back then anyway - I saved "existing" HTML codes from sites that I like and I tried to tinker and play around with it.
 
@@ -143,6 +133,4 @@ Also, I'd like to thank the hotel's charging station for saving my \[phone's\] l
 
 I'm ready for all the fun topics for the conference in the next two days! Bring it on!!
 
-![](/assets/field-notes/korean-bbq.webp)
-
-Wrapped up my first day in Toronto with some good Korean BBQ. Hey, I earned it! :P
+![](/assets/field-notes/korean-bbq.webp "Wrapped up my first day in Toronto with some good Korean BBQ. Hey, I earned it! :P")

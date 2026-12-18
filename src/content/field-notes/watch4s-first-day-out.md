@@ -29,9 +29,7 @@ Later in the day I recharged it back to 100% and worked an 8-hour shift. My shif
 
 It was a generally chill shift, so for our break we went to a nearby restaurant and grabbed some yummy Rollesque ice cream - I picked the cookies and cream one!
 
-![](/assets/field-notes/20210828_2129523949637798363736845.webp)
-
-Yum!!
+![](/assets/field-notes/20210828_2129523949637798363736845.webp "Yum!!")
 
 Unfortunately, I had no idea how many calories these things have, so I wasn't able to record them in the Watch4 interface. They're really good though!!
 

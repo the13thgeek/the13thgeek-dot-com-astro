@@ -50,9 +50,7 @@ Hump days are usually the days I take a break from streaming, but since I won't 
 Halloween is one of my favourite times of the year, and I'm starting to feel it more when I saw what's projected on the CN Tower.
 
 
-![](/assets/field-notes/out-and-about-03.webp)
-
-Despite living here for two years now, I will never get tired of looking up at this majestic megastructure.
+![](/assets/field-notes/out-and-about-03.webp "Despite living here for two years now, I will never get tired of looking up at this majestic megastructure.")
 
 
 ## Thursday

@@ -13,6 +13,4 @@ wpSlug: "the-groomsman-2"
 
 My first wedding in exactly 2 years!
 
-![](/assets/field-notes/nkmhme-19203171168417145814.webp)
-
 Congratulations to the newlyweds Josh and Shae! I feel honoured to be part of your lovely wedding party :)

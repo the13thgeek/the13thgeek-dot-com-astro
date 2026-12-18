@@ -14,6 +14,7 @@
     "reading-time": "tsx scripts/reading-time.ts"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/react": "^6.0.1",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
@@ -24,6 +25,7 @@
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "sass": "^1.91.0",
+    "satteri": "^0.11.7",
     "swiper": "^12.2.0"
   },
   "devDependencies": {
@@ -34,6 +36,7 @@
     "@resvg/resvg-js": "^2.6.2",
     "@sanity/client": "^7.12.0",
     "@sanity/image-url": "^1.2.0",
+    "@types/hast": "^3.0.5",
     "@types/he": "^1.2.3",
     "@types/turndown": "^5.0.6",
     "@types/xml2js": "^0.4.14",

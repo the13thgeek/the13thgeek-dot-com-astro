@@ -33,9 +33,7 @@ The Shinjuku Garden is another good spot to find early blooms. The park houses m
 I found some more early blooms in Zojoji – it’s a shrine that sits very close to the Tokyo Tower. These blossoms perfectly complement the Jizo statues that line up the temple grounds. These guardians look after young children and ensure that they grow up healthy.
 
 
-![](/assets/field-notes/sakura-sightings-03.webp)
-
-Ueno Park had a lot of them, but they weren’t in full bloom yet.
+![](/assets/field-notes/sakura-sightings-03.webp "Ueno Park had a lot of them, but they weren’t in full bloom yet.")
 
 The Japanese weren’t kidding about *hanami* (花見; flower watching) – they love their blossoms so much that they make it a point to save a spot in the park as early as they can to avoid the rush, regardless if they’re in full bloom or not!
 

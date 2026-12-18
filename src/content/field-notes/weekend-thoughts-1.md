@@ -29,15 +29,11 @@ It turns out that the merch will be shipped a couple of weeks before the actual 
 
 * * *
 
-![](/assets/field-notes/kamen-rider-zero-one.webp)
-
-Kamen Rider Zero One
+![](/assets/field-notes/kamen-rider-zero-one.webp "Kamen Rider Zero One")
 
 I watched the live stream of Kamen Rider Zero One's premiere in Japan earlier and I'm liking it so far! Speaking of which, Amazon has shipped my Zero One Driver but unfortunately that will have to wait until Tuesday (downsides of the long weekend) but that means I now officially have a third Kamen Rider cosplay! The main character's civilian outfit is only composed of sweatpants and a red hoodie - both of which I already have. No need to buy expensive loot off Premium Bandai for this year!
 
-![](/assets/field-notes/hiden-aruto.webp)
-
-I'm liking the main characters now...
+![](/assets/field-notes/hiden-aruto.webp "I'm liking the main characters now...")
 
 * * *
 

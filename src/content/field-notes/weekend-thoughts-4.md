@@ -13,8 +13,6 @@ wpSlug: "weekend-thoughts-4"
 
 All aboard the NYCC Hype Train! My flight to New York leaves on Wednesday but since I have two crazy busy weekdays ahead, I figured might as well pack as early as now.
 
-![](/assets/field-notes/the13thgeek-nycc.webp)
-
 It's been a crazy ride; since I originally wasn't planning on going as the NY hotel prices made Anaheim look like AirBnb and I couldn't afford it, until I one of my friends pitched me the idea of going and splitting costs. Looks like I'll be able to make it after all!
 
 Many of my PMC friends from last year will be there as well and we'll be doing a team cosplay shoot. I've never done one with a group of fellow Ranger fans so I'm beyond excited!

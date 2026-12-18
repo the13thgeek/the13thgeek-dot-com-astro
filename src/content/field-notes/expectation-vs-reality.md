@@ -13,13 +13,9 @@ wpSlug: "expectation-vs-reality"
 
 Today I had a friend over and we bought of one those cute Japanese DIY snack kits that lets us make edible miniatures of actual food. There are many variations, and we got the Donuts one.
 
-![](/assets/field-notes/japanese-diy-candy-kracie-poppin-cookin-doughnut-kit.webp)
-
 It was pretty straightforward and despite my limited Japanese I was able to read and follow the instructions at the back. It was a fun experience, but the caveat that I completely overlooked until it was time to decorate the tiny little donuts - they were not as easy as they look!
 
-![](/assets/field-notes/20210723_1057118589209922463229909.webp)
-
-Expectation vs Reality
+![](/assets/field-notes/20210723_1057118589209922463229909.webp "Expectation vs Reality")
 
 So there you have it - expectation vs reality, lol!
 

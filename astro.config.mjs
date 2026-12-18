@@ -3,6 +3,10 @@ import { defineConfig } from 'astro/config';
 
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
+import rehypeEmbeds from './src/lib/markdown/rehype-embeds';
+import rehypeFigures from './src/lib/markdown/rehype-figures';
+import rehypeImageSizes from './src/lib/markdown/rehype-image-sizes';
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,6 +26,13 @@ export default defineConfig({
         !page.endsWith('/about/'),      // redirect page, not real content
     }),
   ],
+  // Extra steps for every Markdown post, run in this order after Markdown becomes HTML (see each file):
+  // lone video/social links -> click-to-load players and link cards, images -> figures and galleries,
+  // then real width/height on every image. Fenced code (```js) is coloured by Shiki, built into Astro.
+  markdown: {
+    processor: satteri({ hastPlugins: [rehypeEmbeds, rehypeFigures, rehypeImageSizes] }),
+    shikiConfig: { theme: 'github-dark' },
+  },
   base: '/',
   // Keep the built HTML formatted so View Source is readable (Astro squashes it onto a few
   // long lines by default). GitHub Pages gzips responses, so the extra whitespace costs little.

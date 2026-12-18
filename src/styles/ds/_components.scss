@@ -183,11 +183,48 @@ a.tg-ticket__half:focus-visible { outline-offset: -6px; border-radius: var(--rad
 .tg-prose ol > li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: .1em; font: 800 .95em/1.6 var(--font-dot); color: var(--deep); }
 .tg-prose blockquote cite { display: block; margin-top: 8px; font-size: .9rem; font-weight: 500; font-style: normal; }
 .tg-prose kbd { font: 600 .85em/1 var(--font-sans); padding: 3px 7px; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: var(--radius-chip); background: var(--surface); }
-.tg-prose .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 10px; }
+/* Post images: every image is a <figure> (rehype-figures.ts); its title becomes the caption */
+.tg-prose figure img, .tg-prose figure video { height: auto; border-radius: var(--radius-md); }
+.tg-prose figure video { display: block; width: 100%; background: var(--chrome, #000); }
+
+/* Gallery: a list of only images. Square-ish tiles, ~3 across in the 68ch column, 2 on phones */
+.tg-prose .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 40%), 1fr)); gap: 10px; margin: 1.6em 0; }
+.tg-prose .gallery figure { margin: 0; }
 .tg-prose .gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.tg-prose .gallery figcaption { margin-top: 4px; font-size: .8rem; line-height: 1.4; }
+.tg-prose .gallery__zoom { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: var(--radius-md); cursor: zoom-in; }
+.tg-prose .gallery__zoom img { transition: filter .15s ease; }
+.tg-prose .gallery__zoom:hover img { filter: brightness(1.08); }
+
+/* Gallery zoom (scripts/field-notes-media.ts). Lives on <body>, so not inside .tg-prose */
+.lightbox { max-width: min(96vw, 1400px); max-height: 96vh; padding: var(--space-1); border: 0; border-radius: var(--radius-md); background: var(--chrome, #000); color: #f4f4f4; }
+.lightbox::backdrop { background: rgba(0, 0, 0, .8); }
+.lightbox figure { margin: 0; }
+.lightbox img { display: block; max-width: 100%; max-height: calc(96vh - 7rem); width: auto; height: auto; margin: 0 auto; border-radius: var(--radius-md); }
+.lightbox figcaption { margin-top: 8px; font-size: .95rem; line-height: 1.5; text-align: center; }
+.lightbox__close { display: flex; margin: 0 0 8px auto; padding: 10px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; }
+.lightbox__close svg { fill: currentColor; }
 .tg-prose .cap { margin-top: 8px; font-size: .9rem; color: var(--ink-muted); }
 .tg-prose .embed { aspect-ratio: 16/9; border-radius: var(--radius-md); overflow: hidden; background: var(--chrome, #000); }
 .tg-prose .embed .ph { height: 100%; display: grid; place-items: center; color: #ddd; font-weight: 600; }
+/* Click-to-load video (rehype-embeds.ts): a dark tile until someone presses play */
+.tg-prose .embed--video { margin: 1.6em 0; }
+.tg-prose .embed--video iframe { display: block; width: 100%; height: 100%; border: 0; }
+.tg-prose .embed__play { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: var(--space-2); text-align: center; text-decoration: none; color: #f4f4f4;
+  background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, .1), transparent 60%); }
+.tg-prose .embed__icon circle { fill: var(--accent); }
+.tg-prose .embed__icon path { fill: var(--on-accent); }
+.tg-prose .embed__play:hover .embed__icon, .tg-prose .embed__play:focus-visible .embed__icon { transform: scale(1.08); }
+.tg-prose .embed__icon { transition: transform .15s ease; }
+.tg-prose .embed__title { font-weight: 700; font-size: 1.1rem; line-height: 1.3; max-width: 40ch; }
+.tg-prose .embed__note { font-size: .85rem; opacity: .75; }
+
+/* Social post link card (Instagram, Facebook, X) */
+.tg-prose .embed-link a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--line); border-radius: var(--radius-md); text-decoration: none; color: var(--ink); background: var(--surface); }
+.tg-prose .embed-link a:hover { border-color: var(--accent); }
+.tg-prose .embed-link svg { flex: none; fill: var(--deep); }
+.tg-prose .embed-link span { display: flex; flex-direction: column; line-height: 1.3; }
+.tg-prose .embed-link small { font-size: .85rem; color: var(--ink-muted); }
 .tg-prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 .tg-prose caption { text-align: left; font-size: .9rem; color: var(--ink-muted); margin-bottom: 8px; }
 .tg-prose th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--accent); padding: 8px 12px 8px 0; }

@@ -15,13 +15,11 @@ I'm usually a low-key person so even if today's my birthday I wasn't planning an
 
 First thing in the morning I got a few beeps from my Tamagotchi and I thought that it's just hungry and needs some feeding, but this came up.
 
-![](/assets/field-notes/20210725_0837154963893318701688961.webp)
-
 It even played an 8-bit Happy Birthday tune!
 
 I gave them breakfast and sent them on their way to their parents as I won't be able to take care of them today. I had a plan with my roommate to go hiking but looks like he's got other plans in mind - we went out to watch Black Widow in the theatre!
 
-https://www.youtube.com/watch?v=ybji16u608U
+[Marvel Studios' Black Widow | Official Trailer](https://www.youtube.com/watch?v=ybji16u608U)
 
 Black Widow
 
@@ -35,23 +33,17 @@ It's a great experience - considering this was something I used to do a lot befo
 
 After the movie we drove to a fancy bakery and he got me this scrumptious Oreo cheesecake! 🥰 He knows me a little too well! 😁
 
-![](/assets/field-notes/20210725_2323598001035462480352616.webp)
-
-I've been fighting the temptation all day to eat this as soon as I got it.
+![](/assets/field-notes/20210725_2323598001035462480352616.webp "I've been fighting the temptation all day to eat this as soon as I got it.")
 
 We've been driving around in his flashy convertible and I think that's the best part of the whole thing! He loves his car and he usually uses his other vehicle when he's driving with other people, so the fact that I get to be in it is something I appreciated. Easily my best birthday ride!
 
 Later in the day some of my friends came out of the woodwork and called me to say they're picking me up and we're going somewhere. Surprise - it's a birthday patio dinner!
 
-![](/assets/field-notes/20210725_2107396427302310998537353.webp)
-
-_We're all fully-vaccinated so we're good_!
+![](/assets/field-notes/20210725_2107396427302310998537353.webp "We're all fully-vaccinated so we're good!")
 
 They got me a birthday cake to go with it as well!
 
-![](/assets/field-notes/214331847_1023250438486986_8598852330937917692_n.webp)
-
-I'm a happy camper!
+![](/assets/field-notes/214331847_1023250438486986_8598852330937917692_n.webp "I'm a happy camper!")
 
 Just like the movie theatres, I have not been dining out with people for such a long time and it feels so good being able to go out with friends again and hang out like before.
 
@@ -59,7 +51,7 @@ Looking forward to more things opening up, but it's great to celebrate this spec
 
 The surprises didn't end there - my friends from across the border made sure I won't finish this special day without tearing up!
 
-https://www.instagram.com/p/CRxkJipgYrU/
+[View this post on Instagram](https://www.instagram.com/p/CRxkJipgYrU/)
 
 They made a video greeting!!
 

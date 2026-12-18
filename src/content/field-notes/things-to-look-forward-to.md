@@ -17,7 +17,7 @@ I've already began to think of things to start writing about, and what's on my h
 
 ## Web Unleashed 2019
 
-https://vimeo.com/296057059
+[Web Unleashed highlight video](https://vimeo.com/296057059)
 
 I'm a Web Dev geek at heart. I primarily develop front-end (and occasional back-end) projects in PHP, SQL, jQuery and the likes, but this year I'm planning to expand into learning the React and Gatsby frameworks. I know they've been around for a while but for the longest time I've been too happy with doing server-side programming that I somehow lost track of all these new trends. Obviously I don't want to be left behind. The Web moves at a rapid pace, and staying afloat is supposed to be something I'm good at. Might as well start now than never!
 
@@ -49,7 +49,7 @@ Too bad Morphicon only happens once every two years, but it's good in a way that
 
 ![](/assets/field-notes/merlion.webp)
 
-Photo by [Bjørn Christian Tørrissen](http://bjornfree.com/galleries.html)
+Photo by [Bjørn Christian Tørrissen](https://bjornfree.com/galleries.html)
 
 As much as I wanted to go back to Japan, I'm planning to skip it for 2020 to avoid the crazy Olympics crowd. Japan is crowded enough on its own without any big events, much less the Olympics.
 

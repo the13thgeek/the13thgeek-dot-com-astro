@@ -27,17 +27,13 @@ The last few bits were basically to find an apartment in Toronto and grab plane 
 
 April 1st was the big day.
 
-![](/assets/field-notes/ywg-cookie-monster.webp)
-
-Thank you for the 12 years, Winnipeg!
+![](/assets/field-notes/ywg-cookie-monster.webp "Thank you for the 12 years, Winnipeg!")
 
 I have a friend in Toronto who was nice enough to let us stay in his place for the first few days while we look for a new apartment. Luckily we managed to score a 2BR right within downtown!
 
 We just moved in to our new unit today and for now it looks like a college dorm. My room is basically empty, save for me two suitcases worth of clothes and my work backpack, but as soon as my stuff from Winnipeg arrives it should start feeling like home.
 
-![](/assets/field-notes/the13thgeek-yyz.webp)
-
-Made it to Toronto! Cheers!
+![](/assets/field-notes/the13thgeek-yyz.webp "Made it to Toronto! Cheers!")
 
 2021 has been a rough year for me, and in the end I'm glad that I survived and now I can move on to put everything behind me and start anew. Here's to new beginnings!
 

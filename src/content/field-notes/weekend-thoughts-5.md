@@ -1,6 +1,6 @@
 ---
 title: "Weekend Thoughts #5"
-excerpt: "Well, that's a wrap for this year's New York Comic Con! _(well, for me at least...)_ It's still technically on-going on its 4th and last day, but here I am at…"
+excerpt: "Well, that's a wrap for this year's New York Comic Con! (well, for me at least...) It's still technically on-going on its 4th and last day, but here I am at…"
 readingTime: 4
 pubDate: 2019-10-07T01:19:00.000Z
 author: "the13thgeek"

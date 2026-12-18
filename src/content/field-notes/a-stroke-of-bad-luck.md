@@ -25,9 +25,7 @@ Now I'm on my call 4 out of I-don't-know-how-many-more awkward phone calls I hav
 
 I ordered a few action figure props from a propmaker online, and after waiting for it to arrive in the mail for so long...
 
-![](/assets/field-notes/empty-box.webp)
-
-That's right. There's nothing in it!
+![](/assets/field-notes/empty-box.webp "That's right. There's nothing in it!")
 
 I checked every nook and cranny in the box... it looks like they may have sent the empty box by mistake. I contacted them and while they're willing to re-send another one, they informed me that I will have to wait as they are going on a break for a week or so...
 

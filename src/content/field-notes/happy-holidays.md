@@ -17,8 +17,6 @@ Hope everyone's enjoying the festive season! :D
 
 Finally, I found the time to write again after the crazy holiday season. I've been going double-down on my bedroom as I've been acquiring new Hue lights for my little "smart room" and I'm liking my little setup so far.
 
-![](/assets/field-notes/20191225_142844-1.webp)
-
 Currently I have two play bars on two corners of my room, an LED strip just right above the windows and the table lamp. Everything's capable of changing colours and I've already made several predefined scenes and routines. Looks like I'm starting the descent into the Hue rabbit hole, but its crazy expensive prices are making me hold off on a bit and set up several price trackers.
 
 The LED strip is driving me nuts as the power supply is emitting a low-but-disturbing buzz/whining sound on a few lighting setups. I recently had it RMA'ed from Best Buy (where I got them from) but the replacement still has the buzz on it. It's possibly a power supply issue. I'm looking online for people encountering similar issues and I'm considering contacting Philips probably right after the holidays.
