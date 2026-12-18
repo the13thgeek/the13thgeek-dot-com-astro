@@ -52,19 +52,19 @@ For a chibi figure, Voltes V has a pretty wide array of articulation points.
 *   The panels in front of the Volt Lander can fold up to reveal a pair of powerful drills, just like in the series!
 *   The V part of the torso can be removed when Voltes V is using the Laser Sword for a more realistic effect!
 
-*   [![Chibi Voltes V with both arms stretched out](/assets/field-notes/20190823_203243.webp)](/assets/field-notes/20190823_203243.webp)
+*   ![Chibi Voltes V with both arms stretched out](/assets/field-notes/20190823_203243.webp)
     
-*   [![Chibi Voltes V mid-kick, showing its leg articulation](/assets/field-notes/20190823_203326.webp)](/assets/field-notes/20190823_203326.webp)
+*   ![Chibi Voltes V mid-kick, showing its leg articulation](/assets/field-notes/20190823_203326.webp)
     
-*   [![Chibi Voltes V crouching low, viewed from above](/assets/field-notes/20190823_203420.webp)](/assets/field-notes/20190823_203420.webp)
+*   ![Chibi Voltes V crouching low, viewed from above](/assets/field-notes/20190823_203420.webp)
     
-*   [![Chibi Voltes V doing the splits](/assets/field-notes/20190823_203445.webp)](/assets/field-notes/20190823_203445.webp)
+*   ![Chibi Voltes V doing the splits](/assets/field-notes/20190823_203445.webp)
     
-*   [![Close-up of the chibi Voltes V head and chest crest](/assets/field-notes/20190823_203517.webp)](/assets/field-notes/20190823_203517.webp)
+*   ![Close-up of the chibi Voltes V head and chest crest](/assets/field-notes/20190823_203517.webp)
     
-*   [![Close-up of the waist and yellow belt piece](/assets/field-notes/20190823_203537.webp)](/assets/field-notes/20190823_203537.webp)
+*   ![Close-up of the waist and yellow belt piece](/assets/field-notes/20190823_203537.webp)
     
-*   [![Close-up of the feet, with the screws of the Volt Lander visible](/assets/field-notes/20190823_203830.webp)](/assets/field-notes/20190823_203830.webp)
+*   ![Close-up of the feet, with the screws of the Volt Lander visible](/assets/field-notes/20190823_203830.webp)
     
 
 For the most part I'll most likely display them in the combined form, so I'm keeping them like this. It makes a good office desk display!

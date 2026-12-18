@@ -76,9 +76,7 @@ I made the mistake of not coming here early enough as there's a already a huge c
 
 After walking the trails and the incline, I made my way back to Maruyama Park to wrap up the day and join in the hanami festivities.
 
-[![People having hanami picnics on red mats under cherry trees, beside a lantern post](/assets/field-notes/20180331_172048.webp)](/assets/field-notes/20180331_172048.webp)
-
-Flower-watching in Japan (花見; hanami)
+![People having hanami picnics on red mats under cherry trees, beside a lantern post](/assets/field-notes/20180331_172048.webp "Flower-watching in Japan (花見; hanami)")
 
 I spent my last few days back in Tokyo, where the blooming season has passed and rain is starting to become more frequent. I spent my last day in Sumida Ward where I caught the last few blossoms in Asakusa.
 
