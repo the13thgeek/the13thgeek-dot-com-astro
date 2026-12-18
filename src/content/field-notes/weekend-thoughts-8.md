@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["Cool Stuff", "diorama", "kamen-rider", "power-rangers"]
 featuredImage: "/assets/field-notes/70623113_10156155771926058_4466397986452144128_o.webp"
+featuredImageAlt: "My 1:400 scale model airport with ANA, Air France, British Airways and Hawaiian planes"
 wpId: 704
 wpSlug: "weekend-thoughts-8"
 ---
@@ -17,7 +18,7 @@ I got myself some smart-home stuff - a Philips Hue LED strip (thinking of using 
 
 Speaking of which, I just realized I never really wrote about this. I'm actually a low-key aviation enthusiast growing up. I love planes, airports and aviation in general. I just recently started collecting some 1:400 scale airplane models and set up a small airport in my room!
 
-![](/assets/field-notes/70623113_10156155771926058_4466397986452144128_o.webp)
+![My 1:400 scale model airport with ANA, Air France, British Airways and Hawaiian planes](/assets/field-notes/70623113_10156155771926058_4466397986452144128_o.webp)
 
 * * *
 
@@ -27,7 +28,7 @@ Three years later, I began to realize how much I wanted to get on with it when I
 
 However, with the help of a few friends online I managed to secure all 3 years' worth of the hardcovers of this amazing comic series!
 
-![](/assets/field-notes/mmprhc.webp)
+![Three Mighty Morphin Power Rangers hardcover comic collections](/assets/field-notes/mmprhc.webp)
 
 The reviews have been amazing, and the fact that they're hardbound sealed the deal for me, and next year I won't miss out again. I can't wait for these books to arrive in the mail and start catching up!
 
@@ -43,7 +44,7 @@ One traded a Ralts with me, and another one gave me a Dawn stone. Whew!! What wo
 
 My last Black Friday haul was unexpected - one of my friends hooked me up with a contact who works at a local wireless store and managed to help me get an irresistible deal to upgrade my phone from a Galaxy S9 to a Note 10+!
 
-![](/assets/field-notes/20191201_171302.webp)
+![My new Galaxy Note10 with a handwritten #treatyourself note on screen](/assets/field-notes/20191201_171302.webp)
 
 I've always wanted a Note since I find the stylus useful and with the help of some apps, get to practice my artistic skills that were lost in grade school. I've been eyeing on the Note 10+ since it was announced due to its new camera with the new lenses and features but I couldn't find an affordable deal until now.
 
@@ -53,9 +54,9 @@ Once again, what would I be without my friends? :)
 
 Remember that Corned Beef hoodie from the Kamen Rider series I've been trying to acquire for cosplay purposes? It's en route in the mail!
 
-![](/assets/field-notes/cornedbeef-1.webp)
+![Kamen Rider Zero-One character wearing the red Corned Beef hoodie](/assets/field-notes/cornedbeef-1.webp)
 
-![](/assets/field-notes/cornedbeef-2.webp)
+![A model wearing the red Corned Beef hoodie](/assets/field-notes/cornedbeef-2.webp)
 
 If anyone's wondering, I got them off the Japanese P-Bandai site through a middleman service.
 

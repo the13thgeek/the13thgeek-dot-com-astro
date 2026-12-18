@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["Cool Stuff", "games", "tech"]
 featuredImage: "/assets/field-notes/gw4c.webp"
+featuredImageAlt: "Close-up of a Galaxy Watch4 Classic"
 wpId: 879
 wpSlug: "weekend-thoughts-10"
 ---
@@ -29,7 +30,7 @@ Did anyone watch the latest Galaxy Unpacked event? While I'm disappointed that t
 
 I did however, set my eyes on the new Fold. It looks promising, and with the big screen and the (not-native) S-Pen support, it could very well be my next phone if ever I decide to upgrade in the future. The foldable tech is still too young and the under-display camera could still use another year to improve.
 
-![](/assets/field-notes/gw4c.webp "Galaxy Watch4 Classic")
+![Promotional shot of the Galaxy Watch4 Classic](/assets/field-notes/gw4c.webp "Galaxy Watch4 Classic")
 
 But I think now is the right time for me to get a smart watch after a few years of toying with the idea, so I preordered the new Galaxy Watch4 Classic. I initially picked the 46mm one, but after trying on a few sample units at the mall I figured it's too huge for my skinny wrists so I downgraded to the 42mm one. There's a huge difference in battery size, so I hope I could make mine last for 40 hrs like what Samsung has been advertising. I charge my Note 10+ every evening, so maybe it won't be such a huge issue.
 
@@ -45,7 +46,7 @@ I've looked at smartphone armbands and I toyed with the idea of getting one but 
 
 I went to the mall earlier to see if they have some off-the-shelf armbands I could check - same problem, but within the same section I found these "running belts" and I had no idea they exist! I thought runners usually either go with armbands or fanny packs!
 
-![](/assets/field-notes/20210822_1849074298417107103334212.webp)
+![A FlipBelt Classic running belt in its packaging](/assets/field-notes/20210822_1849074298417107103334212.webp)
 
 I tried to fit my Note 10+ in it and it worked! I tried wearing it at home and do a few quick laps in the hallway and it looks like the problem is solved! The other plus side is I can keep other things in it as well!
 

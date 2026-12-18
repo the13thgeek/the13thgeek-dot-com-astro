@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["(mis)adventures"]
 tags: ["test", "hello world"]
 featuredImage: "/assets/field-notes/hello-world-featured.webp"
+featuredImageAlt: "My desk with a sketched site map on paper, a backlit keyboard, succulents and a Leon Kennedy Nendoroid"
 sanityId: "136dd116-dd12-49c6-a2ec-53c1f8446fa6"
 ---
 

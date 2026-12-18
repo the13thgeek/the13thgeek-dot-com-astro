@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Events"]
 tags: ["friends", "wedding"]
 featuredImage: "/assets/field-notes/nkmhme-19203171168417145814.webp"
+featuredImageAlt: "Me in a suit with the bride and groom at the photo booth, holding funny speech-bubble signs"
 wpId: 855
 wpSlug: "the-groomsman-2"
 ---

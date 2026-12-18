@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Events"]
 tags: ["event", "nycc", "power-morphicon", "travel"]
 featuredImage: "/assets/field-notes/nycc.webp"
+featuredImageAlt: "A cosplayer in white robot armour under the New York Comic Con entrance sign"
 wpId: 36
 wpSlug: "things-to-look-forward-to"
 ---
@@ -27,7 +28,7 @@ The event should present many networking opportunities as well. To be honest I s
 
 ## New York Comic Con 2019
 
-![](/assets/field-notes/nycc.webp)
+![A cosplayer in white robot armour under the New York Comic Con entrance sign](/assets/field-notes/nycc.webp)
 
 That's right! It'll be my first time attending NYCC and my first time in New York as well. Myself and a friend got fortunate in scoring Thursday to Saturday passes so we'll be flying in to New York for the convention weekend. We're planning to attend the convention during the day and do some sight-seeing in the evenings.
 
@@ -37,7 +38,7 @@ I've made new friends over at last year's Power Morphicon and for NYCC they've s
 
 ## Power Morphicon
 
-![](/assets/field-notes/2018-events.webp)
+![Collage of photos with fellow Ranger cosplayers from Power Morphicon](/assets/field-notes/2018-events.webp)
 
 This one's not until September 2020, but I've already secured my weekend passes. This is one of the biggest events I'll never miss!
 
@@ -47,7 +48,7 @@ Too bad Morphicon only happens once every two years, but it's good in a way that
 
 ## Possible Asian trip?
 
-![](/assets/field-notes/merlion.webp)
+![The Merlion statue spouting water in Singapore](/assets/field-notes/merlion.webp)
 
 Photo by [Bjørn Christian Tørrissen](https://bjornfree.com/galleries.html)
 

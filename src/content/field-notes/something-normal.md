@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Events", "Journal"]
 tags: ["birthday", "friends"]
 featuredImage: "/assets/field-notes/20210725_0837154963893318701688961.webp"
+featuredImageAlt: "A Tamagotchi showing a Happy Birthday screen"
 wpId: 830
 wpSlug: "something-normal"
 ---
@@ -33,17 +34,17 @@ It's a great experience - considering this was something I used to do a lot befo
 
 After the movie we drove to a fancy bakery and he got me this scrumptious Oreo cheesecake! 🥰 He knows me a little too well! 😁
 
-![](/assets/field-notes/20210725_2323598001035462480352616.webp "I've been fighting the temptation all day to eat this as soon as I got it.")
+![An Oreo cheesecake cup topped with whipped cream and cookie crumbs](/assets/field-notes/20210725_2323598001035462480352616.webp "I've been fighting the temptation all day to eat this as soon as I got it.")
 
 We've been driving around in his flashy convertible and I think that's the best part of the whole thing! He loves his car and he usually uses his other vehicle when he's driving with other people, so the fact that I get to be in it is something I appreciated. Easily my best birthday ride!
 
 Later in the day some of my friends came out of the woodwork and called me to say they're picking me up and we're going somewhere. Surprise - it's a birthday patio dinner!
 
-![](/assets/field-notes/20210725_2107396427302310998537353.webp "We're all fully-vaccinated so we're good!")
+![Selfie with a table of friends at a Hooters patio, plates of wings and nachos](/assets/field-notes/20210725_2107396427302310998537353.webp "We're all fully-vaccinated so we're good!")
 
 They got me a birthday cake to go with it as well!
 
-![](/assets/field-notes/214331847_1023250438486986_8598852330937917692_n.webp "I'm a happy camper!")
+![Me giving two thumbs up behind a birthday cake, wings and nachos](/assets/field-notes/214331847_1023250438486986_8598852330937917692_n.webp "I'm a happy camper!")
 
 Just like the movie theatres, I have not been dining out with people for such a long time and it feels so good being able to go out with friends again and hang out like before.
 

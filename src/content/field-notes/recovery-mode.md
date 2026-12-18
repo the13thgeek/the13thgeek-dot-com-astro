@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["(mis)adventures"]
 tags: ["surgery"]
 featuredImage: "/assets/field-notes/recovery-mode-featured.webp"
+featuredImageAlt: "My red running shoes on the pavement beside a red maple leaf"
 sanityId: "4c1dbaad-599b-4ffd-859a-704181a117dc"
 ---
 

@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Toy Photography"]
 tags: ["one-punch-man", "power-rangers", "star-wars", "super-sentai", "toys"]
 featuredImage: "/assets/field-notes/red-ranger-saitama.webp"
+featuredImageAlt: "Action figures of the Mighty Morphin Red Ranger and Saitama bumping fists, with toppled Stormtroopers behind them"
 wpId: 448
 wpSlug: "action-figure-crossover-vol-1-red-ranger-saitama"
 ---

@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Events", "Journal"]
 tags: ["event", "gatsbyjs", "programming", "toronto", "travel", "web-dev", "web-unleashed-2019"]
 featuredImage: "/assets/field-notes/workshop-0.webp"
+featuredImageAlt: "Web Unleashed workshop sign for Building Modern React Websites with Gatsby.js with Wes Bos"
 wpId: 403
 wpSlug: "getting-my-hands-dirty-with-gatsbyjs"
 ---
@@ -17,17 +18,17 @@ My employer is awesome enough to let me attend a Web Developer-focused conferenc
 
 Our workshop for today is led by [Wes Bos](https://wesbos.com/), and based off my acquaintances he's a good instructor so I did not pass up the opportunity.
 
-![](/assets/field-notes/workshop-0.webp "'This includes you, WordPress devs!\" Hey, that's me! :D")
+![Web Unleashed workshop sign for Building Modern React Websites with Gatsby.js with Wes Bos](/assets/field-notes/workshop-0.webp "'This includes you, WordPress devs!\" Hey, that's me! :D")
 
-![](/assets/field-notes/workshop-1.webp "Setting up my dev environment")
+![My laptop with a terminal open in the workshop room, Wes presenting at the front](/assets/field-notes/workshop-1.webp "Setting up my dev environment")
 
 Wes has provided clear instructions on how to set up our workshop dev environment but I had a very rocky start as I was unable to get my Gatsby environment completely set up. Every time I try to run the `npm install` command it throws me an error about the missing `pngquant` library.
 
-![](/assets/field-notes/workshop-2.webp "This error threw me off tracks for a good half an hour!")
+![Terminal showing npm errors from the pngquant-bin postinstall script](/assets/field-notes/workshop-2.webp "This error threw me off tracks for a good half an hour!")
 
 Wes tried his best to assist and based off the answers we saw on StackOverflow, the error is mostly fixed by installing the latest version of Microsoft's _Visual Studio Community Edition_ so I jumped right away to the Microsoft site and was bewildered that the whole thing requires a download of a couple of gigabytes!
 
-![](/assets/field-notes/workshop-3.webp)
+![Visual Studio Community 2019 installer downloading 1.12 GB](/assets/field-notes/workshop-3.webp)
 
 Figured that this is probably my last hope in getting this thing sorted, I took the gamble and downloaded the whole thing while Wes began his lecture introduction. The idea of being left behind in a coding workshop, specifically on something I have little knowledge of terrifies me, so I had my fingers crossed the whole time while Visual Studio installs itself on my laptop.
 
@@ -45,7 +46,7 @@ First impressions with Gatsby:
 *   I like the modular approach to things - reminds me of my old projects when I was still learning Visual Basic back in university.
 *   Converting `<a href>` to `<Link to>` reminds me of .NET when converting a Page Control into a Server Control `runat="server"`; and I like that it supports an `activeClassName`. I had to do some witchcraft in PHP to make that work!
 
-![](/assets/field-notes/workshop-4.webp "Lunch!")
+![Boxed lunch with a salad, sandwich, apple and a can of pop on the workshop table](/assets/field-notes/workshop-4.webp "Lunch!")
 
 Just right after lunch time I was surprised at how quick we were able to build a functional 4-page website that loads lightning-fast. It gives me the impression that all the pages are coded in a single HTML file and it's just using some JavaScript wizardry to render content on the page.
 
@@ -124,8 +125,8 @@ I think I spent the most time changing the GraphQL code. To be honest I'm still 
 
 He distributed some of his trademark stickers and pencils to everyone at the workshop. It makes a good set of souvenirs!
 
-*   ![](/assets/field-notes/wesbos-pencil.webp "\"Never stop making things\" - from your friend Wes Bos")
-*   ![](/assets/field-notes/wesbos-stickers.webp "Bos Stickers!")
+*   ![A Bos Stickers pack and a pencil printed 'Never stop making things, from your friend Wes Bos'](/assets/field-notes/wesbos-pencil.webp "\"Never stop making things\" - from your friend Wes Bos")
+*   ![A bag of Bos Stickers with the pencil, sitting on my laptop](/assets/field-notes/wesbos-stickers.webp "Bos Stickers!")
 
 It was a lot to take in, but at the end of the session I didn't feel overwhelmed at all. I began thinking of any possible best use-cases where I can try and start implementing Gatsby (on a smaller scale to start, of course) in my future projects. I may not completely understand 100% of what we did today, it's a good jumpstart. That's how I learned HTML back then anyway - I saved "existing" HTML codes from sites that I like and I tried to tinker and play around with it.
 
@@ -133,4 +134,4 @@ Also, I'd like to thank the hotel's charging station for saving my \[phone's\] l
 
 I'm ready for all the fun topics for the conference in the next two days! Bring it on!!
 
-![](/assets/field-notes/korean-bbq.webp "Wrapped up my first day in Toronto with some good Korean BBQ. Hey, I earned it! :P")
+![Trays of marinated beef and short ribs with rice and dipping sauces at Korean BBQ](/assets/field-notes/korean-bbq.webp "Wrapped up my first day in Toronto with some good Korean BBQ. Hey, I earned it! :P")

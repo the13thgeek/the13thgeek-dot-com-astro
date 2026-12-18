@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Journal"]
 tags: ["food", "friends", "power-rangers", "tech"]
 featuredImage: "/assets/field-notes/20210829_174450329090400162784299.webp"
+featuredImageAlt: "Picnic table with eclairs, cookies and a teddy bear"
 wpId: 955
 wpSlug: "weekend-thoughts-11"
 ---
@@ -29,7 +30,7 @@ Yesterday was August 28th, aka Power Rangers Day for us fans, as the very first 
 
 Several years later, not only I have 1 but 4 different Ranger costumes!
 
-![](/assets/field-notes/img_20210828_095929_7817713916861584415369.webp "There's really just 4 in here, the other 2 are \"variants\" of Mighty Morphin' Red Ranger (bottom right).")
+![Collage of six of my red Power Ranger cosplays](/assets/field-notes/img_20210828_095929_7817713916861584415369.webp "There's really just 4 in here, the other 2 are \"variants\" of Mighty Morphin' Red Ranger (bottom right).")
 
 Happy Power Rangers Day, fellow ranger nerds!
 

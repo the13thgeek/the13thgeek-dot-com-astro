@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Cool Stuff"]
 tags: ["tamagotchi", "tech"]
 featuredImage: "/assets/field-notes/20210907_1553121445255645424952003.webp"
+featuredImageAlt: "My hand holding the boxed Tamagotchi Smart 25th Anniversary edition in white"
 wpId: 992
 wpSlug: "tamagotchi-smart-2"
 ---

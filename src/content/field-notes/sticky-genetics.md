@@ -7,6 +7,7 @@ author: "the13thgeek"
 categories: ["Cool Stuff"]
 tags: ["tamagotchi"]
 featuredImage: "/assets/field-notes/famtree.webp"
+featuredImageAlt: "Tamagotchi family tree screen showing five generations of characters"
 wpId: 79
 wpSlug: "sticky-genetics"
 ---
@@ -19,7 +20,7 @@ This new version features _genetics_, a very interesting concept. As the charact
 
 Speaking of which, I have these set of ears that I had since the first generation, and I'm currently on the fifth generation and it's been sticking around and it doesn't look like it's going away any time soon.
 
-![](/assets/field-notes/famtree.webp)
+![Tamagotchi family tree screen showing five generations of characters](/assets/field-notes/famtree.webp)
 
 People have been trying to figure out "theories" on how they can control the character's growth (ie _specifically pick out characteristics they wanted to inherit_) but it looks like it's all RNG-based so far. In my case, really bad RNG.
 
