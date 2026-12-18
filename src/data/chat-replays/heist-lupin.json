@@ -1,0 +1,22 @@
+{
+  "title": "The Lupin Protocol, one second ahead of a wrong guess",
+  "date": "Jun 21, 2026",
+  "note": "Real chat, sped up. Viewer names are made up.",
+  "users": {
+    "lowtidelullaby": {"color": "#f2c14e"},
+    "pixelmochi": {"color": "#2ec4c9"},
+    "stardustvault": {"color": "#2ec4c9"},
+    "the13throBOT": {"color": "#ff7eb6", "bot": true}
+  },
+  "lines": [
+    [0, "lowtidelullaby", "!steal glasswing"],
+    [1, "the13throBOT", "💎 No alarms. No hesitation. @lowtidelullaby simply replaces @glasswing's possession with absence."],
+    [18, "stardustvault", "!steal lowtidelullaby"],
+    [19, "the13throBOT", "🎭💎 The Lupin Protocol pays off. @stardustvault lifts the Black Diamond from @lowtidelullaby like it was nothing."],
+    [19, "pixelmochi", "!steal lowtidelullaby"],
+    [20, "the13throBOT", "❌ The accusation collapses under inspection. @lowtidelullaby is cleared of all involvement — and rewarded for it."],
+    [32, "pixelmochi", "Naisu"],
+    [34, "stardustvault", "!pass pixelmochi"],
+    [35, "the13throBOT", "💎 The Black Diamond changes hands within Sigma Collective. @stardustvault passes to @pixelmochi. Smart play!"]
+  ]
+}

@@ -219,6 +219,25 @@ a.tg-ticket__half:focus-visible { outline-offset: -6px; border-radius: var(--rad
 .tg-prose .embed__title { font-weight: 700; font-size: 1.1rem; line-height: 1.3; max-width: 40ch; }
 .tg-prose .embed__note { font-size: .85rem; opacity: .75; }
 
+/* Chat replay (rehype-chat-replays.ts + scripts/chat-replay.ts): a plain Twitch-style chat box.
+   Commands (!grab) and bot narration are monospace, like a text adventure; normal chatter stays in the site font. */
+.tg-prose .chat { margin: 1.6em 0; }
+.tg-prose .chat__box { border-radius: var(--radius-md); overflow: hidden; background: #18181b; color: #efeff1; }
+.tg-prose .chat__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid #2f2f35;
+  font: 700 .75rem/1 var(--font-sans); letter-spacing: 1px; text-transform: uppercase; color: #adadb8; }
+.tg-prose .chat__btn { padding: 6px 10px; border: 0; border-radius: var(--radius-chip); background: #2f2f35; color: #efeff1; font: 600 .75rem/1 var(--font-sans); cursor: pointer; }
+.tg-prose .chat__btn:hover { background: #3a3a44; }
+/* Fixed height so the page doesn't jump while lines appear; scrolls like real chat */
+.tg-prose ol.chat__log { height: 20rem; margin: 0; padding: 10px 14px; overflow-y: auto; font-size: .9rem; line-height: 1.5; }
+.tg-prose ol.chat__log > li { padding: 3px 0; overflow-wrap: anywhere; }
+.tg-prose ol.chat__log > li::before { content: none; }
+.tg-prose .chat__user { font-weight: 700; }
+.tg-prose .chat__line--cmd .chat__msg, .tg-prose .chat__line--bot .chat__msg { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; font-size: .95em; }
+.tg-prose .chat__line--bot .chat__msg { color: #d3d3d9; }
+.tg-prose .chat__at { font-weight: 700; color: #fff; }
+.tg-prose .chat__line.is-pending { display: none; }
+.tg-prose .chat figcaption small { color: var(--ink-muted); }
+
 /* Social post link card (Instagram, Facebook, X) */
 .tg-prose .embed-link a { display: inline-flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--line); border-radius: var(--radius-md); text-decoration: none; color: var(--ink); background: var(--surface); }
 .tg-prose .embed-link a:hover { border-color: var(--accent); }

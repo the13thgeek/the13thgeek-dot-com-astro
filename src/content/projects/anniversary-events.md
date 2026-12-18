@@ -142,7 +142,13 @@ The Supersonic Showdown event rewarded whoever was watching closest. For the fou
 
 There’s only one resource - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity.
 
+[A steal-back in a round’s final minute](replay:heist-steal-back)
+
 Players joined with `!tourney` and are sorted on whichever faction had the fewest members. The Black Market added chaos. A [channel-point](term:channel-points) [redeem](term:redeem) delivers a random item to the player via a whisper: a Lupin Protocol for boosted steal odds, a Smokescreen that blocks one steal attempt, Insurance that saves a fumble, Intel that reveals the holder’s syndicate, a Firewall that fakes it, or a Flashpoint that drops the Diamond on the spot.
+
+[The Lupin Protocol, one second ahead of a wrong guess](replay:heist-lupin)
+
+[A Smokescreen, and the review that followed](replay:heist-smokescreen)
 
 ### Patch notes, mid-event
 
@@ -157,6 +163,10 @@ By the later phases, defensive items were stacking up and the smallest syndicate
 ### A storyteller, not an AI
 
 The heist’s narrator, the13throBOT, runs on scripted lines, not generative AI. Every outcome has its own set: a clean steal, a fumble, passing to someone who isn’t registered, grabbing a Diamond the players already hold. That keeps it instant and always right about the game state, and it lets me write the jokes. “Bold of @username to pass something they’re not holding. The crew is concerned...”
+
+Put together, the Heist plays like an old-school text adventure: no graphics, just a verb, a target and a narrator. Except this narrator is an over-eager dungeon master with an attitude, who breaks character whenever it feels like it.
+
+[A Flashpoint, then six grabs in three seconds](replay:heist-flashpoint)
 
 ### The finish
 

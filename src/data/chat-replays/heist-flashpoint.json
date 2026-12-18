@@ -1,0 +1,36 @@
+{
+  "title": "A Flashpoint, then six grabs in three seconds",
+  "date": "Jul 21, 2026",
+  "note": "Real chat, sped up. Viewer names are made up.",
+  "users": {
+    "captainkumquat": {"color": "#f2c14e"},
+    "cometcassette": {"color": "#c77dff"},
+    "emberwolf_77": {"color": "#c77dff"},
+    "neonsardine": {"color": "#2ec4c9"},
+    "pixelmochi": {"color": "#2ec4c9"},
+    "stardustvault": {"color": "#2ec4c9"},
+    "the13throBOT": {"color": "#ff7eb6", "bot": true}
+  },
+  "lines": [
+    [0, "emberwolf_77", "!steal @foxglove_jr"],
+    [1, "the13throBOT", "💎 A blink is all it takes. @emberwolf_77 leaves @foxglove_jr holding nothing but history."],
+    [1, "the13throBOT", "⚠️🚨 @neonsardine triggered a Flashpoint! @emberwolf_77 barely had time to react. The Black Diamond is on the floor and it's anyone's game!!"],
+    [8, "pixelmochi", "!grab"],
+    [9, "stardustvault", "!grab"],
+    [10, "cometcassette", "!grab"],
+    [10, "the13throBOT", "💎 The Black Diamond doesn't stay on the floor for long. @pixelmochi gets there first. Sigma Collective has 30 minutes before the trace locks in!"],
+    [10, "the13throBOT", "@stardustvault steps into the gallery just in time to miss everything important."],
+    [10, "captainkumquat", "!grab"],
+    [10, "the13throBOT", "No sparkle. No trace. @cometcassette finds only the aftermath of a successful grab."],
+    [10, "emberwolf_77", "!grab"],
+    [11, "neonsardine", "!grab"],
+    [11, "the13throBOT", "@emberwolf_77 steps into the gallery just in time to miss everything important."],
+    [11, "the13throBOT", "@captainkumquat steps into the gallery just in time to miss everything important."],
+    [11, "the13throBOT", "@neonsardine checks the floor... checks again... yeah, it's gone."],
+    [25, "emberwolf_77", "!pass @cometcassette"],
+    [26, "the13throBOT", "❌ SYSTEM OVERRIDE: You cannot pass what you are not holding. Nice try, @emberwolf_77."],
+    [60, "cometcassette", "!steal @emberwolf_77"],
+    [61, "the13throBOT", "❌ SYSTEM NOTE: teammates cannot be targeted. @cometcassette has been gently corrected."],
+    [63, "cometcassette", "Oh wait. wrong"]
+  ]
+}
