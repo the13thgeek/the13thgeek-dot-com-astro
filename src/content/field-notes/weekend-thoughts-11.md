@@ -13,8 +13,6 @@ wpSlug: "weekend-thoughts-11"
 
 I did some more eating today - it's the baptism party for my coworkers baby and they had a small gathering at a park in the city.
 
-![](/assets/field-notes/20210829_174450329090400162784299.webp)
-
 Considering I just had some poutine and rollesque ice cream last night, I think I've had my fill of sugar for the next few days.
 
 * * *
@@ -31,9 +29,7 @@ Yesterday was August 28th, aka Power Rangers Day for us fans, as the very first 
 
 Several years later, not only I have 1 but 4 different Ranger costumes!
 
-![](/assets/field-notes/img_20210828_095929_7817713916861584415369.webp)
-
-There's really just 4 in here, the other 2 are "variants" of Mighty Morphin' Red Ranger (bottom right).
+![](/assets/field-notes/img_20210828_095929_7817713916861584415369.webp "There's really just 4 in here, the other 2 are \"variants\" of Mighty Morphin' Red Ranger (bottom right).")
 
 Happy Power Rangers Day, fellow ranger nerds!
 
@@ -41,4 +37,4 @@ Happy Power Rangers Day, fellow ranger nerds!
 
 Ahhhh another Monday coming up. Weekends should be really be at least 3 days!!
 
-https://www.youtube.com/watch?v=SsmVgoXDq2w
+[The Bangles - Manic Monday (Official Video)](https://www.youtube.com/watch?v=SsmVgoXDq2w)

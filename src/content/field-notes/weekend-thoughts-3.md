@@ -11,9 +11,8 @@ wpId: 452
 wpSlug: "weekend-thoughts-3"
 ---
 
-![](/assets/field-notes/activate-lounge.webp)
 
-We did some team-building activity with my IT colleagues at [Activate Games](https://activate.ca/) yesterday. It's been my third time there (with different groups of people) but I still find it extremely fun and challenging. My favourite games are the **Super Grid**, **Trench**, **Laser** and the **Hide** ones. I like **Climb** as well but I still need to work on my upper body strength as I feel like I'm bringing everyone on the team down as I tend to slip and fall off the wall climb way too often.
+We did some team-building activity with my IT colleagues at [Activate Games](https://playactivate.com/) yesterday. It's been my third time there (with different groups of people) but I still find it extremely fun and challenging. My favourite games are the **Super Grid**, **Trench**, **Laser** and the **Hide** ones. I like **Climb** as well but I still need to work on my upper body strength as I feel like I'm bringing everyone on the team down as I tend to slip and fall off the wall climb way too often.
 
 Still sore as heck but it's a fun workout in a sense! Highly recommend these for people looking for an alternative to escape rooms.
 
@@ -27,7 +26,7 @@ Fell in love with the city when I first visited back in 2013, but I've been back
 
 * * *
 
-Speaking of Toronto, I found out that they have several franchises of [Uncle Tetsu's Japanese Cheesecake](http://uncletetsu-ca.com/) stores so I did not miss the opportunity to buy some to take home before heading to the airport.
+Speaking of Toronto, I found out that they have several franchises of [Uncle Tetsu's Japanese Cheesecake](https://uncletetsu-ca.com/) stores so I did not miss the opportunity to buy some to take home before heading to the airport.
 
 ![](/assets/field-notes/uncle-tetsu-cheesecake.webp)
 

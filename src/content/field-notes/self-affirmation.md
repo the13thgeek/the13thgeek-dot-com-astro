@@ -11,6 +11,5 @@ wpId: 1137
 wpSlug: "self-affirmation"
 ---
 
-![](/assets/field-notes/20230920_202317.webp)
 
 I am worthy.

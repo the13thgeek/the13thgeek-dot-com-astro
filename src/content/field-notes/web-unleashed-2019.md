@@ -11,11 +11,10 @@ wpId: 428
 wpSlug: "web-unleashed-2019"
 ---
 
-![](/assets/field-notes/fitc-web-unleashed-1.webp)
 
 Today wraps up my two-day conference at Web Unleashed. Information overload aside, the conference has presented a wide variety of topics ranging from how to network with people to building effective Web applications with the best practices. Here's some takeaways from a few of the sessions I've attended:
 
-### Oops. I Guess We're Full Stack Developers Now
+## Oops. I Guess We're Full Stack Developers Now
 
 Chris Coyier of CopePen/CSS-Tricks did an amazing job in illustrating a front-end developer's range of skills and how it's expanded over the past few years.
 
@@ -29,7 +28,7 @@ Chris Coyier of CopePen/CSS-Tricks did an amazing job in illustrating a front-en
 
 He made an excellent analogy between a front-end developer's skill set with a rainbow. These past few years, the responsibilities of a front-end developer began to expand with the rise of new frameworks and technologies, leading to the "great divide" between developers ([full article here](https://css-tricks.com/the-great-divide/)), and why this is a growing concern. Developers like myself have felt some sort of _identity crisis_ as to whether we classify as both front- and back-ends now as the line between them is being blurred over time. I've had this train of thought for a while now, and I'm glad that I'm not the only one experiencing this. On the bright side, the more skills we know, the better.
 
-### **Full-Featured Art Direction for the Web**
+## Full-Featured Art Direction for the Web
 
 *   The fact that a site looks and behaves different across multiple browsers - is in fact a _feature_, not a bug!
 *   We build websites for _other people_ - I myself have forgotten this at times!
@@ -41,7 +40,7 @@ He made an excellent analogy between a front-end developer's skill set with a ra
 *   Implement a _tiered_ implementation based on browser capability (low, medium and high fidelity)
 *   Don't remove _default states_! Design a better one for accessibility! (e.g. a button's default state, outlines around form fields, tab indexes for people who can't use a mouse, etc.)
 
-### Network Like A Boss
+## Network Like A Boss
 
 I might identify as an extrovert, but networking has always intimidated me!
 
@@ -57,7 +56,7 @@ I might identify as an extrovert, but networking has always intimidated me!
 *   Don't spend too much time on one person, noting that the other person will need to network with other people as well.
 *   Apply the "Pacman" approach, have a small opening on your conversation circle to encourage other people to join in!
 
-### Let's Web Dev Like It's 1999
+## Let's Web Dev Like It's 1999
 
 This is seriously one of my favourite topics! I've been hit by a ton on nostalgia waves as I began learning HTML as a hobby in building my class' web site back in 2001!
 

@@ -15,18 +15,14 @@ Sometimes, I would use memes as a source material for inspiration when posing di
 
 **The Source:**
 
-![](/assets/field-notes/distracted-boyfriend.webp)
-
-Distracted Boyfriend
+![](/assets/field-notes/distracted-boyfriend.webp "Distracted Boyfriend")
 
 **The Imitation:**
 
-![](/assets/field-notes/distracted-ranger.webp)
-
-Distracted Ranger
+![](/assets/field-notes/distracted-ranger.webp "Distracted Ranger")
 
 This one turned out to be one of my most popular Instagram posts, lol! :D
 
-https://www.instagram.com/p/BvZlxxgHQk7/?utm\_source=ig\_web\_copy\_link
+[View this post on Instagram](https://www.instagram.com/p/BvZlxxgHQk7/)
 
 Feel free to check out my feed for more action figure fun! :)

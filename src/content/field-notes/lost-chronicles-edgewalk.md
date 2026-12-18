@@ -1,6 +1,6 @@
 ---
 title: "Lost Chronicles: EdgeWalk"
-excerpt: "Acrophobia Warning! This is the _single craziest_ thing I've done in my life so far - doing the CN Tower EdgeWalk! > _EdgeWalk is CN Tower’s most thrilling…"
+excerpt: "Acrophobia Warning! This is the single craziest thing I've done in my life so far - doing the CN Tower EdgeWalk! EdgeWalk is CN Tower’s most thrilling…"
 readingTime: 3
 pubDate: 2019-08-18T20:44:51.000Z
 author: "the13thgeek"
@@ -34,7 +34,7 @@ I have always wanted to do this activity ever since I did a research on CN Tower
 
 Upon arriving at the EdgeWalk Base Camp, I was asked to sign a waiver and then underwent through several tests (breathalyzer, metal detection, etc.) before putting on those bright orange jumpers and the harnesses. We then proceeded to climb up the tower to get ready for the walk. I'm not afraid of heights but I started to feel really nervous but our guide is doing a good job in keeping us entertained with her Toronto trivia. We did some really dangerous activity up there, and despite the 30 kph winds all six of us were able to carry out the tasks pretty well. We were a pretty fun group because we spent most of the time laughing and talking to each other during the walk. It was a huge lifetime achievement for myself as this is the first extreme activity I have done so far (if riding rollercoasters isn't dangerous enough). It's not everyday I get to walk a 5-foot platform more than a hundred storeys high! We did get our certificates and photos printed and we also got a video of the experience as well!
 
-https://www.youtube.com/watch?v=WGatWX64xSU
+[CN Tower EdgeWalk Experience! (Aug 4, 2013)](https://www.youtube.com/watch?v=WGatWX64xSU)
 
 CN Tower EdgeWalk video
 

@@ -1,6 +1,6 @@
 ---
 title: "Starting off the year right."
-excerpt: "It's crazy how things can change in a matter of one year. _December 31, 2021_ Last year, I was back in Winnipeg. It was a freezing cold New Year's Eve but I…"
+excerpt: "It's crazy how things can change in a matter of one year. December 31, 2021: last year, I was back in Winnipeg. It was a freezing cold New Year's Eve but I…"
 readingTime: 4
 pubDate: 2023-01-02T07:43:00.000Z
 author: "the13thgeek"
@@ -49,9 +49,7 @@ I was planning to just stream and play some Splatoon and Mario Kart on Twitch\* 
 
 * * *
 
-![](/assets/field-notes/nye22-23.webp)
-
-2022 vs 2023
+![](/assets/field-notes/nye22-23.webp "2022 vs 2023")
 
 It's **really** crazy how things can change in a matter of one year. Looking at the two photos above, it's like looking at two different variants of myself. I like the new one better. Looks like I'm off to a promising start to the year.
 

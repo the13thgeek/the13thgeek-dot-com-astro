@@ -14,9 +14,9 @@ Ain't it funny that more often than not, spontaneous "plans" have more chances o
 
 Just yesterday, one of my friends in our group chat came up with the idea of just chilling at a nearby coffee shop. I happened to be free tonight, so why not?
 
-We ended up spending a few hours in the coffee shop catching up with everyone, particularly our [newly-wed couple](https://the13thgeek.com/2019/08/25/the-groomsman/). Well, they said it felt the same for the most part, only difference is the paperwork!
+We ended up spending a few hours in the coffee shop catching up with everyone, particularly our [newly-wed couple](/field-notes/the-groomsman/). Well, they said it felt the same for the most part, only difference is the paperwork!
 
-Cliche as it may sound, but I love catching-up talks. We just never ran out of things to talk to. We started off trying to figure out what our Hogwarts house is (mine's Slytherin according to [Wizarding World aka Pottermore](https://www.wizardingworld.com/)), plans/trips for this year and then we came to realize that it's been almost a full decade since we all moved to Winnipeg.
+Cliche as it may sound, but I love catching-up talks. We just never ran out of things to talk to. We started off trying to figure out what our Hogwarts house is (mine's Slytherin according to [Wizarding World aka Pottermore](https://www.harrypotter.com/)), plans/trips for this year and then we came to realize that it's been almost a full decade since we all moved to Winnipeg.
 
 That's how I actually met this random group of people I'm hanging out with - we all met at an immigration program we attended when we just moved to the city. Not too long after we became closer, started hanging out, going on trips together, and now sharing life advise and reflections.
 

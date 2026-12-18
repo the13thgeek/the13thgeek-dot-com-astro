@@ -17,7 +17,7 @@ wpSlug: "weekend-thoughts-6"
 
 I'm starting off this weekend post with one of the songs that always reminded me of weekends growing up...
 
-https://www.youtube.com/watch?v=iz8yg9MYf8Q
+[Lionel Richie - Ballerina Girl](https://www.youtube.com/watch?v=0ImO9FZfcc4)
 
 I'd always hear this song on an early Sunday morning growing up. Those opening piano lines just feels calming to me, and it reminds me of my early childhood Sunday mornings long time ago...
 
@@ -56,7 +56,7 @@ Every time I play local multiplayer Smash with friends, I'd always get this scre
 
 It happens every darn time. I tried unpairing and re-pairing my Joy-Cons but I still keep getting this screen in the middle of the matches. Tried Tweeting to @NintendoCanada but no luck.
 
-https://twitter.com/the13thgeek/status/1173985078621474816
+![My tweet to Nintendo Canada: my Joy-Con came back from repairs with the drifting fixed, but it keeps disconnecting mid-match in Smash Bros. Ultimate. Attached is the "Select your fighter with the controller you are using" screen.](/assets/field-notes/joycon-disconnect-tweet.webp "My tweet from September 17, 2019")
 
 I'll test it with my other Joy-Con pair and see if I'm getting the same thing.
 

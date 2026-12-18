@@ -11,7 +11,6 @@ wpId: 975
 wpSlug: "weekend-thoughts-12"
 ---
 
-![](/assets/field-notes/20210904_062806.webp)
 
 Early morning at the Riverwalk
 

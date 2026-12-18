@@ -17,30 +17,16 @@ I started off by just taking them out of their display cases and making them do 
 
 For this instance, I came up with the idea of using _caution tape_ for a theme as these usually implies a scene where action is either expected or has happened. Where did the idea came from? While I was watching Namie Amuro's _Hide and Seek_ music video:
 
-![](/assets/field-notes/namieamuro-hideseek.webp)
-
-Namie Amuro - Hide & Seek (2007)
+![](/assets/field-notes/namieamuro-hideseek.webp "Namie Amuro - Hide & Seek (2007)")
 
 The Figuarts and Figma lines usually follow the 1/12 scale so initially I began to search online for caution tape miniatures. I found a few, but I was somehow attracted to the non-English ones, which unfortunately do not exist. So I had to be creative and came up with my own. I made yellow text boxes in Microsoft Word, typed up the phrases, printed them out, taped a single layer of transparent Sellotape to give them that plastic-y texture (and for additional strength) and finally, cut them to strips.
 
 They ended up looking so much better in the photos!
 
-*   ![](/assets/field-notes/dgz-figures-dva.webp)
-    
-    D.Va and the Pink Rangers
-    
-*   ![](/assets/field-notes/dgz-figures-hazard.webp)
-    
-    Kamen Rider Build: Hazard Mode
-    
-*   ![](/assets/field-notes/dgz-figures-kyoryu.webp)
-    
-    Pureun & Dohee (Dino Force Brave)
-    
-*   ![](/assets/field-notes/dgz-figures-yellow.webp)
-    
-    Yellow Rangers!
-    
+*   ![](/assets/field-notes/dgz-figures-dva.webp "D.Va and the Pink Rangers")
+*   ![](/assets/field-notes/dgz-figures-hazard.webp "Kamen Rider Build: Hazard Mode")
+*   ![](/assets/field-notes/dgz-figures-kyoryu.webp "Pureun & Dohee (Dino Force Brave)")
+*   ![](/assets/field-notes/dgz-figures-yellow.webp "Yellow Rangers!")
 
 I ended up making three different languages - it adds flavour to the photo so they're not just a bunch of yellow tape saying "CAUTION" all over.
 

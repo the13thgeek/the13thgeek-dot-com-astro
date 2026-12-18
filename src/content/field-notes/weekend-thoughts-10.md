@@ -15,7 +15,7 @@ Raise your hand if you haven't played half of the games on your Steam game libra
 
 And that's about to get worse, because recently my roommate and a couple of friends at work convinced to pick up **The Forest**. I like horror movies so I think this is right up my alley!
 
-https://youtu.be/o9mr4k9X6c8
+[The Forest Trailer 3](https://www.youtube.com/watch?v=o9mr4k9X6c8)
 
 I've played the game for about 40 hours now and I'm enjoying it so far. I like the sudden spawns of the cannibals to the point that the game made me scream several times, but I can't wait until I get a proper weapon. The grind is real.
 
@@ -29,9 +29,7 @@ Did anyone watch the latest Galaxy Unpacked event? While I'm disappointed that t
 
 I did however, set my eyes on the new Fold. It looks promising, and with the big screen and the (not-native) S-Pen support, it could very well be my next phone if ever I decide to upgrade in the future. The foldable tech is still too young and the under-display camera could still use another year to improve.
 
-![](/assets/field-notes/gw4c.webp)
-
-Galaxy Watch4 Classic
+![](/assets/field-notes/gw4c.webp "Galaxy Watch4 Classic")
 
 But I think now is the right time for me to get a smart watch after a few years of toying with the idea, so I preordered the new Galaxy Watch4 Classic. I initially picked the 46mm one, but after trying on a few sample units at the mall I figured it's too huge for my skinny wrists so I downgraded to the 42mm one. There's a huge difference in battery size, so I hope I could make mine last for 40 hrs like what Samsung has been advertising. I charge my Note 10+ every evening, so maybe it won't be such a huge issue.
 
