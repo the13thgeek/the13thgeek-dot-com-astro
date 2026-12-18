@@ -61,7 +61,7 @@ const variantClass: Record<Variant, string> = {
 <Section num={2} title="At a glance" class="cs-sec">
   <div class="tg-bento cs-glance" style="grid-auto-rows:minmax(88px, auto)">
     {cs.glance.map((t) => {
-      const cls = ['tg-tile', 'cs-f', variantClass[t.variant], `cs-span-${t.span}`];
+      const cls = ['tg-tile', 'cs-f', variantClass[t.variant], `cs-span-${t.span}`, t.tabletSpan && `cs-tab-${t.tabletSpan}`];
       const grid = `grid-column:span ${t.span};grid-row:span ${t.rows}`;
 
       // Big screenshot with a caption
@@ -281,6 +281,9 @@ const variantClass: Record<Variant, string> = {
   /* Tablet: small tiles go half width, wide ones full width; lanes stack their label on top */
   @media (max-width: 61.99rem) {
     .cs-glance > .cs-span-3 { grid-column: span 6 !important; }
+    .cs-glance > .cs-span-4 { grid-column: span 6 !important; }
+    .cs-glance > .cs-tab-6 { grid-column: span 6 !important; }
+    .cs-glance > .cs-tab-12 { grid-column: span 12 !important; }
     .cs-glance > .cs-span-6 { grid-column: span 12 !important; }
     .cs-lane { grid-template-columns: 1fr; gap: 8px; }
     .cs-ver { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -289,7 +292,7 @@ const variantClass: Record<Variant, string> = {
   /* Phone: one column, no row spans, the flow runs top to bottom with ↓ arrows */
   @media (max-width: 47.99rem) {
     .cs-head h1 { font-size: 2.4rem; }
-    .cs-glance > .cs-span-3, .cs-glance > .cs-span-6 { grid-column: span 12 !important; grid-row: auto !important; }
+    .cs-glance > .cs-span-3, .cs-glance > .cs-span-4, .cs-glance > .cs-span-6 { grid-column: span 12 !important; grid-row: auto !important; }
     .cs-head, .cs-ticket { grid-row: auto !important; }
     .cs-ticket .tg-ticket__half { padding-block: var(--space-3); }
     .cs-f--end :global(.cs-ico) { margin-bottom: 6px; }

@@ -23,6 +23,7 @@ caseStudy:
       big: "4"
       icon: clock
       variant: light
+      tabletSpan: 12
       rows: 3
       body: "2023 was a raffle. 2024 added a month of spotting a giant emote for tickets. 2025 split chat into teams. 2026 became the full heist game below."
     - title: The Black Diamond Heist
@@ -44,19 +45,21 @@ caseStudy:
       big: "30 min"
       icon: clock
       variant: accent
+      span: 4
       rows: 3
       body: "No hoarding. Pass to a teammate before the clock runs out, or the Diamond crashes and everyone scrambles."
     - title: Contraband
       kicker: Black market
       icon: cards
       variant: light
+      span: 4
       rows: 3
       body: "A channel-point redeem delivers a random item via a whisper: a steal-boost item, a shield, insurance, intel, a firewall, or a Flashpoint that drops the Diamond wherever it is."
     - title: moves in 22 rounds
       big: "1,563"
       icon: users
       variant: chrome
-      span: 6
+      span: 4
       rows: 3
       body: "By 27 players across three syndicates. After round 19, Zeta led Sigma by a single point."
     - title: Four commands, the whole game
