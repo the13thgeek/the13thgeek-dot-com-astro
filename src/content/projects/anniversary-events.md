@@ -140,7 +140,7 @@ Stratos won with 1,177 points, ahead of Afterburner (864) and Concorde (674). Ev
 
 The Supersonic Showdown event rewarded whoever was watching closest. For the fourth anniversary I wanted a game where teams had to plan together, so I built a heist.
 
-There’s only one resource - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity.
+There’s only one resource - the Black Diamond. When the game starts, it’s on the floor. The first player to type `!grab` takes it. Rivals try `!steal`, and the holder has 30 minutes to `!pass` it to a teammate before it crashes back to the floor. Returning a pass to the previous holder is blocked. The overlay shows every faction score but never who’s holding the Diamond, so half the game is working that out from deducing chat activity. The chat is the game board.
 
 [A steal-back in a round’s final minute](replay:heist-steal-back)
 
