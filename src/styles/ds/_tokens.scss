@@ -64,6 +64,7 @@
 }
 
 // Breakpoints (SCSS only: CSS custom properties can't be used inside @media)
+$bp-sm: 36rem;   // 576px
 $bp-md: 48rem;   // 768px
 $bp-lg: 62rem;   // 992px
 $bp-xl: 80rem;   // 1280px

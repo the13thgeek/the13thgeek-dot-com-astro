@@ -4,6 +4,7 @@
 import Button from '../ds/Button.astro';
 import Section from '../ds/Section.astro';
 import Tag from '../ds/Tag.astro';
+import Rail from '../ds/Rail.astro';
 import NextProject from './NextProject.astro';
 import { type Project } from '../../lib/projects';
 
@@ -66,23 +67,18 @@ const num = () => ++n;
 )}
 
 {d.versions && (
-    <Section num={num()} title="Timeline" class="tg-rail pj-rail pj-sec">
-      <div slot="more" class="tg-rail__nav">
-        <button type="button" class="tg-rail__btn" aria-label="Earlier versions">&larr;</button><button type="button" class="tg-rail__btn" aria-label="Later versions">&rarr;</button>
+  <Rail num={num()} title="Timeline" class="pj-sec" prevLabel="Earlier versions" nextLabel="Later versions">
+    {d.versions.map((v) => (
+      <div class="tg-card w-4">
+        <div class="tg-card__media"><img src={v.image} alt="" loading="lazy" width="800" height="450" /></div>
+        <div class="tg-card__body">
+          <h3 class="tg-card__title">{v.codename ?? 'No codename'}</h3>
+          <span class="tg-card__meta">{v.years}</span>
+          {v.note && <p>{v.note}</p>}
+        </div>
       </div>
-      <div class="tg-rail__track">
-        {d.versions.map((v) => (
-          <div class="tg-card w-4">
-            <div class="tg-card__media"><img src={v.image} alt="" loading="lazy" width="800" height="450" /></div>
-            <div class="tg-card__body">
-              <h3 class="tg-card__title">{v.codename ?? 'No codename'}</h3>
-              <span class="tg-card__meta">{v.years}</span>
-              {v.note && <p>{v.note}</p>}
-            </div>
-          </div>
-        ))}
-      </div>
-    </Section>
+    ))}
+  </Rail>
 )}
 
 <Section num={num()} title="The story" class="pj-sec">
@@ -108,12 +104,6 @@ const num = () => ++n;
   .pj-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 
   :global(.tg-section.pj-sec) { padding-bottom: 0; }
-  :global(.pj-rail { --rail-w: 100%; --rail-inset: 0px; })
-  :global(.pj-rail) {
-  --rail-w: min(calc(100vw - 2 * var(--gutter)), calc(var(--container) - 2 * var(--gutter)));
-  --rail-inset: calc(50vw - var(--rail-w) / 2);
-  }
-  :global(.pj-rail .tg-rail__track) { margin-inline: calc(50% - 50vw); }
 
   /* Features: CSS columns again (like Profile's Background), two across on wide screens */
   .pj-flist { columns: 2; column-gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
@@ -136,6 +126,4 @@ const num = () => ++n;
 <script>
   // Chat replay boxes in the story, if it has any (see the file for details)
   import '../../scripts/chat-replay';
-  import { initRail } from '../../scripts/rail';
-  document.querySelectorAll('.tg-rail').forEach(initRail);
 </script>

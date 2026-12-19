@@ -118,11 +118,14 @@
 .tg-band--deep .tg-tile:not([class*="tg-tile--"]) { background: rgba(255,255,255,.08); color: #ffffff; }
 .tg-band--light .tg-tile--light { background: var(--surface); }
 
-/* Rail: a horizontal scroller that starts on the container's left edge and bleeds off the right of the viewport */
-.tg-rail { --rail-w: calc(var(--container) - 2 * var(--gutter)); --rail-inset: max(var(--gutter), calc((100% - var(--rail-w)) / 2)); }
+/* Rail: a horizontal scroller that starts on the container's left edge and bleeds off the right of the viewport.
+   Works inside or outside .tg-container: the track breaks out to the screen edges (negative margin) and its
+   padding lines the first card up with the container. 100vw includes a desktop scrollbar, hence body { overflow-x: clip }. */
+.tg-rail { --rail-w: min(calc(100vw - 2 * var(--gutter)), calc(var(--container) - 2 * var(--gutter))); --rail-inset: calc(50vw - var(--rail-w) / 2); padding: var(--space-3) 0; }
 .tg-rail__head { max-width: var(--container); margin: 0 auto var(--space-2); padding: 0 var(--gutter); display: flex; align-items: flex-end; justify-content: space-between; }
+.tg-container .tg-rail__head { padding-inline: 0; } /* inside a container the gutter is already there */
 /* position: relative so absolutely positioned children (e.g. .tg-sr text in cards) are clipped by the scroll box instead of widening the page */
-.tg-rail__track { position: relative; display: flex; gap: var(--space-1); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-inset); padding: 4px var(--rail-inset) var(--space-1); scrollbar-width: none; }
+.tg-rail__track { margin-inline: calc(50% - 50vw); position: relative; display: flex; gap: var(--space-1); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--rail-inset); padding: 4px var(--rail-inset) var(--space-1); scrollbar-width: none; }
 .tg-rail__track::-webkit-scrollbar { display: none; }
 .tg-rail__track > * { flex: 0 0 auto; scroll-snap-align: start; }
 .tg-rail__track > .w-3 { width: calc((var(--rail-w) - 3 * var(--space-1)) / 4); } /* 4 cards, 3 gaps */
@@ -132,7 +135,11 @@
 .tg-rail__nav { display: flex; gap: 8px; }
 .tg-rail__btn { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 2px solid currentColor; background: transparent; color: inherit; font: 700 1rem/1 var(--font-sans); cursor: pointer; }
 .tg-rail__btn:disabled { opacity: .35; cursor: default; }
-@media (max-width: 47.99rem) { .tg-rail__track > [class*="w-"] { width: 80%; } }
+@media (max-width: 47.99rem) {
+  .tg-rail { --gutter: 20px; } /* same phone gutter as .tg-container, also when the rail sits outside one */
+}
+@include below($bp-lg) { .tg-rail__track > [class*="w-"] { width: calc((var(--rail-w) - var(--space-1)) / 2); } }
+@include below($bp-sm) { .tg-rail__track > [class*="w-"] { width: 80%; } }
 
 /* Ticket: one tile split into two related parts by a perforation (PostNav, paired facts) */
 .tg-ticket { --notch: 14px; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-radius: var(--radius-lg); position: relative; overflow: hidden;
