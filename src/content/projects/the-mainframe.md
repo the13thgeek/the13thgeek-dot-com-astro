@@ -160,7 +160,7 @@ Almost everything you do on stream earns EXP: chatting (every few messages), che
 ### Nameplates and checking in
 
 <figure class="shot">
-  <img src="/assets/projects/mainframe-nameplates.webp" width="1200" height="600" loading="lazy" alt="A tilted wall of nameplate cards, each with a design, a level and a viewer name: standard and sub-only 13th plates, a Valentine limited edition, Pride and holiday designs, Team Stratos and Concorde, Delta and Zeta faction plates, a 2024 Top Fan plate and a DDR arrows design">
+  <img src="/assets/projects/mainframe-nameplates.webp" width="1200" height="430" loading="lazy" alt="A slightly tilted wall of nameplate cards, each with a design, a level and a viewer name: standard and sub-only 13th plates, a Valentine limited edition, Pride and holiday designs, Team Stratos and Concorde, Delta and Zeta faction plates, a 2024 Top Fan plate and a DDR arrows design">
   <figcaption><b>Everyone flies with a different plate.</b> A few of the designs: everyday and sub-only plates, limited holiday runs, event factions and a Top Fan exclusive. Viewer names are made up.</figcaption>
 </figure>
 

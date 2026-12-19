@@ -12,6 +12,7 @@ The spec (JSON):
     card_width card width in CSS px passed to nameplate.mjs (default 180)
     scale      card size in the wall relative to its 2x render (default 0.85)
     gap        pixels between cards (default 24)
+    offset_y   move the crop down (+) or up (-) in pixels, to choose which row edge gets clipped (default 0)
     background theme key from presets.json themes (accent | deep | light; default deep)
     theme      section theme (default projects)
     out        output file, relative to the spec (default ../out/<spec name>.webp)
@@ -87,7 +88,7 @@ def main():
     canvas.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(16)))
     canvas.alpha_composite(layer)
     canvas = canvas.rotate(-tilt, resample=Image.BICUBIC, fillcolor=bg + (255,))  # PIL turns counter-clockwise
-    L, T = (BW - W) // 2, (BH - H) // 2
+    L, T = (BW - W) // 2, (BH - H) // 2 + spec.get('offset_y', 0)
     result = canvas.crop((L, T, L + W, T + H)).convert('RGB')
 
     name = os.path.splitext(os.path.basename(spec_path))[0]
