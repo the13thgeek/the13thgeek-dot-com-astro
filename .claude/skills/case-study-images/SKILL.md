@@ -137,7 +137,8 @@ the shadow. The tilt is data, not pixels: `image.rotate` in the glance tile
 ### Nameplate card (`scripts/nameplate.mjs`, 520 wide)
 A theMainframe nameplate card drawn exactly like the Twitch page's Top
 Operatives list (`.tw-op` in `src/pages/twitch.astro`): nameplate on top, then
-LV, name and optional title on a white bar. It is rendered in a headless
+LV, name and optional title on a white bar. The bar is slimmer than the Twitch
+page's (smaller type, 26px instead of 36px) so the plate design reads bigger. It is rendered in a headless
 browser with the site's fonts, so it never drifts from the real card. Use it
 as a `card` image.
 

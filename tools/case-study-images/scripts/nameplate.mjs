@@ -20,7 +20,8 @@
 //
 // Needs Playwright with Chromium (npx playwright install chromium) and the
 // repo's npm dependencies (sharp, @fontsource/doto, @fontsource/raleway).
-// Keep the CSS below in step with .tw-op in twitch.astro.
+// The CSS below follows .tw-op in twitch.astro, with a slimmer LV/name bar
+// (smaller type, less padding) so the plate design reads bigger in case-study art.
 
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, rmSync } from 'node:fs';
@@ -63,10 +64,10 @@ html, body { margin: 0; background: transparent; font-family: Raleway, system-ui
 .tw-op__np { position: relative; aspect-ratio: 4 / 1; background: var(--deep); }
 .tw-op__np img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .tw-op__rank { position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,.7); color: #fff; font: 800 .9rem/1 var(--font-dot); padding: 5px 7px; border-radius: 6px; }
-.tw-op__info { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 8px 12px; min-height: 36px; box-sizing: border-box; }
-.tw-op__lv { font: 800 1.15rem/1 var(--font-dot); color: var(--accent); white-space: nowrap; }
-.tw-op__lv small { font-size: .7rem; margin-right: 2px; color: var(--ink); }
-.tw-op__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tw-op__info { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 10px; padding: 4px 10px; min-height: 26px; gap: 8px; box-sizing: border-box; }
+.tw-op__lv { font: 800 .95rem/1 var(--font-dot); color: var(--accent); white-space: nowrap; }
+.tw-op__lv small { font-size: .6rem; margin-right: 2px; color: var(--ink); }
+.tw-op__name { font-size: .85rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tw-op__title { font-size: .8rem; color: var(--ink-muted); white-space: nowrap; }
 </style></head><body>
 <div class="tw-op" id="card">
