@@ -27,7 +27,11 @@ caseStudy:
   glance:
     - title: to build the first version
       big: "4 hrs"
-      icon: clock
+      image:
+        src: /assets/projects/pmc-json.webp
+        style: bleed-right
+        height: 115
+        alt: "A few lines of the hand-typed v1 JSON: room, time and panel for MMPR Once & Always"
       variant: light
       body: "The Monday before PMC 2024. Most of that time was typing the schedule into JSON by hand, straight off the official images."
     - title: Search it, filter it, on your phone.
