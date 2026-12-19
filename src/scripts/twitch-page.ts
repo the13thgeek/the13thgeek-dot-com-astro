@@ -6,6 +6,7 @@ import {
   vodDuration, clipDuration, sized, shortDate, clockTime, uptime, cleanTitle,
   type LiveStream, type Vod, type Clip, type RankItem, type SnapshotMin,
 } from '../lib/twitch';
+import { initRail } from './rail';
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector<T>(sel);
 
@@ -101,21 +102,6 @@ function showVods(vods: Vod[]) {
       <div class="tg-card__body"><h3 class="tg-card__title">${esc(v.title)}</h3><span class="tg-card__meta">${shortDate(v.created_at)}<span class="tg-sr"> (opens Twitch)</span></span></div>
     </a>`).join('');
   initRail(track.closest('.tg-rail')!);
-}
-
-function initRail(rail: Element) {
-  const track = $('.tg-rail__track', rail)!;
-  const [prev, next] = rail.querySelectorAll<HTMLButtonElement>('.tg-rail__btn');
-  const step = () => (track.firstElementChild?.getBoundingClientRect().width ?? 300) + 16;
-  const update = () => {
-    prev.disabled = track.scrollLeft < 4;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-  };
-  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: smooth }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: smooth }));
-  track.addEventListener('scroll', update, { passive: true });
-  update();
 }
 
 // ---------- 04 Clips ----------

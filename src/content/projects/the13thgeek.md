@@ -8,6 +8,11 @@ image: /assets/projects/the13thgeek.webp
 imageAlt: "the13thgeek.com home page"
 repo: https://github.com/the13thgeek/the13thgeek-dot-com-astro
 tech: ["Astro", "TypeScript", "SCSS", "React islands", "Markdown", "GitHub Actions", "GitHub Pages"]
+versions:
+  - { codename: Akio, years: "2011–2014", image: /assets/projects/site-2013.webp, note: "..." }
+  - { codename: Zero, years: "2016", image: /assets/projects/site-2016.webp, note: "..." }
+  - { years: "2024", image: /assets/projects/site-2024.webp, note: "..." }
+  - { codename: Kizuna, years: "2025–now", image: /assets/projects/site-2026.webp, note: "..." }
 
 home:
   blurb: This site, v2 in Astro
