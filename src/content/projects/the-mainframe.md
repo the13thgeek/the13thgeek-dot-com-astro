@@ -25,9 +25,12 @@ caseStudy:
   glance:
     - title: songs you can request
       big: "3,653"
-      icon: music-notes
+      image:
+        src: /assets/projects/mainframe-covers.webp
+        alt: "Covers of DDR 3rdMIX, 4thMIX and 5thMIX fanned out"
+        style: bleed-right
       variant: light
-      body: "Seven rhythm-game libraries, from DDR 3rdMIX to ITGmania. Type !request in chat, or search and tap on the site. 486 requested so far."
+      body: "Seven rhythm-game libraries, from DDR 3rdMIX to ITGmania. Type !req in chat, or search and tap on the site. 486 requested so far."
     - title: Everything about you and the stream, on one screen.
       kicker: The dashboard
       variant: deep
