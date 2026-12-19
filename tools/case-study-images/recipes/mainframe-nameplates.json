@@ -1,0 +1,113 @@
+{
+ "_note": "theMainframe story figure: a wall of nameplate cards, mixed tiers (standard, sub-only premium, limited, event factions, Top Fan). Names are made up and match the check-in chat replay. Leave out viewer-specific plates (sk33tle, theteam).",
+ "theme": "projects",
+ "background": "deep",
+ "size": [
+  1200,
+  430
+ ],
+ "tilt": -3,
+ "card_width": 180,
+ "scale": 0.85,
+ "gap": 24,
+ "publish": "/assets/projects/mainframe-nameplates.webp",
+ "rows": [
+  [
+   [
+    "season1",
+    "HoverHank",
+    6
+   ],
+   [
+    "voulez",
+    "PixelMochi",
+    22
+   ],
+   [
+    "stratos",
+    "lowtide88",
+    34
+   ],
+   [
+    "topfan24",
+    "StarDust_7",
+    47
+   ],
+   [
+    "2025vinyl",
+    "bytebun",
+    18
+   ],
+   [
+    "sakurap",
+    "GlassWing",
+    29
+   ]
+  ],
+  [
+   [
+    "premium",
+    "VelvetDpad",
+    41
+   ],
+   [
+    "poptart",
+    "hadoukid2k",
+    12
+   ],
+   [
+    "pride2025p",
+    "SaltyShrimp",
+    15
+   ],
+   [
+    "ddr1",
+    "RetroRush",
+    37
+   ],
+   [
+    "delta",
+    "neonK99",
+    26
+   ],
+   [
+    "holidays24",
+    "MossMarine",
+    9
+   ]
+  ],
+  [
+   [
+    "standard",
+    "quietcomet",
+    3
+   ],
+   [
+    "2025xmasdk",
+    "Wrapz4",
+    20
+   ],
+   [
+    "concorde",
+    "moonpie_3",
+    31
+   ],
+   [
+    "techdiff",
+    "LagSpike",
+    11
+   ],
+   [
+    "zeta",
+    "xFoxtrotx",
+    44
+   ],
+   [
+    "evheist",
+    "Caramel42",
+    25
+   ]
+  ]
+ ],
+ "offset_y": 22
+}

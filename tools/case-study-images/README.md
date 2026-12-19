@@ -18,5 +18,12 @@ those WebP files into `public/`:
 python scripts/process.py --manifest recipes/pmc-planner.json --publish
 ```
 
+theMainframe nameplate cards (plate, level, name) render with the site's own
+CSS through Playwright:
+
+```sh
+node scripts/nameplate.mjs --plate ddr1 --level 13 --name the13thgeek
+```
+
 How to use it, the house rules and every recipe: `.claude/skills/case-study-images/SKILL.md`.
 Visual reference: https://claude.ai/artifact/PSkQ1xhPPdyJXyj39KCNmX

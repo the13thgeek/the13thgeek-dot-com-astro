@@ -157,9 +157,20 @@ Each request came with a Twitch ID, a username, what they did and a timestamp. T
 
 Almost everything you do on stream earns EXP: chatting (every few messages), checking in with `!checkin`, redeeming [channel points](term:channel-points) and requesting songs. Some [redeems](term:redeem) count toward achievements too. [Subs and VIPs](term:sub-vip) earn 15% more, and there are 50 levels to climb each season.
 
-Nameplates come from a [gacha](term:gacha) you pull with a channel-point redeem. Every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”.
+### Nameplates and checking in
 
-Some nameplates can’t be pulled at all. Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set. Equip the one you like, and that’s what chat sees when you check in.
+<figure class="shot">
+  <img src="/assets/projects/mainframe-nameplates.webp" width="1200" height="430" loading="lazy" alt="A slightly tilted wall of nameplate cards, each with a design, a level and a viewer name: standard and sub-only 13th plates, a Valentine limited edition, Pride and holiday designs, Team Stratos and Concorde, Delta and Zeta faction plates, a 2024 Top Fan plate and a DDR arrows design">
+  <figcaption><b>Everyone flies with a different plate.</b> A few of the designs: everyday and sub-only plates, limited holiday runs, event factions and a Top Fan exclusive. Viewer names are made up.</figcaption>
+</figure>
+
+Nameplates are the collectible. Viewers pull them from a [gacha](term:gacha) with a channel-point redeem, and every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”. Limited designs come and go with the calendar: Valentine’s, Pride, the holidays. A newer series gives my frequent collaborators their own designs, and those drop more often while we’re co-streaming.
+
+Some nameplates can’t be pulled at all. Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set.
+
+Checking in is where a nameplate gets seen. A viewer types `!checkin` when they arrive, a chime plays, and their equipped nameplate, name and level pop up on the stream overlay. In Season 3 the bot played airline: every check-in gets a random seat, subs and VIPs fly Business Class, and a window seat earns a little fanfare. Every check-in is counted, and achievements unlock as the count climbs.
+
+[Season 3 check-ins: random seats, Business Class for subs and VIPs](replay:mainframe-checkins)
 
 ### Designing for what’s next
 
