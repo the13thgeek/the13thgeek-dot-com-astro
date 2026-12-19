@@ -168,7 +168,7 @@ Each request came with a Twitch ID, a username, what they did and a timestamp. T
 The feature that turned it into a game was the player card system. I was watching [@tyjiro](https://twitch.tv/tyjiro)'s stream when I noticed viewers "swiping their cards" in as a way of checking in. Viewers collect designs from a gacha, including event exclusives. I liked how unique the concept is and figured I could adapt it to mine, with the player cards doubling as the viewers' ID or nameplate. Theirs is a check-in visual; I tied mine to profiles, EXP and levels, similar to many online games' player profiles.
 
 <figure class="shot shot--side">
-  <img src="/assets/projects/tyjiro-swipe-cards.webp" width="300" height="168" loading="lazy" alt="A transit-style swipe card from tyjiro’s stream with a whale logo; the viewer’s name is blurred">
+  <img src="/assets/projects/tyjiro-swipe-cards.webp" width="540" height="302" loading="lazy" alt="A transit-style swipe card from tyjiro’s stream with a whale logo; the viewer’s name is blurred">
   <figcaption><b>The inspiration.</b> @tyjiro's swipe card designs inspired Season 3's Frequent Flier Collectible cards.</figcaption>
 </figure>
 
@@ -205,7 +205,7 @@ theCloud (formerly `song-request-backend`) started as a solution for a simple pr
 
 ### What changed along the way
 
-theMainframe grew from a simple song-search helper into the community engine that it is today. It grew  one feature at a time while I learned the stack, and the early backend ended up in a few monolithic JS files.
+theMainframe grew from a simple song-search helper into the community engine it is today, one feature at a time while I learned the stack, and the early backend ended up in a few monolithic JS files.
 
 In late 2025 I rebuilt the backend as theCloud 2.0 with LLM assistance: services split by job (users, rankings, song requests, events, status), validation and request logging up front, and theMainframe moved to the new endpoints in v1.4.0. That made features easier to add and maintain.
 
