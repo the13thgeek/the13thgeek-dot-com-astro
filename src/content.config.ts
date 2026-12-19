@@ -45,7 +45,7 @@ const glanceTile = z.object({
   icon: z.string().optional(),                         // sprite id from public/assets/global/icons.svg
   live: z.string().optional(),                         // pulsing red dot label, e.g. "Live on stream"
   exp: z.number().min(0).max(100).optional(),          // example EXP bar, percent full
-  image: z.object({ 
+  image: z.object({
     src: z.string(),
     alt: z.string(),
     style: z.enum(['figure', 'card', 'bleed-right']).default('figure'),
