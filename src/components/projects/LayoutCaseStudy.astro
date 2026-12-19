@@ -90,18 +90,18 @@ const variantClass: Record<Variant, string> = {
       );
 
       // Everything else: icon or card image on top, text at the bottom
+      const img = t.image;
+      const imgVars = img ? [img.rotate !== undefined && `--rot:${img.rotate}deg`, img.height && `--img-h:${img.height}px`].filter(Boolean).join(';') || undefined : undefined;
+      const tileImg = img && <img class={`cs-timg cs-timg--${img.style}`} src={img.src} alt={img.alt} loading="lazy" style={imgVars} />;
       return (
         <div class:list={[...cls, t.rows >= 4 && 'cs-f--end']} style={grid}>
-          {t.image?.style === 'card' && <img class="cs-pcard" src={t.image.src} alt={t.image.alt} loading="lazy" />}
+          {img?.style === 'card' && tileImg}
           {t.icon && <Icon id={t.icon} class="cs-ico" width="40" height="40" decorative />}
           {t.live && <span class="cs-pulse">{t.live}</span>}
           {t.kicker && <span class="cs-k">{t.kicker}</span>}
           {t.big && <span class="cs-big">{t.big}</span>}
           <h3>{t.title}</h3>
-          {t.image?.style === 'bleed-right' && (
-            <img class="cs-bleed" src={t.image.src} alt={t.image.alt} loading="lazy"
-              style={t.image.height ? `--bleed-h:${t.image.height}px` : undefined} />
-          )}
+          {img?.style === 'bleed-right' && tileImg}
           <p>{t.body}</p>
           {t.exp !== undefined && (
             <div class="cs-exp" role="img" aria-label={`Example EXP bar, ${t.exp}% to the next level`}>
@@ -225,8 +225,10 @@ const variantClass: Record<Variant, string> = {
   .cs-pulse::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(214, 40, 57, .6); animation: cs-pl 1.6s infinite; }
   @keyframes cs-pl { 70% { box-shadow: 0 0 0 10px rgba(214, 40, 57, 0); } 100% { box-shadow: 0 0 0 0 rgba(214, 40, 57, 0); } }
 
-  .cs-pcard { width: 100%; display: block; margin-bottom: auto; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); transform: rotate(-3deg); }
-  .cs-bleed { display: block; width: calc(100% + var(--space-3)); max-width: none; height: var(--bleed-h, auto); margin-right: calc(-1 * var(--space-3)); object-fit: cover; object-position: left center; }
+  /* Tile images: flat files, the page adds tilt, corners and shadow */
+  .cs-timg { display: block; max-width: none; }
+  .cs-timg--card { width: 100%; margin-bottom: auto; border-radius: 10px; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); transform: rotate(var(--rot, -3deg)); }
+  .cs-timg--bleed-right { width: calc(100% + var(--space-3)); height: var(--img-h, auto); margin-right: calc(-1 * var(--space-3)); object-fit: cover; object-position: left center; transform: rotate(var(--rot, 0deg)); }
 
   .cs-figure { margin: 0; padding: var(--space-3); justify-content: center; gap: var(--space-2); }
   .cs-figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-md, 12px); box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
@@ -301,7 +303,7 @@ const variantClass: Record<Variant, string> = {
     .cs-head, .cs-ticket { grid-row: auto !important; }
     .cs-ticket .tg-ticket__half { padding-block: var(--space-3); }
     .cs-f--end :global(.cs-ico) { margin-bottom: 6px; }
-    .cs-pcard { max-width: 320px; margin-bottom: var(--space-1); }
+    .cs-timg--card { max-width: 320px; margin-bottom: var(--space-1); }
     .cs-figure { padding: var(--space-2); }
     .cs-scores { grid-template-columns: 1fr; }
     .cs-crew { height: 220px; }
