@@ -1,0 +1,45 @@
+{
+ "slug": "mainframe",
+ "theme": "projects",
+ "out": "../out/the-mainframe",
+ "assets": [
+  {
+   "name": "covers",
+   "outputs": [
+    "right3"
+   ],
+   "background": "transparent",
+   "layers": [
+    {
+     "src": "../sources/the-mainframe/ddr3.png",
+     "type": "detail",
+     "anchor": "l",
+     "x": 0.045,
+     "y": 0.5,
+     "w": 0.42,
+     "rotate": -5
+    },
+    {
+     "src": "../sources/the-mainframe/ddr4.png",
+     "type": "detail",
+     "anchor": "l",
+     "x": 0.345,
+     "y": 0.5,
+     "w": 0.42,
+     "rotate": 0
+    },
+    {
+     "src": "../sources/the-mainframe/ddr5.png",
+     "type": "detail",
+     "anchor": "l",
+     "x": 0.645,
+     "y": 0.5,
+     "w": 0.42,
+     "rotate": 5
+    }
+   ],
+   "_note": "DDR 3rd/4th/5thMIX PS1 covers fanned for the \"songs you can request\" glance tile (image.style bleed-right, no height). Inset from the left so shadows are not clipped.",
+   "publish": "/assets/projects/mainframe-covers.webp"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 ---
 name: case-study-images
-description: Style the13thgeek.com v2 case-study imagery (project key art, case-study figures, story screenshots, zoom callouts, bento bleed tiles, website-evolution sets) from screenshots Aldreich supplies, using the recipes and presets in tools/case-study-images.
+description: Style the13thgeek.com v2 case-study imagery (project key art, case-study figures, story screenshots, zoom callouts, overlap pairs, bento bleed tiles, website-evolution sets) from screenshots Aldreich supplies, using the recipes and presets in tools/case-study-images.
 ---
 
 # Case-study images for the13thgeek.com v2
@@ -68,8 +68,8 @@ picture element. Don't publish AVIF or PNG.
 | --- | --- | --- |
 | Frontmatter `image:` (key art) | cover-cropped, up to ~900px wide | `project` 1600 × 900 |
 | Glance tile `image.style: figure` (`.cs-figure`) | span 6: ~569px wide | `figure-wide` 1200 × 675 |
-| Glance tile `image.style: card` (`.cs-pcard`) | span 3: ~234px wide, tilted by the page | `card` 520 wide, flat |
-| Glance tile `image.style: bleed-right` (`.cs-bleed`) | tile width + right padding | `right<cols>[x<h>]`, or a wider fixed-height strip for text |
+| Glance tile `image.style: card` (`.cs-timg--card`, tilt `--rot`) | span 3: ~234px wide, tilted by the page | `card` 520 wide, flat |
+| Glance tile `image.style: bleed-right` (`.cs-timg--bleed-right`, `image.height` -> `--img-h`) | tile width + right padding | `right<cols>[x<h>]`, or a wider fixed-height strip for text |
 | Story `figure.shot` | ~791px wide, CSS rounds 8px | `shot` 1200 wide |
 | Story `figure.shot--side` | fixed 260px column on a deep panel | `shot-side` 520 wide |
 
@@ -169,6 +169,28 @@ One callout per image, always a real crop. On the site as a story
 results show under the search box): `pmc-search-zoom.webp`. `hero` could also
 go in a span-6 glance figure; `thumb` has no 4:3 slot.
 
+### Overlap pair (`figure-wide` 1200 × 675, or `shot` 1200 wide)
+Two related screens shown together, one overlapping the other: two ways
+to do the same thing (theMainframe's site search vs `!req` in chat), before
+and after, or input and result. The zoom callout is the special case where
+the second layer is a crop of the first. The other cases need no new code: it
+is a composite with two `layers`, placed diagonally.
+
+- Back layer top-left: `anchor: "tl"`, `x: 0.08`, `y: 0.07`, `w` about 0.36,
+  `h: 0.86` (a tall screen cropped from the bottom).
+- Front layer bottom-right: `anchor: "br"`, `x: 0.92`, `y: 0.86`, `w` about
+  0.56. It should cover a corner of the back layer, never what the back layer
+  is there to show (keep its search box and result clear).
+- Keep both **flat**. A small `rotate` on a text layer (chat, code) softens
+  the text when it is rasterised; tilt it in CSS if it needs a tilt.
+- Background `light` (or `deep` for dark UIs); automatic shadows separate
+  the two layers.
+- If the caption has to refer to each layer, add numbered badges (1, 2) as
+  pointers. Numbers are allowed in the image; words are not.
+
+Use it for two items. With three or more steps in order, a numbered vertical
+stack reads better (theMainframe's `mainframe-request-flow.webp`).
+
 ### Bleed tiles (`tiles`, or any span such as `s6r3`)
 Bento tile images where the device leaves by the right or bottom edge.
 Transparent; exported at the span's size at 2× from the grid in
@@ -235,7 +257,7 @@ Composite: `layers` instead of `src`. Each layer takes the asset fields plus
 `b` `br`), `w` (fraction of width) or `w_h` (fraction of height), `h`, `dx`,
 `dy` (multiples of the layer's own size), `min_x`, `rotate`, `border`,
 `shadow` (`card` | `soft` | `figure` | false; default automatic),
-`zoom_from` `{layer, rect}`, and `at` `{output: {…overrides}}` per output size.
+`zoom_from` `{layer, rect}` (zoom callouts only; leave it out for an overlap pair), and `at` `{output: {…overrides}}` per output size.
 
 ## Site ideas (recipes the site can't show yet)
 

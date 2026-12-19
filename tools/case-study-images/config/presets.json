@@ -64,7 +64,7 @@
       "layout": "center",
       "rounded": false,
       "shadow": false,
-      "_note": ".cs-pcard in a span-3 glance tile is ~234px wide; CSS adds 10px radius, card shadow, -3deg tilt"
+      "_note": ".cs-timg--card in a span-3 glance tile is ~234px wide; CSS adds 10px radius, card shadow, tilt from image.rotate (--rot, default -3deg)"
     },
     "project": {
       "width": 1600,
