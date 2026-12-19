@@ -67,9 +67,8 @@ const num = () => ++n;
 
 {d.versions && (
     <Section num={num()} title="Timeline" class="tg-rail pj-rail pj-sec">
-      <div class="tg-rail__head">
-        <h2 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">{String(num()).padStart(2, '0')}</span><span class="tg-heading__text">Four versions</span></h2>
-        <div class="tg-rail__nav"><button type="button" class="tg-rail__btn" aria-label="Earlier versions">&larr;</button><button type="button" class="tg-rail__btn" aria-label="Later versions">&rarr;</button></div>
+      <div slot="more" class="tg-rail__nav">
+        <button type="button" class="tg-rail__btn" aria-label="Earlier versions">&larr;</button><button type="button" class="tg-rail__btn" aria-label="Later versions">&rarr;</button>
       </div>
       <div class="tg-rail__track">
         {d.versions.map((v) => (
@@ -109,6 +108,12 @@ const num = () => ++n;
   .pj-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 
   :global(.tg-section.pj-sec) { padding-bottom: 0; }
+  :global(.pj-rail { --rail-w: 100%; --rail-inset: 0px; })
+  :global(.pj-rail) {
+  --rail-w: min(calc(100vw - 2 * var(--gutter)), calc(var(--container) - 2 * var(--gutter)));
+  --rail-inset: calc(50vw - var(--rail-w) / 2);
+  }
+  :global(.pj-rail .tg-rail__track) { margin-inline: calc(50% - 50vw); }
 
   /* Features: CSS columns again (like Profile's Background), two across on wide screens */
   .pj-flist { columns: 2; column-gap: var(--space-3); list-style: none; padding: 0; margin: 0; }
@@ -118,9 +123,7 @@ const num = () => ++n;
   .pj-side { display: flex; flex-direction: column; gap: var(--space-1); }
   .pj-side__half { padding: var(--space-2); }
   .pj-side__half .tg-ticket__title { font-size: 1rem; }
-
-  .pj-rail { --rail-w: 100%; --rail-inset: 0px; }
-
+ 
   @media (max-width: 47.99rem) {
     .pj-head h1 { font-size: 2.4rem; }
     .pj-head, .pj-hero > :global(*) { grid-row: auto !important; }
