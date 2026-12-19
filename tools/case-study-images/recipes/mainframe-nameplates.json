@@ -1,0 +1,16 @@
+{
+ "_note": "theMainframe story figure: a wall of nameplate cards, mixed tiers (standard, sub-only premium, limited, event factions, Top Fan). Names are made up and match the check-in chat replay. Leave out viewer-specific plates (sk33tle, theteam).",
+ "theme": "projects",
+ "background": "deep",
+ "size": [1200, 600],
+ "tilt": -6,
+ "card_width": 180,
+ "scale": 0.85,
+ "gap": 24,
+ "publish": "/assets/projects/mainframe-nameplates.webp",
+ "rows": [
+  [["season1", "hoverhank", 6], ["voulez", "pixelmochi", 22], ["stratos", "lowtidelulu", 34], ["topfan24", "stardust", 47], ["2025vinyl", "bytebun", 18], ["sakurap", "glasswing", 29]],
+  [["premium", "velvetdpad", 41], ["poptart", "hadoukid", 12], ["pride2025p", "saltyshrimp", 15], ["ddr1", "retrorumble", 37], ["delta", "neonkappa", 26], ["holidays24", "mossmarine", 9]],
+  [["standard", "quietcomet", 3], ["2025xmasdk", "crunchwrap", 20], ["concorde", "moonpie", 31], ["techdiff", "lagspike", 11], ["zeta", "foxtrotfern", 44], ["evheist", "caramelcode", 25]]
+ ]
+}
