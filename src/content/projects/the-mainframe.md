@@ -140,12 +140,14 @@ caseStudy:
 
 theMainframe didn’t begin as a game. It began as a fix for my rhythm-game streams. I was using StreamerSonglist, but I play several games with different song libraries, and the tools I tried were built for one game at a time, with little room to customize how requests looked in [OBS](term:obs).
 
-So I built my own. Viewers can type `!request Afronova` in chat, or open the site: when a rhythm game is live, a searchable song list for that game appears and they can request straight from it. Either way, the request travels over WebSocket to an OBS browser source and lands on stream instantly.
+So I built my own. Viewers can type `!req Afronova` in chat (`!request` works too, because people kept typing it anyway), or open the site: when a rhythm game is live, a searchable song list for that game appears and they can request straight from it. Either way, the request travels over WebSocket to an OBS browser source and lands on stream instantly. The first version was a simple queue: songs slid in from the right, fell in line, and the one I played dropped out. Later I added now-playing and done-playing events. The current song now glows in the queue, so anyone tuning in mid-song can tell whether what I’m playing is the request at the front or not yet. The bot does the same in chat: it @mentions requesters when their song is up next and again when it starts, so they don’t have to keep an eye on the queue.
 
-<figure class="shot shot--side">
-  <img src="/assets/projects/mainframe-requests.webp" width="456" height="652" loading="lazy" alt="theMainframe song request panel during an ITGmania stream: requests open, a search for “love” listing matching songs, two already marked Queued">
-  <figcaption><b>Search, tap, done.</b> When a rhythm game is live, the Requests tab opens with that game’s library. Songs already in the queue lock to “Queued” so the same track isn’t requested twice.</figcaption>
+<figure class="shot">
+  <img src="/assets/projects/mainframe-request-flow.webp" width="1200" height="460" loading="lazy" alt="Three numbered panels. 1: theMainframe’s request panel with DDR EXTREME requests open, a search for “love shine” and a Request button next to LOVE♥SHINE. 2: Twitch chat, where a viewer types “!req love shine” and the bot replies that LOVE♥SHINE was added, with EXP. 3: the on-stream request queue, with LOVE♥SHINE marked Now Playing, followed by GOLD RUSH and OH NICK PLEASE NOT SO QUICK.">
+  <figcaption><b>Two ways in, one queue.</b> (1) Search the live game’s library on theMainframe, or (2) type <code>!req</code> in chat. Either way the song lands (3) in the queue on stream, and the requester earns EXP.</figcaption>
 </figure>
+
+[Three requests, start to finish](replay:mainframe-requests)
 
 ### The turning point
 
