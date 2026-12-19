@@ -165,7 +165,7 @@ I love the final result: two convenient ways to request, and everyone's aware of
 
 Each request came with a Twitch ID, a username, what they did and a timestamp. That’s everything I need to track viewer engagement over time, so the song tool grew into an engagement engine: EXP awarded for engagement, levels, check-ins, collectibles and leaderboards, all built on the plumbing I already had.
 
-The feature that turned it into a game was the player card system. I was watching [@tyjiro](https://twitch.tv/tyjiro)'s stream when I noticed viewers "swiping their cards" in as a way of checking in. Viewers collect designs from a gacha, including event exclusives. I liked how unique the concept is and figured I could adapt it to mine, with the player cards doubling as the viewers' ID or nameplate. Theirs is a check-in visual; I tied mine to profiles, EXP and levels, similar as to many online games' player profiles.
+The feature that turned it into a game was the player card system. I was watching [@tyjiro](https://twitch.tv/tyjiro)'s stream when I noticed viewers "swiping their cards" in as a way of checking in. Viewers collect designs from a gacha, including event exclusives. I liked how unique the concept is and figured I could adapt it to mine, with the player cards doubling as the viewers' ID or nameplate. Theirs is a check-in visual; I tied mine to profiles, EXP and levels, similar to many online games' player profiles.
 
 <figure class="shot shot--side">
   <img src="/assets/projects/tyjiro-swipe-cards.webp" width="300" height="168" loading="lazy" alt="A transit-style swipe card from tyjiro’s stream with a whale logo; the viewer’s name is blurred">
