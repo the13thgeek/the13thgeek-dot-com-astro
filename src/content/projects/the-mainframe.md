@@ -31,7 +31,7 @@ caseStudy:
         style: bleed-right
       variant: light
       body: "Seven rhythm-game libraries, from DDR 3rdMIX to ITGmania. Type !req in chat, or search and tap on the site. 486 requested so far."
-    - title: Everything about you and the stream, on one screen.
+    - title: A centralized community engagement portal.
       kicker: The dashboard
       variant: deep
       span: 6
@@ -39,12 +39,12 @@ caseStudy:
       image:
         src: /assets/projects/mainframe-dashboard.webp
         alt: "theMainframe dashboard during a live stream: the live thumbnail, stream title, game and viewer count, plus my level, EXP bar and equipped nameplate"
-      body: "Live status, this week’s schedule, your level and your equipped nameplate. Built mobile-first, for phones and tablets."
+      body: "Live status, this week’s schedule, community activity, leaderboards and user item inventory. Built mobile-first, for phones and tablets."
     - title: Log in with Twitch
       kicker: Sign-in
       icon: sign-in
       variant: violet
-      body: "Twitch OAuth means no new account and no new password. Your Twitch name and avatar come with you."
+      body: "Twitch OAuth integration means no new account registration required. Viewers can simply log in with their existing Twitch credentials."
     - title: levels to climb
       big: "50"
       icon: chart-line-up
@@ -58,7 +58,7 @@ caseStudy:
         src: /assets/projects/mainframe-nameplate.webp
         alt: "My nameplate: a DDR-inspired design, showing level 13 and my username"
         style: card
-      body: "Type !checkin and your nameplate, name and level pop up on the stream overlay, pushed over WebSocket the moment you check in."
+      body: "Check in on the stream and your nameplate, name and level pop up on the stream overlay, pushed over WebSocket the moment you check in."
     - title: Nameplates
       kicker: Collect
       icon: cards
@@ -110,10 +110,9 @@ caseStudy:
 
   inspiredBy:
     - { name: MMORPGs, note: EXP and levelling }
-    - { name: Discord bots, note: community levels }
-    - { name: Marvel Rivals, note: player cards }
+    - { name: Marvel Rivals, note: "nameplates, titles" }
     - { name: Splatoon, note: "nameplates, titles, Splatfest-style factions" }
-    - { name: Konami e-amusement, note: a profile that follows you }
+    - { name: Konami e-amusement, note: "centralized profiles" }
 
   impact:
     asOf: Dec 2026
@@ -136,14 +135,22 @@ caseStudy:
 
   upNext:
     title: Season 4, badges and titles
-    body: "The stream’s next season moves from aviation to a futuristic Egyptian look, and theMainframe follows it. Next on the list: titles join the gacha alongside nameplates (some regular, some limited, seasonal or awarded), and you’ll equip up to three badges and one title, using the loadout system that’s already in place."
+    body: "The stream’s next season moves from aviation to a futuristic Egyptian look, and theMainframe follows suit. Next on the list: titles join the gacha alongside nameplates (some regular, some limited, seasonal or awarded), and you’ll equip up to three badges and one title, using the loadout system that’s already in place."
 ---
 
 ### It started with song requests
 
 theMainframe didn’t begin as a game. It began as a fix for my rhythm-game streams. I was using StreamerSonglist, but I play several games with different song libraries, and the tools I tried were built for one game at a time, with little room to customize how requests looked in [OBS](term:obs).
 
-So I built my own. Viewers can type `!req Afronova` in chat (`!request` works too, because people kept typing it anyway), or open the site: when a rhythm game is live, a searchable song list for that game appears and they can request straight from it. Either way, the request travels over WebSocket to an OBS browser source and lands on stream instantly. The first version was a simple queue: songs slid in from the right, fell in line, and the one I played dropped out. Later I added now-playing and done-playing events. The current song now glows in the queue, so anyone tuning in mid-song can tell whether what I’m playing is the request at the front or not yet. The bot does the same in chat: it @mentions requesters when their song is up next and again when it starts, so they don’t have to keep an eye on the queue.
+So I built my own. For example, viewers can type `!req love shine` to request for Love Shine (a DDR song) in chat (`!request` works too, because people kept typing it anyway😅), or open the site: when I'm streaming a rhythm game, a searchable song list for that game appears and they can request straight from it.
+
+I got the idea from other rhythm gamer friends who has their own songlist. What most of them are doing is providing a searchable list and giving the viewers a command snippet they can copy and paste back into chat to send the request. I figured I'd try to eliminate the extra step and emulate StreamerSongList, which led me to using WebSockets.
+
+Either ways, the request travels over WebSocket to an OBS browser source and lands on stream instantly.
+
+The first version was a simple *literal* queue: songs slid in from the right, fell in line, and the one I played dropped out. Later I added avatars on the queue design, now-playing indicators and done-playing triggers that update the stream overlay and chat. The current playing song now glows in the queue, so anyone tuning in mid-song can tell whether what I’m playing is the request at the front or not yet, as I occasionally pause and play something else before resuming the queue. The bot does the same in chat: it @mentions requesters when their song is up next and again when it starts, so they don’t have to keep an eye on the queue.
+
+I love the final results - two convenient ways to request, and everyone's aware of what's playing. This is why I built my own.
 
 <figure class="shot">
   <img src="/assets/projects/mainframe-request-flow.webp" width="1200" height="460" loading="lazy" alt="Three numbered panels. 1: theMainframe’s request panel with DDR EXTREME requests open, a search for “love shine” and a Request button next to LOVE♥SHINE. 2: Twitch chat, where a viewer types “!req love shine” and the bot replies that LOVE♥SHINE was added, with EXP. 3: the on-stream request queue, with LOVE♥SHINE marked Now Playing, followed by GOLD RUSH and OH NICK PLEASE NOT SO QUICK.">
@@ -156,42 +163,42 @@ So I built my own. Viewers can type `!req Afronova` in chat (`!request` works to
 
 > Every request already carried who sent it and when. The same pipes could reward everything else.
 
-Each request came with a Twitch ID, a username, what they did and a timestamp. That’s everything you need to track a viewer over time, so the song tool grew into an engagement engine: EXP, levels, check-ins, collectibles and leaderboards, all built on the plumbing I already had.
+Each request came with a Twitch ID, a username, what they did and a timestamp. That’s everything I need to track viewer engagement over time, so the song tool grew into an engagement engine: EXP awarded for engagement, levels, check-ins, collectibles and leaderboards, all built on the plumbing I already had.
 
 ### How it plays
 
-Almost everything you do on stream earns EXP: chatting (every few messages), checking in with `!checkin`, redeeming [channel points](term:channel-points) and requesting songs. Some [redeems](term:redeem) count toward achievements too. [Subs and VIPs](term:sub-vip) earn 15% more, and there are 50 levels to climb each season.
+Almost everything you do on stream earns EXP: chatting (every few messages), checking in, redeeming [channel points](term:channel-points) and requesting songs. Some [redeems](term:redeem) count toward achievements too. [Subs and VIPs](term:sub-vip) earn 15% more, and there are 50 levels to climb each season. Some special stream events like friend collabs and seasonal activities would have global EXP multipliers as well.
 
 ### Nameplates and checking in
 
 <figure class="shot">
   <img src="/assets/projects/mainframe-nameplates.webp" width="1200" height="430" loading="lazy" alt="A slightly tilted wall of nameplate cards, each with a design, a level and a viewer name: standard and sub-only 13th plates, a Valentine limited edition, Pride and holiday designs, Team Stratos and Concorde, Delta and Zeta faction plates, a 2024 Top Fan plate and a DDR arrows design">
-  <figcaption><b>Everyone flies with a different plate.</b> A few of the designs: everyday and sub-only plates, limited holiday runs, event factions and a Top Fan exclusive. Viewer names are made up.</figcaption>
+  <figcaption><b>Everyone showcases their unique profiles.</b> A few of the designs: common and sub-only plates, limited holiday runs, event factions and a Top Fan exclusives. Viewer names are fictional.</figcaption>
 </figure>
 
-Nameplates are the collectible. Viewers pull them from a [gacha](term:gacha) with a channel-point redeem, and every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and now and then the machine just says “try again”. Limited designs come and go with the calendar: Valentine’s, Pride, the holidays. A newer series gives my frequent collaborators their own designs, and those drop more often while we’re co-streaming.
+Nameplates are the collectible. Viewers pull them from a [gacha](term:gacha) with a channel-point redeem, and every design has a weight, so common ones turn up often and rare ones hardly at all. Subs and VIPs can also pull premium designs, some designs only drop while I’m playing a certain game (there’s a Splatoon one that only appears on Splatoon 3 streams), and occasionally viewers can pull a “try again”. Limited designs come and go with the calendar: Valentine’s, Pride, and the holidays. A newer upcoming series gives my frequent collaborators their own designs, and those drop more often while we’re co-streaming with them.
 
-Some nameplates can’t be pulled at all. Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set.
+Some nameplates are awarded and can't be obtained the same way. Yearly Twitch Top Fans get their own designs, and during the anniversary event every player gets their faction’s design. Afterwards the faction designs join the gacha for a short window, so anyone can collect the set.
 
-Checking in is where a nameplate gets seen. A viewer types `!checkin` when they arrive, a chime plays, and their equipped nameplate, name and level pop up on the stream overlay. In Season 3 the bot played airline: every check-in gets a random seat, subs and VIPs fly Business Class, and a window seat earns a little fanfare. Every check-in is counted, and achievements unlock as the count climbs.
+Checking in is where a nameplate gets seen. A viewer checks in via a channel point redeem when they arrive. A chime plays, and their equipped nameplate, name and level pop up on the stream overlay. In Season 3 (AirGeek) check-ins were themed after air travel: every check-in gets a random seat, subs and VIPs fly Business Class, and a window seat earns a little fanfare. Every check-in is counted, and achievements unlock as the count climbs.
 
 [Season 3 check-ins: random seats, Business Class for subs and VIPs](replay:mainframe-checkins)
 
 ### Designing for what’s next
 
-I split **what you own** from **what you’re wearing**. Your collection is one table; your loadout (the active nameplate today, and up to three badges and one title later) is another. That split is what lets badges and titles slot in later without touching anything people have already collected.
+I'm levelling up the collection and customization factor. On top of nameplate designs, I'm planning on adding custom titles and achievement/event badges to add to the gacha pool. In the backend I've began preparing for the upgrade where I split **what viewers own** from **what they're currently equipped with**. Their inventory is one table; their loadout (the active nameplate today, and up to three badges and one title later) is another. That split is what lets badges and titles slot in later without touching anything people have already collected, and this leaves headroom for further customizations in the future.
 
 ### Keeping it fair
 
-Everything you can earn is cosmetic. EXP resets each season, but collectibles stay forever, so an event nameplate becomes a record that you were there.
+Everything viewers can earn is purely cosmetic. EXP and achievements reset each season, but collectibles stay forever, so an event nameplate becomes a keepsake for anyone who has collected them.
 
 ### theCloud, the back end behind it all
 
-theCloud started as a fix for a different problem. This site already talked to the Twitch API, and theMainframe needed the same calls, but Twitch app tokens kept expiring. I automated the token refresh, then moved every Twitch call into one Node service so all my projects share one client and one token. Today it makes every Twitch request, grabs live thumbnails while I’m streaming, and powers theMainframe, the stream overlays, the Twitch extension and this site’s On Air section.
+theCloud (formerly <code>song-request-backend</code>) started as a solution for a simple problem. This site already talked to the Twitch API, and theMainframe needed the same calls, but Twitch app tokens kept expiring. I automated the token refresh, then moved every Twitch call into a single, centralized Node service so all my projects share one client and one token. Today it makes every Twitch request, grabs live thumbnails while I’m streaming, and powers theMainframe, the stream overlays, the upcoming Twitch extension and this site’s On Air section.
 
 ### What changed along the way
 
-In late 2025 I rebuilt the back end as theCloud 2.0: services split by job (users, rankings, song requests, events, status), validation and request logging up front, and theMainframe moved to the new endpoints in v1.4.0.
+In late 2025 I rebuilt the back end as theCloud 2.0: services split by job (users, rankings, song requests, events, status), validation and request logging up front, and theMainframe moved to the new endpoints in v1.4.0. In the upcoming move from Season 3 to 4, player cards will be migrated to nameplates, which will eventually support additional customizations like custom titles and equippable badges.
 
 ### What I shelved
 
