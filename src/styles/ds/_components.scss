@@ -140,6 +140,7 @@
 }
 @include below($bp-lg) { .tg-rail__track > [class*="w-"] { width: calc((var(--rail-w) - var(--space-1)) / 2); } }
 @include below($bp-sm) { .tg-rail__track > [class*="w-"] { width: 80%; } }
+@media (hover: none) { .tg-rail__nav { display: none; } } /* touch screens swipe instead */
 
 /* Ticket: one tile split into two related parts by a perforation (PostNav, paired facts) */
 .tg-ticket { --notch: 14px; display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border-radius: var(--radius-lg); position: relative; overflow: hidden;

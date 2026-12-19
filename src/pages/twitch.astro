@@ -149,7 +149,6 @@ const twitch = 'https://twitch.tv/the13thgeek';
 
   /* VOD cards (built by the script) */
   /* The rail's <section> is rendered by Rail.astro, so rules that start at .tw-vods must be :global */
-  :global(.tw-vods) { margin: var(--space-3) 0; }
   :global(.tw-vods .tg-card) { text-decoration: none; }
   :global(.tw-vods .tg-card__media) { position: relative; }
   :global(.tw-vods .tg-card__media img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -219,7 +218,6 @@ const twitch = 'https://twitch.tv/the13thgeek';
   }
   @media (max-width: 47.99rem) {
     .tw-empty { padding: 0 20px; }
-    :global(.tw-vods .tg-rail__nav) { display: none; } /* swipe on touch screens; the buttons crowded the heading */
     .tw-discord { grid-template-columns: minmax(0, 1fr); padding: var(--space-2); }
     .tw-discord__emote { width: 80px; height: 80px; }
     .tw-discord__acts { flex-direction: column; }
