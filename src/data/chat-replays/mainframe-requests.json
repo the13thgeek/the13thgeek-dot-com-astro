@@ -1,0 +1,26 @@
+{
+  "title": "Three requests, start to finish",
+  "date": "Dec 2026",
+  "note": "The bot's real wording, sped up. Viewer names are made up.",
+  "users": {
+    "PixelMochi": {"color": "#ff7eb6"},
+    "RetroRush": {"color": "#f2c14e"},
+    "SaltyShrimp": {"color": "#ff8c42"},
+    "the13throBOT": {"color": "#9b8cff", "bot": true}
+  },
+  "lines": [
+    [0, "PixelMochi", "!req love shine"],
+    [1, "the13throBOT", "@PixelMochi ✅ Request added: [LOVE♥SHINE / 小坂りゆ] +EXP!"],
+    [5, "RetroRush", "!req gold rush"],
+    [6, "the13throBOT", "@RetroRush ✅ Request added: [GOLD RUSH / DJ YOSHITAKA-G feat.Michael a la Mode] +EXP!"],
+    [10, "SaltyShrimp", "!req oh nick"],
+    [11, "the13throBOT", "@SaltyShrimp ✅ Request added: [OH NICK PLEASE NOT SO QUICK / E-ROTIC] +EXP!"],
+    [17, "the13throBOT", "Hey @PixelMochi, your request is now playing: ▶️ [LOVE♥SHINE / 小坂りゆ]"],
+    [20, "PixelMochi", "LETS GOOO"],
+    [27, "the13throBOT", "▶️ [LOVE♥SHINE / 小坂りゆ] played! Next ⏩ [GOLD RUSH / DJ YOSHITAKA-G feat.Michael a la Mode] by @RetroRush."],
+    [28, "the13throBOT", "Hey @RetroRush, your request is now playing: ▶️ [GOLD RUSH / DJ YOSHITAKA-G feat.Michael a la Mode]"],
+    [31, "SaltyShrimp", "my legs are already tired just watching"],
+    [37, "the13throBOT", "▶️ [GOLD RUSH / DJ YOSHITAKA-G feat.Michael a la Mode] played! Next ⏩ [OH NICK PLEASE NOT SO QUICK / E-ROTIC] by @SaltyShrimp."],
+    [38, "the13throBOT", "Hey @SaltyShrimp, your request is now playing: ▶️ [OH NICK PLEASE NOT SO QUICK / E-ROTIC]"]
+  ]
+}
