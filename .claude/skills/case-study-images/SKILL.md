@@ -15,6 +15,7 @@ Everything lives in `tools/case-study-images/`:
 | --- | --- |
 | `scripts/process.py` | Renders a recipe: crops, frames, tints, composites, exports WebP (AVIF/PNG on request) |
 | `scripts/stitch.py` | Cleans captures first: stitches scrolled captures, removes notices by colour, trims scrollbars |
+| `scripts/nameplate.mjs` | Renders a theMainframe nameplate card (plate, level, name) with the site's own CSS, via Playwright |
 | `config/presets.json` | The look in numbers: palette, section themes, grid, shadows, output sizes. Change style here, not in code |
 | `recipes/<slug>.json` | One manifest per project. The source of truth for every image of that project |
 | `sources/<slug>/` | Cleaned captures the recipes read |
@@ -67,7 +68,8 @@ picture element. Don't publish AVIF or PNG.
 | --- | --- | --- |
 | Frontmatter `image:` (key art) | cover-cropped, up to ~900px wide | `project` 1600 × 900 |
 | Glance tile `image.style: figure` (`.cs-figure`) | span 6: ~569px wide | `figure-wide` 1200 × 675 |
-| Glance tile `image.style: card` (`.cs-pcard`) | span 3: ~234px wide | `card` 520 wide |
+| Glance tile `image.style: card` (`.cs-pcard`) | span 3: ~234px wide, tilted by the page | `card` 520 wide, flat |
+| Glance tile `image.style: bleed-right` (`.cs-bleed`) | tile width + right padding | `right<cols>[x<h>]`, or a wider fixed-height strip for text |
 | Story `figure.shot` | ~791px wide, CSS rounds 8px | `shot` 1200 wide |
 | Story `figure.shot--side` | fixed 260px column on a deep panel | `shot-side` 520 wide |
 
@@ -125,6 +127,32 @@ Whole phones side by side, nothing cropped, no tilt: 23% of width each,
 centres at 26.5 / 50 / 73.5%, vertically centred. Transparent (WebP, AVIF and
 PNG) for use outside the site.
 
+### Card (`card`, 520 wide)
+A flat, uncut image that sits in a glance tile at full text width
+(`image.style: card`). **Export it flat**: the page tilts it, rounds it and adds
+the shadow. The tilt is data, not pixels: `image.rotate` in the glance tile
+(degrees, -8 to 8; leave it out for the default -3°, `0` for flat). Past about
+8° the corners reach the tile edge and get clipped.
+
+### Nameplate card (`scripts/nameplate.mjs`, 520 wide)
+A theMainframe nameplate card drawn exactly like the Twitch page's Top
+Operatives list (`.tw-op` in `src/pages/twitch.astro`): nameplate on top, then
+LV, name and optional title on a white bar. It is rendered in a headless
+browser with the site's fonts, so it never drifts from the real card. Use it
+as a `card` image.
+
+```sh
+node tools/case-study-images/scripts/nameplate.mjs --plate ddr1 --level 13 --name the13thgeek \
+  --publish /assets/projects/mainframe-nameplate.webp
+```
+
+`--plate` is a file in `public/assets/twitch/nameplates/` (no extension).
+Optional: `--title`, `--rank` (leaderboards only), `--theme` (LV colour, default
+`projects`; `twitch` on the Twitch page), `--width` (CSS px, default 260 = the
+`card` preset). Needs Playwright with Chromium (`npm i -D playwright`,
+`npx playwright install chromium`) plus the repo's npm packages. If `.tw-op`
+changes in `twitch.astro`, update the CSS in the script to match.
+
 ### Story side shot (`shot-side`, 520 wide)
 One phone screen beside its caption in the story (`figure.shot--side`). Type
 `viewport` with no frame, cropped from the bottom to the height the img tag
@@ -169,8 +197,18 @@ the automatic card shadow. Place the layer from the left (`anchor: "l"`,
 `w: 1.12, rotate: -3` for a card. In the page: `display: block; width:
 calc(100% + var(--space-3)); margin-right: calc(-1 * var(--space-3));
 height: auto`, so it fills through the right padding to the tile edge. The
-tile's own `overflow: hidden` and radius-lg do the clipping. Not on the site
-yet (see Site ideas).
+tile's own `overflow: hidden` and radius-lg do the clipping. On the site as
+`image.style: bleed-right`.
+
+**Text strips** (code, JSON, chat): a stretchy image would scale the text with
+the tile, too small on desktop and blurry on tablets. Export a wide, short
+strip instead and give the tile a fixed `image.height` (CSS px): the page
+crops it from the right (`object-fit: cover; object-position: left center`),
+so the text keeps one size and wider tiles show more of each line. Example:
+PMC's "4 hrs" tile, `pmc-json.webp` at 940 × 230 with `height: 115`, the code
+card at `w: 1.115` so it still runs off the right edge at 470px. Use a
+zoomed-in capture (Ctrl+= in the editor) so the text needs no more than
+~1.4× upscaling.
 
 ### Website evolution (`recipes/site-history.json`)
 Each version cropped to its first screen at 16:10 in an identical browser
@@ -203,13 +241,11 @@ Composite: `layers` instead of `src`. Each layer takes the asset fields plus
 These recipes work, but no page has a place for them. They are for Aldreich to
 examine later; each needs site code, so don't add them to a page unasked.
 
-- **Bleed tiles in glance.** Add `bleed-right` and `bleed-corner` values to
-  the glance `image.style` enum (`content.config.ts`) and render them in
-  `LayoutCaseStudy.astro` with the CSS above. For a corner bleed, the tile's
-  text needs `position: relative; z-index: 1` above the image, and the tile
-  shouldn't use `cs-f--end`. First candidate: theMainframe's "Check in, show up
-  on stream" player card (right-edge bleed, text below), when that case study
-  comes up.
+- **Corner bleed in glance.** `bleed-right` (with optional `height`) and the
+  card `rotate` field are Aldreich's glance changes (Dec 2026). A
+  `bleed-corner` value would still need adding: the tile's text needs
+  `position: relative; z-index: 1` above the image, and the tile shouldn't use
+  `cs-f--end`.
 - **Zoom callouts in glance.** A zoom already works as a story figure; a
   glance tile needs span 6 to be readable, and `thumb` (4:3) would need a new
   tile style.

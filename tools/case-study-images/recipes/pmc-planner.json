@@ -258,6 +258,32 @@
     }
    ],
    "_site": "Site idea: glance tiles cannot show bleed images yet (see SKILL.md, Site ideas)"
+  },
+  {
+   "_note": "Glance '4 hrs' tile: three lines of the hand-typed v1 JSON, a text strip for image.style bleed-right with height 115. Capture zoomed in (Ctrl+= in the editor).",
+   "name": "json-strip",
+   "outputs": [
+    "940x230"
+   ],
+   "background": "transparent",
+   "layers": [
+    {
+     "src": "../sources/pmc-planner/v1-json.png",
+     "type": "detail",
+     "crop": [
+      42,
+      49,
+      699,
+      90
+     ],
+     "x": 0,
+     "y": 0.5,
+     "anchor": "l",
+     "w": 1.115,
+     "shadow": "soft"
+    }
+   ],
+   "publish": "/assets/projects/pmc-json.webp"
   }
  ]
 }
