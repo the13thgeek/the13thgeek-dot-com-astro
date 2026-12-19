@@ -140,7 +140,7 @@ caseStudy:
 
 theMainframe didn’t begin as a game. It began as a fix for my rhythm-game streams. I was using StreamerSonglist, but I play several games with different song libraries, and the tools I tried were built for one game at a time, with little room to customize how requests looked in [OBS](term:obs).
 
-So I built my own. Viewers can type `!request Afronova` in chat, or open the site: when a rhythm game is live, a searchable song list for that game appears and they can request straight from it. Either way, the request travels over WebSocket to an OBS browser source and lands on stream instantly.
+So I built my own. Viewers can type `!request Afronova` in chat, or open the site: when a rhythm game is live, a searchable song list for that game appears and they can request straight from it. Either way, the request travels over WebSocket to an OBS browser source and lands on stream instantly. The first version was a simple queue: songs slid in from the right, fell in line, and the one I played dropped out. Later I added now-playing and done-playing events, so the current song glows in the queue, the bot tells its requester it’s on, and chat hears who’s up next.
 
 <figure class="shot">
   <img src="/assets/projects/mainframe-request-flow.webp" width="1200" height="460" loading="lazy" alt="Three numbered panels. 1: theMainframe’s request panel with DDR EXTREME requests open, a search for “love shine” and a Request button next to LOVE♥SHINE. 2: Twitch chat, where a viewer types “!req love shine” and the bot replies that LOVE♥SHINE was added, with EXP. 3: the on-stream request queue, with LOVE♥SHINE marked Now Playing, followed by GOLD RUSH and OH NICK PLEASE NOT SO QUICK.">
