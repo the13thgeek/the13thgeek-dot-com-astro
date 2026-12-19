@@ -53,7 +53,7 @@ caseStudy:
       live: Live on stream
       image:
         src: /assets/projects/mainframe-nameplate.webp
-        alt: "My nameplate: the clear Valentine limited-edition “voulez-vous coucher avec moi?” design, showing level 7 and the13thgeek"
+        alt: "My nameplate: a DDR-inspired design, showing level 13 and my username"
         style: card
       body: "Type !checkin and your nameplate, name and level pop up on the stream overlay, pushed over WebSocket the moment you check in."
     - title: Nameplates
