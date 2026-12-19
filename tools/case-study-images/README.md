@@ -1,7 +1,7 @@
 # Case-study images
 
 Turns screenshots into on-brand case-study imagery for the13thgeek.com v2:
-featured key art, app showcases, zoom callouts, bento bleed tiles and
+featured key art, app showcases, zoom callouts, overlap pairs, bento bleed tiles and
 website-evolution sets. Nothing in this folder is deployed.
 
 ```sh
