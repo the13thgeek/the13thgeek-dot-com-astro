@@ -39,6 +39,10 @@ const num = () => ++n;
   <div class="tg-tile tg-tile--media s-6 r-5" role="img" aria-label={d.imageAlt || d.title}
     style={`background-image:url(${d.image})`}></div>
 
+  {d.versions && (
+    <div><!-- versions rail go here --></div>
+  )}
+
   {d.highlights && (
     <div class="tg-ticket s-6 r-2">
       {d.highlights.map((h, i) => (

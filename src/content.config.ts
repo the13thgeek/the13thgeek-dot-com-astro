@@ -73,6 +73,7 @@ const projectsCollection = defineCollection({
     stage: z.string().optional(),                        // short status for the card tag, e.g. "Live" or "In beta"
     notes: z.string().optional(),                        // e.g. "Links to an archived copy"
     years: z.string().optional(),                        // e.g. "2018–2021", shown on archive cards
+    versions: z.array(z.object({ codename: z.string().optional(), years: z.string(), image: z.string(), note: z.string().optional() })).optional(), // for projects with multiple versions
 
     // Show on Home. Leave out to keep a project off Home. The first one (by order) becomes the big card.
     home: z.object({ blurb: z.string(), tag: z.string().optional() }).optional(),
