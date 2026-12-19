@@ -1,7 +1,7 @@
 {
   "title": "Season 3 check-ins: random seats, Business Class for subs and VIPs",
   "date": "Jun 2026",
-  "note": "The bot's real Season 3 wording, sped up. Viewer names are made up.",
+  "note": "The bot's real Season 3 wording, sped up. Check-ins are a channel-point redeem, so only the bot speaks up. Viewer names are made up.",
   "users": {
     "quietcomet": {"color": "#2ec4c9"},
     "RetroRush": {"color": "#f2c14e"},
@@ -11,15 +11,11 @@
     "the13throBOT": {"color": "#ff7eb6", "bot": true}
   },
   "lines": [
-    [0, "quietcomet", "!checkin"],
     [1, "the13throBOT", "Welcome aboard, @quietcomet [Lv. 3]! You are in Economy, seat [33A]. Ooh la la, a window seat! [Total check-ins: 1]"],
     [5, "quietcomet", "first flight!"],
-    [9, "RetroRush", "!checkin"],
     [10, "the13throBOT", "Welcome aboard, @RetroRush [Lv. 37]! You are in Business Class, seat [7E]. [Total check-ins: 68]"],
-    [15, "SaltyShrimp", "!checkin"],
     [16, "the13throBOT", "Welcome aboard, @SaltyShrimp [Lv. 15]! You are in Economy, seat [55H]. You got an aisle seat. [Total check-ins: 41]"],
     [19, "SaltyShrimp", "aisle again 😤"],
-    [25, "StarDust_7", "!checkin"],
     [26, "the13throBOT", "Welcome aboard, @StarDust_7 [Lv. 47]! You are in Business Class, seat [4K]. Ooh la la, a window seat! [Total check-ins: 107]"],
     [30, "PixelMochi", "ooh la la 👀"]
   ]
