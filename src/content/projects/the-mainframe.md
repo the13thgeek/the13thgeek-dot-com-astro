@@ -63,7 +63,7 @@ caseStudy:
       kicker: Collect
       icon: cards
       rows: 3
-      body: "Pull them from the gacha with channel points, or earn them at events, as a Top Fan or through achievements. Some are limited or seasonal: my DDR-inspired nameplate above, which was acquired during a DDR stream."
+      body: "Pull them from the gacha with channel points, or earn them at events, as a Top Fan or through achievements. Some are limited, seasonal or game-specific: the DDR plate above only drops on DDR streams."
     - title: The anniversary faction war
       kicker: Compete
       span: 6
@@ -81,7 +81,7 @@ caseStudy:
       body: "33 to chase, earned on stream and at events. 88 unlocked so far, by 24 viewers."
 
   architecture:
-    intro: "Every way a viewer can interact ends up in the same place: theCloud, the Node back end I run for all my stream projects. Firebot turns chat and redeems into API calls, the site talks to the same API, and theCloud writes it all to one database and pushes the results back on stream."
+    intro: "Every way a viewer can interact ends up in the same place: theCloud, the Node backend I run for all my stream projects. Firebot turns chat and redeems into API calls, the site talks to the same API, and theCloud writes it all to one database and pushes the results back on stream."
     lanes:
       - label: From chat
         steps:
@@ -165,10 +165,10 @@ I love the final result: two convenient ways to request, and everyone's aware of
 
 Each request came with a Twitch ID, a username, what they did and a timestamp. That’s everything I need to track viewer engagement over time, so the song tool grew into an engagement engine: EXP awarded for engagement, levels, check-ins, collectibles and leaderboards, all built on the plumbing I already had.
 
-The "feature" that gave birth to theMainframe was the "player cards" system. I was watching ([@tyjiro](https://twitch.tv/tyjiro))'s stream when I noticed viewers "swiping their cards" in as a way of checking in. They have a few designs to choose from and are drawn via a gacha system and have event-exclusive designs. I liked how uniq the concept is and figured I could adapt it to mine, with the player cards doubling as the viewers' ID or nameplate.
+The feature that turned it into a game was the player card system. I was watching [@tyjiro](https://twitch.tv/tyjiro)'s stream when I noticed viewers "swiping their cards" in as a way of checking in. Viewers collect designs from a gacha, including event exclusives. I liked how unique the concept is and figured I could adapt it to mine, with the player cards doubling as the viewers' ID or nameplate. Theirs is a check-in visual; I tied mine to profiles, EXP and levels, similar as to many online games' player profiles.
 
 <figure class="shot shot--side">
-  <img src="/assets/projects/tyjiro-swipe-cards.webp" width="300" height="168" loading="lazy" alt="@tyjiro's swipe card design">
+  <img src="/assets/projects/tyjiro-swipe-cards.webp" width="300" height="168" loading="lazy" alt="A transit-style swipe card from tyjiro’s stream with a whale logo; the viewer’s name is blurred">
   <figcaption><b>The inspiration.</b> @tyjiro's swipe card designs inspired Season 3's Frequent Flier Collectible cards.</figcaption>
 </figure>
 
@@ -199,15 +199,15 @@ I'm levelling up the collection and customization factor. On top of nameplate de
 
 Everything viewers can earn is purely cosmetic. Items they collected become a keepsake that proves they were there.
 
-### theCloud, the back end behind it all
+### theCloud, the backend behind it all
 
 theCloud (formerly `song-request-backend`) started as a solution for a simple problem. This site already talked to the Twitch API, and theMainframe needed the same calls, but Twitch app tokens kept expiring. I automated the token refresh, then moved every Twitch call into a single, centralized Node service so all my projects share one client and one token. Today it makes every Twitch request, grabs live thumbnails while I’m streaming, and powers theMainframe, the stream overlays, the upcoming Twitch extension and this site’s On Air section.
 
 ### What changed along the way
 
-theMainframe grew from a simple song-search helper into the community engine that it is today. Since then, I've been adding one feature at a time while I learned the stack, and the early backend ended up in a few monolithic JS files.
+theMainframe grew from a simple song-search helper into the community engine that it is today. It grew  one feature at a time while I learned the stack, and the early backend ended up in a few monolithic JS files.
 
-In late 2025 I rebuilt the back end as theCloud 2.0 with LLM assistance: services split by job (users, rankings, song requests, events, status), validation and request logging up front, and theMainframe moved to the new endpoints in v1.4.0. This ensures modularity and makes features easier to add and maintain.
+In late 2025 I rebuilt the backend as theCloud 2.0 with LLM assistance: services split by job (users, rankings, song requests, events, status), validation and request logging up front, and theMainframe moved to the new endpoints in v1.4.0. That made features easier to add and maintain.
 
 Season 3’s collectibles were player cards styled like frequent-flyer cards, to match the aviation theme. For Season 4 I’m turning them into nameplates: a season-agnostic design that can carry additional customizations such as titles and badges. The backend and the designs are done; theMainframe 2.0 and the stream overlays switch over next.
 
