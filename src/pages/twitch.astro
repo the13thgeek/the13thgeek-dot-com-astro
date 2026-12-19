@@ -6,6 +6,7 @@
 // the offline page still makes sense on its own.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/ds/Section.astro';
+import Rail from '../components/ds/Rail.astro';
 import NowPlaying from '../components/twitch/NowPlaying.astro';
 import OnAir from '../components/twitch/OnAir.astro';
 
@@ -42,16 +43,11 @@ const twitch = 'https://twitch.tv/the13thgeek';
     </Section>
   </div>
 
-  <section class="tg-rail tw-vods" id="broadcasts">
-    <div class="tg-rail__head">
-      <h2 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">03</span><span class="tg-heading__text">Latest broadcasts</span></h2>
-      <div class="tg-rail__nav"><button type="button" class="tg-rail__btn" aria-label="Previous broadcasts">&larr;</button><button type="button" class="tg-rail__btn" aria-label="More broadcasts">&rarr;</button></div>
-    </div>
-    <div class="tg-rail__track" data-vods tabindex="-1">
-      {[1, 2, 3, 4].map(() => <div class="tg-card w-4 tw-skel"><div class="tg-card__media"></div><div class="tg-card__body"><span></span></div></div>)}
-    </div>
-    <p class="tw-empty" data-vods-empty hidden>Past broadcasts are on <a href={`${twitch}/videos`} target="_blank" rel="noopener noreferrer">my Twitch channel<span class="tg-sr"> (opens Twitch)</span></a>.</p>
-  </section>
+  <Rail num={3} title="Latest broadcasts" id="broadcasts" class="tw-vods" auto={false}
+    prevLabel="Previous broadcasts" nextLabel="More broadcasts" trackAttrs={{ 'data-vods': '', tabindex: '-1' }}>
+    {[1, 2, 3, 4].map(() => <div class="tg-card w-4 tw-skel"><div class="tg-card__media"></div><div class="tg-card__body"><span></span></div></div>)}
+  </Rail>
+  <p class="tw-empty" data-vods-empty hidden>Past broadcasts are on <a href={`${twitch}/videos`} target="_blank" rel="noopener noreferrer">my Twitch channel<span class="tg-sr"> (opens Twitch)</span></a>.</p>
 
   <div class="tg-container">
     <Section num={4} title="Popular clips" more={{ href: `${twitch}/clips?filter=clips&range=all`, label: 'more clips on Twitch' }}>
@@ -152,13 +148,13 @@ const twitch = 'https://twitch.tv/the13thgeek';
   .tw-ops .tw-skel .tw-op__np { background: var(--line); }
 
   /* VOD cards (built by the script) */
-  .tw-vods { margin: var(--space-3) 0; }
-  .tw-vods :global(.tg-card) { text-decoration: none; }
-  .tw-vods :global(.tg-card__media) { position: relative; }
-  .tw-vods :global(.tg-card__media img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .tw-vods :global(.tw-dur) { position: absolute; right: 12px; bottom: 12px; background: var(--chrome); color: #fff; }
-  .tw-vods :global(.tg-card__title) { font-size: 1.15rem; }
-  .tw-vods :global(.tg-card:hover .tg-card__title) { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
+  /* The rail's <section> is rendered by Rail.astro, so rules that start at .tw-vods must be :global */
+  :global(.tw-vods .tg-card) { text-decoration: none; }
+  :global(.tw-vods .tg-card__media) { position: relative; }
+  :global(.tw-vods .tg-card__media img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  :global(.tw-vods .tw-dur) { position: absolute; right: 12px; bottom: 12px; background: var(--chrome); color: #fff; }
+  :global(.tw-vods .tg-card__title) { font-size: 1.15rem; }
+  :global(.tw-vods .tg-card:hover .tg-card__title) { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; }
 
   /* Clips bento (built by the script) */
   .tw-clips :global(.tw-clip) { position: relative; text-decoration: none; overflow: hidden; }
@@ -222,7 +218,6 @@ const twitch = 'https://twitch.tv/the13thgeek';
   }
   @media (max-width: 47.99rem) {
     .tw-empty { padding: 0 20px; }
-    .tw-vods .tg-rail__nav { display: none; } /* swipe on touch screens; the buttons crowded the heading */
     .tw-discord { grid-template-columns: minmax(0, 1fr); padding: var(--space-2); }
     .tw-discord__emote { width: 80px; height: 80px; }
     .tw-discord__acts { flex-direction: column; }

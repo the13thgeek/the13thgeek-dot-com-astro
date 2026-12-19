@@ -4,6 +4,7 @@
 import Button from '../ds/Button.astro';
 import Section from '../ds/Section.astro';
 import Tag from '../ds/Tag.astro';
+import Rail from '../ds/Rail.astro';
 import NextProject from './NextProject.astro';
 import { type Project } from '../../lib/projects';
 
@@ -66,24 +67,18 @@ const num = () => ++n;
 )}
 
 {d.versions && (
-    <Section num={num()} title="Timeline" class="tg-rail pj-rail pj-sec">
-      <div class="tg-rail__head">
-        <h2 class="tg-heading tg-heading--styled"><span class="tg-heading__num" aria-hidden="true">{String(num()).padStart(2, '0')}</span><span class="tg-heading__text">Four versions</span></h2>
-        <div class="tg-rail__nav"><button type="button" class="tg-rail__btn" aria-label="Earlier versions">&larr;</button><button type="button" class="tg-rail__btn" aria-label="Later versions">&rarr;</button></div>
+  <Rail num={num()} title="Timeline" class="pj-sec" prevLabel="Earlier versions" nextLabel="Later versions">
+    {d.versions.map((v) => (
+      <div class="tg-card w-4">
+        <div class="tg-card__media"><img src={v.image} alt="" loading="lazy" width="800" height="450" /></div>
+        <div class="tg-card__body">
+          <h3 class="tg-card__title">{v.codename ?? 'No codename'}</h3>
+          <span class="tg-card__meta">{v.years}</span>
+          {v.note && <p>{v.note}</p>}
+        </div>
       </div>
-      <div class="tg-rail__track">
-        {d.versions.map((v) => (
-          <div class="tg-card w-4">
-            <div class="tg-card__media"><img src={v.image} alt="" loading="lazy" width="800" height="450" /></div>
-            <div class="tg-card__body">
-              <h3 class="tg-card__title">{v.codename ?? 'No codename'}</h3>
-              <span class="tg-card__meta">{v.years}</span>
-              {v.note && <p>{v.note}</p>}
-            </div>
-          </div>
-        ))}
-      </div>
-    </Section>
+    ))}
+  </Rail>
 )}
 
 <Section num={num()} title="The story" class="pj-sec">
@@ -118,9 +113,7 @@ const num = () => ++n;
   .pj-side { display: flex; flex-direction: column; gap: var(--space-1); }
   .pj-side__half { padding: var(--space-2); }
   .pj-side__half .tg-ticket__title { font-size: 1rem; }
-
-  .pj-rail { --rail-w: 100%; --rail-inset: 0px; }
-
+ 
   @media (max-width: 47.99rem) {
     .pj-head h1 { font-size: 2.4rem; }
     .pj-head, .pj-hero > :global(*) { grid-row: auto !important; }
@@ -133,6 +126,4 @@ const num = () => ++n;
 <script>
   // Chat replay boxes in the story, if it has any (see the file for details)
   import '../../scripts/chat-replay';
-  import { initRail } from '../../scripts/rail';
-  document.querySelectorAll('.tg-rail').forEach(initRail);
 </script>
