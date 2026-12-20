@@ -9,15 +9,16 @@ imageAlt: "the13thgeek.com home page"
 repo: https://github.com/the13thgeek/the13thgeek-dot-com-astro
 tech: ["Astro", "TypeScript", "SCSS", "React islands", "Markdown", "GitHub Actions", "GitHub Pages"]
 versions:
-  - { codename: MEGUMI 1.0, years: "2005", image: /assets/projects/site-2005-megumi1.webp, note: "..." }
-  - { codename: MEGUMI 2.0, years: "2005", image: /assets/projects/site-2005-megumi2.webp, note: "..." }
-  - { codename: HITORI, years: "2006–2007", image: /assets/projects/site-2006-hitori.webp, note: "..." }
-  - { codename: Akio 1.0, years: "2011–2012", image: /assets/projects/site-2012-akio1.webp, note: "..." }
-  - { codename: Akio 2.0, years: "2013", image: /assets/projects/site-2013-akio2.webp, note: "..." }
-  - { codename: Akio 3.0, years: "2013–2014", image: /assets/projects/site-2013.webp, note: "..." }
-  - { codename: Zero, years: "2016", image: /assets/projects/site-2016.webp, note: "..." }
-  - { years: "2024", image: /assets/projects/site-2024.webp, note: "..." }
   - { codename: Kizuna, years: "2025–now", image: /assets/projects/site-2026.webp, note: "..." }
+  - { years: "2024", image: /assets/projects/site-2024.webp, note: "..." }
+  - { codename: Zero, years: "2016", image: /assets/projects/site-2016.webp, note: "..." }
+  - { codename: Akio 3.1, years: "2013–2014", image: /assets/projects/site-2014-akio31.webp, note: "..." }
+  - { codename: Akio 3.0, years: "2013", image: /assets/projects/site-2013.webp, note: "..." }
+  - { codename: Akio 2.0, years: "2013", image: /assets/projects/site-2013-akio2.webp, note: "..." }
+  - { codename: Akio 1.0, years: "2011–2012", image: /assets/projects/site-2012-akio1.webp, note: "..." }
+  - { codename: HITORI, years: "2006–2007", image: /assets/projects/site-2006-hitori.webp, note: "..." }
+  - { codename: MEGUMI 2.0, years: "2005", image: /assets/projects/site-2005-megumi2.webp, note: "..." }
+  - { codename: MEGUMI 1.0, years: "2005", image: /assets/projects/site-2005-megumi1.webp, note: "..." }
 
 home:
   blurb: This site, v2 in Astro
