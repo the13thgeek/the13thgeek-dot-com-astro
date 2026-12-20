@@ -1,6 +1,6 @@
 ---
 title: the13thgeek.com
-summary: "This site: my portfolio, Field Notes and Twitch home base. Version 2 is a rebuild in Astro, on a design system designed from the ground up."
+summary: "This site: my portfolio, Field Notes and Twitch home base. Version 2 is a rebuild in Astro, on a design system built from the ground up."
 type: wip
 order: 4
 stage: In beta
@@ -24,7 +24,7 @@ home:
   blurb: This site, v2 in Astro
 
 highlights:
-  - { label: online since 2005, value: "10 versions" }
+  - { label: Online since 2005, value: "10 versions" }
   - { label: 'JavaScript', value: "None on most pages" }
 
 features:
@@ -39,7 +39,7 @@ role: Design, content, front end
 status: "v2 in beta, launching soon"
 ---
 
-This website and its former iterations has been my corner of the internet since 2005: part portfolio, part blog, part home base for my Twitch channel.
+This website and its former iterations have been my corner of the internet since 2005: part portfolio, part blog, part home base for my Twitch channel.
 
 ### Where it all began
 It started off as a small personal project when I was in university. I was learning PHP on the side to improve my web dev hobbies. Blogs were very trendy at the time and my friends were using existing services such as Blogspot and Friendster Blogs. I wanted to join the bandwagon, but I wanted it to look my way - and given that I was learning PHP already, figured why not build my own?
@@ -67,15 +67,15 @@ Throughout its multiple incarnations, many design elements and concepts formed f
 - **Per-section colours.**
   Many early-2000s sites did it, and that inspired me to adopt the same. It went from unique `<body>` tag IDs to dictate CSS to `data-theme` attributes.
 - **Dynamic logos.**
-  I made the13thgeek's logo with the ability to mutate and adopt to seasons and styles, as inspired by the MTV logo iterations and Google's Doodles.
+  I made the13thgeek's logo with the ability to mutate and adapt to seasons and styles, as inspired by the MTV logo iterations and Google's Doodles.
 - **Content as files.**
   In the old days before I learned MySQL, my blog entries were simply include files. Who could have thought adopting a newer stack means going back to the same, but in Markdown this time?
 - **Release notes/History.**
-  For every version of my site, I've always added historical info and showcasing how the layout evolved throughout the ages.
+  For every version of my site, I've always added historical info and showcased how the layout evolved throughout the ages.
 
 ### What I left behind
 
-Many of the elements that I used to have included link exchanges with friends, "today is" and calendars, and wishlists. As the site moved on from its personal era to modern, I felt these no longer fit the tone. Some were left behind as they aged out - such as table-based layouts and "best viewed in IE at 800x600" banners. The initial splatter-based the13thgeek logo has been retired as well but made way to the more modern and playful-but-disciplined design I'm using today.
+Many of the elements that I used to have included link exchanges with friends, "today is" and calendars, and wishlists. As the site moved on from its personal era to modern, I felt these no longer fit the tone. Some were left behind as they aged out - such as table-based layouts and "best viewed in IE at 800x600" banners. The initial splatter-based the13thgeek logo has been retired as well but made way for the more modern and playful-but-disciplined design I'm using today.
 
 There are a few, however, that have been temporarily shelved in the event they become trendy again - comments, shoutboxes and the small (casual) photography sections.
 
@@ -85,4 +85,4 @@ Astro builds every page into plain HTML ahead of time, so most pages ship with n
 
 ### Project Kizuna
 
-This project bore the codename "Kizuna" 「きずな」 meaning *bond* in Japanese, as not because only it closely integrates with other modern stacks I am working with, but it also bonds with its roots from the very beginning - its past, present and future.
+This project bore the codename "Kizuna" 「きずな」 meaning *bond* in Japanese, not only because it closely integrates with the other stacks I'm working with, but also because it bonds with its roots: past, present and future.
