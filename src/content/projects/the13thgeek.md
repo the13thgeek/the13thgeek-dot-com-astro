@@ -76,8 +76,8 @@ Throughout its multiple incarnations, many design elements and concepts formed f
   Most people think it's a sign of an LLM-inspired design - while that may be true, I've been doing it since 2005, long before it was a look.
 
   <figure class="shot">
-    <img src="/assets/projects/the13thgeek-numbers.webp" width="1200" height="680" loading="lazy" alt="Three generations of numbered sections: a plain list from 2005 reading 1> HOME, 2> MY.BLOG, 3> PROFILE, 4> (EYECANDY), 5> MEGUMI; Project Zero's green pixel-font 01 INSIGHT and 02 LOG FILE from 2016; and today's rotated dot-matrix 02 beside the Projects heading">
-    <figcaption><b>1&gt;, 01, 02.</b> MEGUMI's section list (2005), Project Zero's pixel-font headings (2016), and the rotated counter on this site today.</figcaption>
+    <img src="/assets/projects/the13thgeek-numbers.webp" width="1200" height="820" loading="lazy" alt="Four generations of numbered sections: a plain list from 2005 reading 1> HOME, 2> MY.BLOG, 3> PROFILE, 4> (EYECANDY), 5> MEGUMI; Project Zero's green pixel-font 01 INSIGHT and 02 LOG FILE from 2016; v1's yellow 02 PROFILE above Nice to meet you. from 2024; and today's rotated dot-matrix 02 beside the Projects heading">
+    <figcaption><b>1&gt;, 01, 02, 02.</b> MEGUMI's section list (2005), Project Zero's pixel-font headings (2016), v1's section labels (2024), and the rotated counter on this site today.</figcaption>
   </figure>
 - **Per-section colours.**
   Many early-2000s sites did it, and that inspired me to adopt the same. It went from unique `<body>` tag IDs to dictate CSS to `data-theme` attributes.
