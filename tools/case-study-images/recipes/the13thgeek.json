@@ -1,0 +1,133 @@
+{
+ "slug": "the13thgeek",
+ "theme": "projects",
+ "out": "../out/the13thgeek",
+ "assets": [
+  {
+   "name": "logos",
+   "outputs": [
+    "1200x480"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/the13thgeek/hitori-logos.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.5,
+     "y": 0.5,
+     "w": 0.82
+    }
+   ],
+   "_site": "Story figure under 'Dynamic logos': HITORI's seasonal INSPIRE logos (2006-07)",
+   "publish": "/assets/projects/the13thgeek-logos.webp"
+  },
+  {
+   "name": "numbers",
+   "outputs": [
+    "1200x680"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/the13thgeek/num-2005.png",
+     "type": "detail",
+     "x": 0.05,
+     "y": 0.05,
+     "w": 0.3
+    },
+    {
+     "src": "../sources/the13thgeek/num-2016.png",
+     "type": "detail",
+     "x": 0.12,
+     "y": 0.4,
+     "w": 0.8
+    },
+    {
+     "src": "../sources/the13thgeek/num-2026.png",
+     "type": "detail",
+     "x": 0.55,
+     "y": 0.72,
+     "w": 0.4
+    }
+   ],
+   "_site": "Story figure under 'Numbered sections': MEGUMI 2005 '1>' list, Zero 2016 '01 INSIGHT', v2 Doto counter",
+   "publish": "/assets/projects/the13thgeek-numbers.webp"
+  },
+  {
+   "name": "content-files",
+   "outputs": [
+    "figure-wide"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/the13thgeek/code-old.png",
+     "type": "detail",
+     "anchor": "tl",
+     "x": 0.04,
+     "y": 0.05,
+     "w": 0.5,
+     "rounded": false
+    },
+    {
+     "src": "../sources/the13thgeek/code-new.png",
+     "type": "detail",
+     "anchor": "br",
+     "x": 0.96,
+     "y": 0.95,
+     "w": 0.5,
+     "rounded": false
+    }
+   ],
+   "_site": "Story figure under 'Content as files': MEGUMI 1.0 entries.php + .wcpx (2005) vs a Field Notes .md (today)",
+   "publish": "/assets/projects/the13thgeek-content-files.webp"
+  },
+  {
+   "src": "../sources/the13thgeek/megumi-2005.png",
+   "type": "full",
+   "name": "megumi",
+   "url": "konsento.co.nr",
+   "background": "light",
+   "outputs": [
+    "shot"
+   ],
+   "_site": "Story figure in 'Where it all began': MEGUMI 1.0 home showing the very first posts (June 29, 2005); friends' photos and links blurred",
+   "publish": "/assets/projects/the13thgeek-megumi.webp"
+  },
+  {
+   "name": "codenames",
+   "outputs": [
+    "1200x720"
+   ],
+   "background": "light",
+   "layers": [
+    {
+     "src": "../sources/the13thgeek/footer-2006.png",
+     "type": "detail",
+     "x": 0.04,
+     "y": 0.05,
+     "w": 0.82
+    },
+    {
+     "src": "../sources/the13thgeek/footer-2016.png",
+     "type": "detail",
+     "x": 0.14,
+     "y": 0.37,
+     "w": 0.82
+    },
+    {
+     "src": "../sources/the13thgeek/kizuna.png",
+     "type": "logo",
+     "anchor": "br",
+     "x": 0.95,
+     "y": 0.95,
+     "w": 0.3,
+     "shadow": false
+    }
+   ],
+   "_site": "Story figure under 'Codenames': HITORI footer (2006), Project Zero footer (2016), Kizuna wordmark (2026)",
+   "publish": "/assets/projects/the13thgeek-codenames.webp"
+  }
+ ]
+}
