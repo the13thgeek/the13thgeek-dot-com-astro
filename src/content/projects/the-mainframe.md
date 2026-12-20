@@ -5,7 +5,7 @@ type: wip
 layout: caseStudy
 order: 1
 image: /assets/projects/themainframe.webp
-imageAlt: "A collage of theMainframe widgets floating on navy: the song request panel, a stream info tile, my profile card with level and EXP, my equipped user card, and five viewer nameplates with levels"
+imageAlt: "A tilted bento grid of theMainframe on navy: the song request panel, a stream info tile, my profile card with level and EXP and my equipped user card in the middle, with viewer nameplates filling the grid around them"
 url: https://mainframe.the13thgeek.com
 tech: ["React 18", "Vite", "SCSS", "Node.js", "Express", "MySQL on AWS", "WebSocket", "Twitch API", "Firebot", "OBS", "Docker", "Fly.io", "GitHub Actions"]
 
