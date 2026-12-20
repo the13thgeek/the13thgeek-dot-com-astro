@@ -6,7 +6,7 @@ layout: caseStudy
 order: 3
 stage: Yearly
 image: /assets/projects/anniversary-events.webp
-imageAlt: "The three Black Diamond Heist faction mascots: Delta Syndicate, Sigma Collective and Zeta Enclave"
+imageAlt: "The three Black Diamond Heist faction mascots, Sigma Collective in front with Zeta Enclave and Delta Syndicate behind, each holding the diamond, with two snippets of heist chat: a failed !pass and a smokescreen that foils a !steal"
 tech: ["Firebot", "Node.js", "Express", "MySQL on AWS", "WebSocket", "OBS", "Twitch API"]
 
 caseStudy:

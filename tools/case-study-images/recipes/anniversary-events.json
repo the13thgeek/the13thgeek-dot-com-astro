@@ -1,0 +1,112 @@
+{
+ "slug": "anniversary-events",
+ "theme": "projects",
+ "out": "../out/anniversary-events",
+ "assets": [
+  {
+   "name": "key-art-blue",
+   "outputs": [
+    "project"
+   ],
+   "background": "accent",
+   "layers": [
+    {
+     "src": "../sources/anniversary-events/mascot-zeta.jpg",
+     "type": "detail",
+     "anchor": "t",
+     "x": 0.21,
+     "y": 0.15,
+     "w": 0.29,
+     "rotate": -6
+    },
+    {
+     "src": "../sources/anniversary-events/mascot-delta.jpg",
+     "type": "detail",
+     "anchor": "t",
+     "x": 0.79,
+     "y": 0.15,
+     "w": 0.29,
+     "rotate": 6
+    },
+    {
+     "src": "../sources/anniversary-events/mascot-sigma.jpg",
+     "type": "detail",
+     "anchor": "t",
+     "x": 0.5,
+     "y": 0.06,
+     "w": 0.34
+    },
+    {
+     "src": "../sources/anniversary-events/chat-smoke.png",
+     "type": "detail",
+     "anchor": "bl",
+     "x": 0.02,
+     "y": 0.95,
+     "w": 0.33
+    },
+    {
+     "src": "../sources/anniversary-events/chat-pass.png",
+     "type": "detail",
+     "anchor": "tr",
+     "x": 0.985,
+     "y": 0.05,
+     "w": 0.3
+    }
+   ],
+   "_site": "Alternative background (Projects accent)"
+  },
+  {
+   "name": "key-art",
+   "outputs": [
+    "project"
+   ],
+   "background": "deep",
+   "layers": [
+    {
+     "src": "../sources/anniversary-events/mascot-zeta.jpg",
+     "type": "detail",
+     "anchor": "t",
+     "x": 0.21,
+     "y": 0.15,
+     "w": 0.29,
+     "rotate": -6
+    },
+    {
+     "src": "../sources/anniversary-events/mascot-delta.jpg",
+     "type": "detail",
+     "anchor": "t",
+     "x": 0.79,
+     "y": 0.15,
+     "w": 0.29,
+     "rotate": 6
+    },
+    {
+     "src": "../sources/anniversary-events/mascot-sigma.jpg",
+     "type": "detail",
+     "anchor": "t",
+     "x": 0.5,
+     "y": 0.06,
+     "w": 0.34
+    },
+    {
+     "src": "../sources/anniversary-events/chat-smoke.png",
+     "type": "detail",
+     "anchor": "bl",
+     "x": 0.02,
+     "y": 0.95,
+     "w": 0.33
+    },
+    {
+     "src": "../sources/anniversary-events/chat-pass.png",
+     "type": "detail",
+     "anchor": "tr",
+     "x": 0.985,
+     "y": 0.05,
+     "w": 0.3
+    }
+   ],
+   "_site": "Frontmatter image: heist mascots (Sigma centre, Zeta, Delta) + chat snippets on deep; deep chosen over accent because the faction colours clash with Azure",
+   "publish": "/assets/projects/anniversary-events.webp"
+  }
+ ]
+}
