@@ -46,6 +46,11 @@ It started off as a small personal project when I was in university. I was learn
 
 So I did my research and looked up free hosting providers with PHP support and a free domain to go with it, and the first version was born. It was a simple PHP application - a few PHP pages, and each blog entry was simply an include file. I didn't know MySQL at the time, so comments were saved in text files!
 
+<figure class="shot">
+  <img src="/assets/projects/the13thgeek-megumi.webp" width="1200" height="804" loading="lazy" alt="Konsento's Dimension in 2005: a grey paper layout with a blurry LRT train platform header and the katakana ダイメンション, a Blog Entry box showing the very first post, All About Konsento's Dimension, dated June 29, 2005, and a sidebar with the Konsento Tracker and My Pictures">
+  <figcaption><b>Day one.</b> MEGUMI 1.0, the first version, showing its very first posts from June 29, 2005. Friends' photos and links are blurred.</figcaption>
+</figure>
+
 It has undergone many evolutions throughout the years, but it reflected a snapshot of my life and career trajectory at the time for every iteration.
 
 ### Why rebuild it
@@ -62,14 +67,34 @@ Throughout its multiple incarnations, many design elements and concepts formed f
 
 - **Codenames.**
   It's always been a personal habit of mine to give codenames to projects. It personifies them and gives them their own unique identity and distinction.
+
+  <figure class="shot">
+    <img src="/assets/projects/the13thgeek-codenames.webp" width="1200" height="720" loading="lazy" alt="Two old site footers and a wordmark: AKIO'S DIMENSION v3.82.00 :: INSPIRE ~codename HITORI~ from 2006, the13thgeek Project Zero 1.0 build 2016.0327 from 2016, and the hand-brushed hiragana きずな for Kizuna">
+    <figcaption><b>Every version gets a name.</b> HITORI's footer (2006), Project Zero's build line (2016), and Kizuna's wordmark today.</figcaption>
+  </figure>
 - **Numbered sections.**
   Most people think it's a sign of an LLM-inspired design - while that may be true, I've been doing it since 2005, long before it was a look.
+
+  <figure class="shot">
+    <img src="/assets/projects/the13thgeek-numbers.webp" width="1200" height="680" loading="lazy" alt="Three generations of numbered sections: a plain list from 2005 reading 1> HOME, 2> MY.BLOG, 3> PROFILE, 4> (EYECANDY), 5> MEGUMI; Project Zero's green pixel-font 01 INSIGHT and 02 LOG FILE from 2016; and today's rotated dot-matrix 02 beside the Projects heading">
+    <figcaption><b>1&gt;, 01, 02.</b> MEGUMI's section list (2005), Project Zero's pixel-font headings (2016), and the rotated counter on this site today.</figcaption>
+  </figure>
 - **Per-section colours.**
   Many early-2000s sites did it, and that inspired me to adopt the same. It went from unique `<body>` tag IDs to dictate CSS to `data-theme` attributes.
 - **Dynamic logos.**
   I made the13thgeek's logo with the ability to mutate and adapt to seasons and styles, as inspired by the MTV logo iterations and Google's Doodles.
+
+  <figure class="shot">
+    <img src="/assets/projects/the13thgeek-logos.webp" width="1200" height="480" loading="lazy" alt="Six versions of the INSPIRE logo from 2006 and 2007: the original blue third chapter, a rainbow first-anniversary edition, a rainbow 2007 edition, a red Valentine's version with hearts, a red-ribbon version, and a winter version with snowflakes">
+    <figcaption><b>One logo, many moods.</b> HITORI's INSPIRE logo changed with the seasons and the site's milestones in 2006 and 2007.</figcaption>
+  </figure>
 - **Content as files.**
   In the old days before I learned MySQL, my blog entries were simply include files. Who could have thought adopting a newer stack means going back to the same, but in Markdown this time?
+
+  <figure class="shot">
+    <img src="/assets/projects/the13thgeek-content-files.webp" width="1200" height="675" loading="lazy" alt="Two code editor panels. Left, from 2005: library/entries.php, a PHP array listing each post's code, title, date and time, plus the start of entry/0629051.wcpx, a post written as an HTML paragraph. Right, today: whats-next.md with YAML frontmatter for title, reading time, date, author, category and featured image, then the post text">
+    <figcaption><b>Same idea, 19 years apart.</b> In 2005, a PHP array indexed the posts and each one lived in its own include file. Today it's one Markdown file per post with typed frontmatter.</figcaption>
+  </figure>
 - **Release notes/History.**
   For every version of my site, I've always added historical info and showcased how the layout evolved throughout the ages.
 

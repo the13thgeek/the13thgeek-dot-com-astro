@@ -143,8 +143,7 @@
      "w": 0.6
     }
    ],
-   "_site": "Frontmatter image: for the13thgeek.com project (four eras stacked on the Projects accent)",
-   "publish": "/assets/projects/the13thgeek.webp"
+   "_site": "Previous key art (four eras stacked); replaced by bookends Dec 20 2026"
   },
   {
    "name": "strip",
@@ -231,6 +230,39 @@
     }
    ],
    "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
+  },
+  {
+   "name": "bookends",
+   "outputs": [
+    "project"
+   ],
+   "background": "accent",
+   "layers": [
+    {
+     "src": "../sources/site-history/2005.png",
+     "type": "full",
+     "url": "konsento.co.nr",
+     "crop": [
+      372,
+      0,
+      1304,
+      1280
+     ],
+     "x": 0.06,
+     "y": 0.06,
+     "w": 0.52
+    },
+    {
+     "src": "../sources/site-history/2026.png",
+     "type": "full",
+     "url": "the13thgeek.com",
+     "x": 0.43,
+     "y": 0.43,
+     "w": 0.52
+    }
+   ],
+   "_site": "Frontmatter image: for the13thgeek.com project (MEGUMI 1.0 2005 behind, Kizuna 2026 in front)",
+   "publish": "/assets/projects/the13thgeek.webp"
   }
  ]
 }
