@@ -1,0 +1,190 @@
+{
+ "slug": "the-mainframe",
+ "theme": "projects",
+ "out": "../out/the-mainframe",
+ "assets": [
+  {
+   "name": "key-art",
+   "outputs": [
+    "project"
+   ],
+   "background": "deep",
+   "layers": [
+    {
+     "src": "../sources/the-mainframe/w-requests.png",
+     "type": "detail",
+     "anchor": "tl",
+     "x": 0.05,
+     "y": 0.07,
+     "w": 0.2,
+     "rotate": -3
+    },
+    {
+     "src": "../sources/the-mainframe/w-stream.png",
+     "type": "detail",
+     "anchor": "bl",
+     "x": 0.2,
+     "y": 0.96,
+     "w": 0.2,
+     "rotate": 2
+    },
+    {
+     "src": "../sources/the-mainframe/w-usercard.png",
+     "type": "detail",
+     "anchor": "tr",
+     "x": 0.955,
+     "y": 0.06,
+     "w": 0.15,
+     "rotate": 4
+    },
+    {
+     "src": "../sources/the-mainframe/w-profile.png",
+     "type": "detail",
+     "anchor": "tr",
+     "x": 0.76,
+     "y": 0.1,
+     "w": 0.25,
+     "rotate": -2
+    },
+    {
+     "src": "../sources/the-mainframe/np-ddr1.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.42,
+     "y": 0.2,
+     "w": 0.2,
+     "rotate": 4
+    },
+    {
+     "src": "../sources/the-mainframe/np-stratos.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.46,
+     "y": 0.5,
+     "w": 0.21,
+     "rotate": -5
+    },
+    {
+     "src": "../sources/the-mainframe/np-topfan24.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.67,
+     "y": 0.56,
+     "w": 0.21,
+     "rotate": 4
+    },
+    {
+     "src": "../sources/the-mainframe/np-sakurap.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.55,
+     "y": 0.8,
+     "w": 0.21,
+     "rotate": 2
+    },
+    {
+     "src": "../sources/the-mainframe/np-2025vinyl.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.82,
+     "y": 0.82,
+     "w": 0.21,
+     "rotate": -4
+    }
+   ],
+   "_site": "Frontmatter image: collage of theMainframe widgets + nameplates (fake names). Redo after theMainframe 2.0.",
+   "publish": "/assets/projects/themainframe.webp"
+  },
+  {
+   "name": "key-art-blue",
+   "outputs": [
+    "project"
+   ],
+   "background": "accent",
+   "layers": [
+    {
+     "src": "../sources/the-mainframe/w-requests.png",
+     "type": "detail",
+     "anchor": "tl",
+     "x": 0.05,
+     "y": 0.07,
+     "w": 0.2,
+     "rotate": -3
+    },
+    {
+     "src": "../sources/the-mainframe/w-stream.png",
+     "type": "detail",
+     "anchor": "bl",
+     "x": 0.2,
+     "y": 0.96,
+     "w": 0.2,
+     "rotate": 2
+    },
+    {
+     "src": "../sources/the-mainframe/w-usercard.png",
+     "type": "detail",
+     "anchor": "tr",
+     "x": 0.955,
+     "y": 0.06,
+     "w": 0.15,
+     "rotate": 4
+    },
+    {
+     "src": "../sources/the-mainframe/w-profile.png",
+     "type": "detail",
+     "anchor": "tr",
+     "x": 0.76,
+     "y": 0.1,
+     "w": 0.25,
+     "rotate": -2
+    },
+    {
+     "src": "../sources/the-mainframe/np-ddr1.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.42,
+     "y": 0.2,
+     "w": 0.2,
+     "rotate": 4
+    },
+    {
+     "src": "../sources/the-mainframe/np-stratos.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.46,
+     "y": 0.5,
+     "w": 0.21,
+     "rotate": -5
+    },
+    {
+     "src": "../sources/the-mainframe/np-topfan24.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.67,
+     "y": 0.56,
+     "w": 0.21,
+     "rotate": 4
+    },
+    {
+     "src": "../sources/the-mainframe/np-sakurap.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.55,
+     "y": 0.8,
+     "w": 0.21,
+     "rotate": 2
+    },
+    {
+     "src": "../sources/the-mainframe/np-2025vinyl.png",
+     "type": "detail",
+     "anchor": "c",
+     "x": 0.82,
+     "y": 0.82,
+     "w": 0.21,
+     "rotate": -4
+    }
+   ],
+   "_site": "Alternative background"
+  }
+ ]
+}
