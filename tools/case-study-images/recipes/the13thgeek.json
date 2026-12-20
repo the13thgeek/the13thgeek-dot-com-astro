@@ -25,33 +25,40 @@
   {
    "name": "numbers",
    "outputs": [
-    "1200x680"
+    "1200x820"
    ],
    "background": "light",
    "layers": [
     {
      "src": "../sources/the13thgeek/num-2005.png",
      "type": "detail",
-     "x": 0.05,
-     "y": 0.05,
+     "x": 0.04,
+     "y": 0.04,
      "w": 0.3
     },
     {
      "src": "../sources/the13thgeek/num-2016.png",
      "type": "detail",
-     "x": 0.12,
-     "y": 0.4,
-     "w": 0.8
+     "x": 0.1,
+     "y": 0.31,
+     "w": 0.76
+    },
+    {
+     "src": "../sources/the13thgeek/num-2024.png",
+     "type": "detail",
+     "x": 0.3,
+     "y": 0.5,
+     "w": 0.46
     },
     {
      "src": "../sources/the13thgeek/num-2026.png",
      "type": "detail",
-     "x": 0.55,
-     "y": 0.72,
+     "x": 0.56,
+     "y": 0.74,
      "w": 0.4
     }
    ],
-   "_site": "Story figure under 'Numbered sections': MEGUMI 2005 '1>' list, Zero 2016 '01 INSIGHT', v2 Doto counter",
+   "_site": "Story figure under 'Numbered sections': MEGUMI 2005 '1>' list, Zero 2016 '01 INSIGHT', v1 2024 '02 PROFILE', v2 Doto counter",
    "publish": "/assets/projects/the13thgeek-numbers.webp"
   },
   {
