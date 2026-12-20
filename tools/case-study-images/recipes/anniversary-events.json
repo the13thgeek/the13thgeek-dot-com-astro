@@ -14,8 +14,8 @@
      "src": "../sources/anniversary-events/mascot-zeta.jpg",
      "type": "detail",
      "anchor": "t",
-     "x": 0.36,
-     "y": 0.2,
+     "x": 0.3,
+     "y": 0.33,
      "w": 0.21,
      "rotate": -6
     },
@@ -23,8 +23,8 @@
      "src": "../sources/anniversary-events/mascot-delta.jpg",
      "type": "detail",
      "anchor": "t",
-     "x": 0.64,
-     "y": 0.2,
+     "x": 0.7,
+     "y": 0.33,
      "w": 0.21,
      "rotate": 6
     },
@@ -33,48 +33,48 @@
      "type": "detail",
      "anchor": "t",
      "x": 0.5,
-     "y": 0.12,
+     "y": 0.06,
      "w": 0.25
     },
     {
      "src": "../sources/anniversary-events/chat-pass.png",
      "type": "detail",
      "anchor": "tl",
-     "x": 0.04,
+     "x": 0.025,
      "y": 0.05,
-     "w": 0.24
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-relay.png",
      "type": "detail",
      "anchor": "l",
-     "x": 0.02,
-     "y": 0.53,
-     "w": 0.24
+     "x": 0.015,
+     "y": 0.42,
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-smoke.png",
      "type": "detail",
      "anchor": "bl",
-     "x": 0.09,
-     "y": 0.96,
-     "w": 0.24
+     "x": 0.025,
+     "y": 0.97,
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-lupin.png",
      "type": "detail",
      "anchor": "tr",
      "x": 0.975,
-     "y": 0.11,
-     "w": 0.24
+     "y": 0.07,
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-grab.png",
      "type": "detail",
      "anchor": "br",
-     "x": 0.94,
-     "y": 0.88,
-     "w": 0.24
+     "x": 0.975,
+     "y": 0.97,
+     "w": 0.23
     }
    ],
    "_site": "Alternative background (Projects accent)"
@@ -90,8 +90,8 @@
      "src": "../sources/anniversary-events/mascot-zeta.jpg",
      "type": "detail",
      "anchor": "t",
-     "x": 0.36,
-     "y": 0.2,
+     "x": 0.3,
+     "y": 0.33,
      "w": 0.21,
      "rotate": -6
     },
@@ -99,8 +99,8 @@
      "src": "../sources/anniversary-events/mascot-delta.jpg",
      "type": "detail",
      "anchor": "t",
-     "x": 0.64,
-     "y": 0.2,
+     "x": 0.7,
+     "y": 0.33,
      "w": 0.21,
      "rotate": 6
     },
@@ -109,48 +109,48 @@
      "type": "detail",
      "anchor": "t",
      "x": 0.5,
-     "y": 0.12,
+     "y": 0.06,
      "w": 0.25
     },
     {
      "src": "../sources/anniversary-events/chat-pass.png",
      "type": "detail",
      "anchor": "tl",
-     "x": 0.04,
+     "x": 0.025,
      "y": 0.05,
-     "w": 0.24
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-relay.png",
      "type": "detail",
      "anchor": "l",
-     "x": 0.02,
-     "y": 0.53,
-     "w": 0.24
+     "x": 0.015,
+     "y": 0.42,
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-smoke.png",
      "type": "detail",
      "anchor": "bl",
-     "x": 0.09,
-     "y": 0.96,
-     "w": 0.24
+     "x": 0.025,
+     "y": 0.97,
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-lupin.png",
      "type": "detail",
      "anchor": "tr",
      "x": 0.975,
-     "y": 0.11,
-     "w": 0.24
+     "y": 0.07,
+     "w": 0.23
     },
     {
      "src": "../sources/anniversary-events/chat-grab.png",
      "type": "detail",
      "anchor": "br",
-     "x": 0.94,
-     "y": 0.88,
-     "w": 0.24
+     "x": 0.975,
+     "y": 0.97,
+     "w": 0.23
     }
    ],
    "_site": "Frontmatter image: heist mascots (Sigma centre, Zeta, Delta) + chat snippets on deep; deep chosen over accent because the faction colours clash with Azure",
