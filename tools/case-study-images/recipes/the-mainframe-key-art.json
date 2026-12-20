@@ -92,8 +92,7 @@
      "rotate": -4
     }
    ],
-   "_site": "Frontmatter image: collage of theMainframe widgets + nameplates (fake names). Redo after theMainframe 2.0.",
-   "publish": "/assets/projects/themainframe.webp"
+   "_site": "Previous key art (floating collage, PR 83). Live key art is now scripts/mainframe-bento.py."
   },
   {
    "name": "key-art-blue",
