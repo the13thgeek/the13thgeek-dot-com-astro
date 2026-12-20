@@ -67,7 +67,7 @@ const num = () => ++n;
 )}
 
 {d.versions && (
-  <Rail num={num()} title="Timeline" class="pj-sec" prevLabel="Earlier versions" nextLabel="Later versions">
+  <Rail num={num()} title="Retrospect" class="pj-sec" prevLabel="Later versions" nextLabel="Earlier versions">
     {d.versions.map((v) => (
       <div class="tg-card w-4">
         <div class="tg-card__media"><img src={v.image} alt="" loading="lazy" width="800" height="450" /></div>
