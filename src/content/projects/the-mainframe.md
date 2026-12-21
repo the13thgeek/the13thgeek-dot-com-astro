@@ -1,6 +1,6 @@
 ---
 title: "theMainframe™"
-summary: "A Twitch-integrated site where viewers log in with Twitch to track their stats, levels and leaderboards, with a gamified community on top."
+summary: "A Twitch-integrated site where viewers log in to track their stats, levels and leaderboards, with a gamified community on top."
 type: wip
 layout: caseStudy
 order: 1
@@ -37,7 +37,8 @@ caseStudy:
       span: 6
       rows: 8
       image:
-        src: /assets/projects/mainframe-dashboard.webp
+        #src: /assets/projects/mainframe-dashboard.webp
+        src: /assets/projects/themainframe.webp
         alt: "theMainframe dashboard during a live stream: the live thumbnail, stream title, game and viewer count, plus my level, EXP bar and equipped nameplate"
       body: "Live status, this week’s schedule, community activity, leaderboards and user item inventory. Built mobile-first, for phones and tablets."
     - title: Log in with Twitch
