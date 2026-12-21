@@ -7,6 +7,9 @@
 // does nothing, unless PUBLIC_TWITCH_MOCK=true is set for a local `astro build && astro preview` test.
 // The deploy workflow never sets it.
 
+// Shared live data
+let livePromise: Promise<LiveStream | null> | null = null;
+
 /** What theCloud's /twitch/live-data returns while live (a subset of Twitch's "stream" object). */
 export interface LiveStream {
   title: string;
@@ -83,7 +86,12 @@ async function mock() {
   return import('../data/twitch-mock');
 }
 
-export async function getLive(): Promise<LiveStream | null> {
+export function getLive(): Promise<LiveStream | null> {
+  const lv = livePromise ??= (livePromise = fetchLive());
+  return lv;
+}
+
+async function fetchLive(): Promise<LiveStream | null> {
   const m = mockMode();
   if (m) return m === 'live' ? (await mock()).live : null;
   return cloudPost<LiveStream>('/twitch/live-data');
