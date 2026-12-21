@@ -9,9 +9,9 @@ imageAlt: "the13thgeek.com home page"
 repo: https://github.com/the13thgeek/the13thgeek-dot-com-astro
 tech: ["Astro", "TypeScript", "SCSS", "React islands", "Markdown", "GitHub Actions", "GitHub Pages"]
 versions:
-  - { codename: Kizuna, years: "2026", image: /assets/projects/site-2026.webp, note: "Rebuilt in Astro with a design-first approach, accessibility built in and integration with multiple services." }
+  - { codename: 'v2: Kizuna', years: "2026", image: /assets/projects/site-2026.webp, note: "Rebuilt in Astro with a design-first approach, accessibility built in and integration with multiple services." }
   - { codename: 'v1', years: "2024", image: /assets/projects/site-2024.webp, note: "Rebuilt as a React SPA, modern CSS and using a headless CMS (Sanity) as a backend for blog entries." }
-  - { codename: Zero, years: "2016", image: /assets/projects/site-2016.webp, note: "First custom WordPress theme, introduced section numbering and giant hero sections." }
+  - { codename: Zero, years: "2016", image: /assets/projects/site-2016.webp, note: "First custom WordPress theme, introduced Bootstrap-based layout, section numbering and giant hero sections." }
   - { codename: Akio 3.1, years: "2014", image: /assets/projects/site-2014-akio31.webp, note: "Second-anniversary redesign with cleaner design, featured content and added support for responsive layout." }
   - { codename: Akio 3.0, years: "2013", image: /assets/projects/site-2013.webp, note: "Permanent rebrand to the13thgeek with a new name and logo, masonry-based layout and added tags support." }
   - { codename: Akio 2.0, years: "2013", image: /assets/projects/site-2013-akio2.webp, note: "First anniversary redesign, thin fonts, introduced translucent elements and per-section colour coding." }
