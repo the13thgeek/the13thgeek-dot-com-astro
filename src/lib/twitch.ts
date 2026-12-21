@@ -7,9 +7,6 @@
 // does nothing, unless PUBLIC_TWITCH_MOCK=true is set for a local `astro build && astro preview` test.
 // The deploy workflow never sets it.
 
-// Shared live data
-let livePromise: Promise<LiveStream | null> | null = null;
-
 /** What theCloud's /twitch/live-data returns while live (a subset of Twitch's "stream" object). */
 export interface LiveStream {
   title: string;
@@ -86,15 +83,35 @@ async function mock() {
   return import('../data/twitch-mock');
 }
 
+// Shared live data
+let livePromise: Promise<LiveStream | null> | null = null;
+
 export function getLive(): Promise<LiveStream | null> {
-  const lv = livePromise ??= (livePromise = fetchLive());
-  return lv;
+  return livePromise ??= (livePromise = fetchLive());
 }
 
 async function fetchLive(): Promise<LiveStream | null> {
   const m = mockMode();
+
   if (m) return m === 'live' ? (await mock()).live : null;
-  return cloudPost<LiveStream>('/twitch/live-data');
+
+  const KEY = 'tg:live';
+  const TTL = 3 * 60 * 1000;
+  
+  try {
+    const cached = sessionStorage.getItem(KEY);
+    if(cached) {
+      const saved = JSON.parse(cached) as { at: number; data: LiveStream | null };
+      if (Date.now() - saved.at < TTL) return saved.data; 
+    }
+  } catch { }
+
+  const data = await cloudPost<LiveStream>('/twitch/live-data');
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data }));
+  } catch { }
+
+  return data;
 }
 
 export async function getVods(): Promise<Vod[]> {
