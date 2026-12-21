@@ -6,8 +6,29 @@
   background: var(--chrome);
   color: var(--on-chrome);
   border-top: 6px solid var(--accent);
+  position: relative;
+  overflow: hidden; // crops the Kizuna ghost at the footer edge
+}
+// Kizuna ghost wordmark (きずな, the v2 codename): a mask, so the SVG is cached once and takes the
+// footer's text colour. A pseudo-element is decorative by nature, so screen readers skip it.
+.tg-footer::after {
+  content: "";
+  position: absolute;
+  right: max(-40px, calc((100% - var(--container)) / 2 - 40px)); // tracks the container edge on wide screens
+  bottom: -48px;
+  width: min(50%, 600px);
+  aspect-ratio: 842 / 335; // the SVG's viewBox
+  background: currentColor;
+  mask: url(/assets/global/wm-kizuna.svg) no-repeat center / contain;
+  opacity: .06;
+  pointer-events: none;
+}
+@media (max-width: 40rem) {
+  // Raised behind the socials so the legal lines don't hide it
+  .tg-footer::after { width: 110%; right: -12%; bottom: 120px; }
 }
 .tg-footer__inner {
+  position: relative; z-index: 1; // above the ghost
   max-width: var(--container);
   margin: 0 auto;
   padding: var(--space-3) var(--gutter) var(--space-2);
@@ -67,6 +88,7 @@
 }
 
 .tg-footer__legal {
+  position: relative; z-index: 1; // above the ghost
   /* Lines up with the inner grid at every width (was flush to the screen edge between md and the container width) */
   margin: 0 max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
   padding: var(--space-1) 0 var(--space-2);
