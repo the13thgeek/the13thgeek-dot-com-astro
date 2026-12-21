@@ -87,7 +87,7 @@ async function mock() {
 let livePromise: Promise<LiveStream | null> | null = null;
 
 export function getLive(): Promise<LiveStream | null> {
-  return livePromise ??= (livePromise = fetchLive());
+  return livePromise ??= fetchLive();
 }
 
 async function fetchLive(): Promise<LiveStream | null> {
