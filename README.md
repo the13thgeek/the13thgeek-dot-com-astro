@@ -73,6 +73,8 @@ Every merge to `main` deploys the site. The version number only moves when a bat
 | Patch (`2.0.1`) | Something existing got better | Fixes, copy edits, layout tweaks |
 | None | Nothing about the site itself changed | A new Field Note, tooling |
 
+Numbers only, no letter suffixes: after `2.0.1` comes `2.0.2`, not `2.0.1b`.
+
 To cut a release:
 
 1. In `CHANGELOG.md`, rename `[Unreleased]` to the new version and date, then add a fresh `[Unreleased]` above it.
