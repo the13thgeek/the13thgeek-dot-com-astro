@@ -62,7 +62,7 @@ For this history part, the building managers provided us with a compilation of n
 
 ### Accessibility
 
-Text was set large enough to read from a few steps back, so the crowd behind the user could follow along. Since we used a directional speaker, only the person in front can hear the audio. To ensure spectator accessibility, we added subtitles to all of the videos that were playing.
+Text was set large enough to read from a few steps back, so the crowd behind the user could follow along. Since we used a directional speaker, only the person in front could hear the audio. To ensure spectator accessibility, we added subtitles to all of the videos that were playing.
 
 In 2016 when AI transcription wasn't an option yet, I simply asked the multimedia team for the transcripts they used for the presentations and I installed Aegisub to time the lines, export to SRT and convert to VTT for web use.
 
