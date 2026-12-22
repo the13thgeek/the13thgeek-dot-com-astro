@@ -16,7 +16,7 @@ highlights:
 
 ### The brief
 
-April 2016 - My employer Artis REIT at the time was announcing big redevelopment plans of our office complex in downtown Winnipeg. As part of the promotional events and activities, we came up with an idea to build an interactive multimedia experience for the guests of the press event and visitors. It would showcase initial conceptions in the 70s to the planned renderings of the future new buildings and renovations. We thought of ideas other than just a simple touchscreen - and we came up with the kiosk idea.
+April 7th, 2016 - My employer Artis REIT at the time was announcing big redevelopment plans of our office complex in downtown Winnipeg. As part of the promotional events and activities, we came up with an idea to build an interactive multimedia experience for the guests of the press event and visitors. It would showcase initial conceptions in the 70s to the planned renderings of the future new buildings and renovations. We thought of ideas other than just a simple touchscreen - and we came up with the kiosk idea.
 
 We received the renderings and plans months ahead of the April 2016 announcement. Because the renderings were confidential, only our department and the executives were involved. We signed NDAs and locked down our office for weeks.
 
@@ -26,7 +26,7 @@ For this kiosk we picked three 16:9 borderless displays, sitting next to each ot
 
 ### UI/UX
 
-We designed the whole UI to embrace the 3-screen configuration. The main design language revolved around the 3 "slices" of the main screen. The main menu always utilized the main slice, and descriptions were always positioned to the rightmost slice, so the bezels never cut through content.
+We designed the whole UI to embrace the 3-screen configuration. The main design language revolved around the 3 "slices" of the main screen. The main menu always utilized the center slice, and descriptions were always positioned to the rightmost slice, so the bezels never cut through content.
 
 <figure class="shot">
   <img src="/assets/projects/kiosk-menu.webp" width="1200" height="711" loading="lazy" alt="A UI concept dividing the screen into three equal slices, with the contents and a giant call-to-action button occupying the center slice, with left and right arrow buttons on the outer edges.">
@@ -53,7 +53,7 @@ So I asked for a looping video teaser of the contents, which will play on the ma
   <figcaption><b>Invite and instruct. </b> The experience begins as soon as the LEAP motion sensor detects hand movement.</figcaption>
 </figure>
 
-For this history part, the building managers provided us with a compilation of news clippings related to the building, dating back from its previous owners in the 70s with its initial plans and early miniatures and mockups. We scanned 146 pages worth of historical content and then did some minor restorative work. We were digitizing a part of Winnipeg's history!
+For this history part, the building managers provided us with a compilation of news clippings related to the building, dating back from its previous owners in the 70s with its initial plans, early miniatures, and mockups. We scanned 146 pages worth of historical content and then did some minor restorative work. We were digitizing a part of Winnipeg's history!
 
 <figure class="shot">
   <img src="/assets/projects/kiosk-history.webp" width="1200" height="760" loading="lazy" alt="A photo of the real History screen, with two scanned book pages and a description panel, overlapped by its UI concept.">
@@ -62,9 +62,9 @@ For this history part, the building managers provided us with a compilation of n
 
 ### Accessibility
 
-Text was set large enough to read from a few steps back, so the crowd behind the user could follow along. Since we used a directional speaker, only the person in front can hear the audio. To ensure spectator accessibility, we added subtitles to all of the videos that were playing.
+Text was set large enough to read from a few steps back, so the crowd behind the user could follow along. Since we used a directional speaker, only the person in front could hear the audio. To ensure spectator accessibility, we added subtitles to all of the videos that were playing.
 
-In 2016 when AI transcription wasn't an option yet, I simply asked the multimedia team for the transcripts they use for the presentations and I used Aegisub to time the lines, export to SRT and convert to VTT for web use.
+In 2016 when AI transcription wasn't an option yet, I simply asked the multimedia team for the transcripts they used for the presentations and I installed Aegisub to time the lines, export to SRT and convert to VTT for web use.
 
 <figure class="shot">
   <img src="/assets/projects/kiosk-video.webp" width="1200" height="711" loading="lazy" alt="A UI concept of the video player: the video spans the two left screens with a subtitle line and progress bar, back and full screen buttons below, and the title and description on the right.">
