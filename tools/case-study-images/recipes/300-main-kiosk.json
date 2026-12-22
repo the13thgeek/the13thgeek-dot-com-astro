@@ -1,0 +1,171 @@
+{
+  "slug": "300-main-kiosk",
+  "theme": "projects",
+  "out": "../out/300-main-kiosk",
+  "_note": "Mid-fi frames are rendered from project files assets/kiosk/midfi/frames.html (Aldreich's skeletons + 2016 photos). Photos: Aldreich's own, Apr 7 2016.",
+  "assets": [
+    {
+      "name": "attract",
+      "outputs": [
+        "1200x711"
+      ],
+      "background": "deep",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/midfi-attract.webp",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "shadow": false,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure in 'Built like an arcade cabinet': attract loop + hand prompt",
+      "publish": "/assets/projects/kiosk-attract.webp"
+    },
+    {
+      "name": "menu",
+      "outputs": [
+        "1200x711"
+      ],
+      "background": "deep",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/midfi-menu.webp",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "shadow": false,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure in 'UI/UX': three slices, menu",
+      "publish": "/assets/projects/kiosk-menu.webp"
+    },
+    {
+      "name": "hover",
+      "outputs": [
+        "1200x407"
+      ],
+      "background": "deep",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/midfi-hover.webp",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "shadow": false,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure in 'UI/UX' after the hover paragraph: hover, hold, select",
+      "publish": "/assets/projects/kiosk-hover.webp"
+    },
+    {
+      "name": "video",
+      "outputs": [
+        "1200x711"
+      ],
+      "background": "deep",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/midfi-video.webp",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "shadow": false,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure in 'Accessibility': video with captions",
+      "publish": "/assets/projects/kiosk-video.webp"
+    },
+    {
+      "name": "history-pair",
+      "outputs": [
+        "1200x760"
+      ],
+      "background": "light",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/photo-history-screen.jpg",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0.05,
+          "y": 0.07,
+          "w": 0.62,
+          "rounded": false
+        },
+        {
+          "src": "../sources/300-main-kiosk/midfi-history.webp",
+          "type": "detail",
+          "anchor": "br",
+          "x": 0.95,
+          "y": 0.93,
+          "w": 0.5,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure in the history paragraph: real History screen (2016 photo) behind its mid-fi",
+      "publish": "/assets/projects/kiosk-history.webp"
+    },
+    {
+      "name": "visitors",
+      "outputs": [
+        "1200x810"
+      ],
+      "background": "deep",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/photo-visitors.jpg",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "shadow": false,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure in 'Preparing for the launch': guests using the kiosk (backs only)",
+      "publish": "/assets/projects/kiosk-visitors.webp"
+    },
+    {
+      "name": "me-badge",
+      "outputs": [
+        "1200x760"
+      ],
+      "background": "light",
+      "layers": [
+        {
+          "src": "../sources/300-main-kiosk/photo-me-kiosk.jpg",
+          "type": "detail",
+          "anchor": "tl",
+          "x": 0.05,
+          "y": 0.07,
+          "w": 0.66,
+          "rounded": false
+        },
+        {
+          "src": "../sources/300-main-kiosk/photo-badge.jpg",
+          "type": "detail",
+          "anchor": "br",
+          "x": 0.95,
+          "y": 0.93,
+          "w": 0.36,
+          "rounded": false
+        }
+      ],
+      "_site": "Story figure at the end of 'Preparing for the launch': Aldreich beside the kiosk (coworker cropped) + the media-event badge",
+      "publish": "/assets/projects/kiosk-me-badge.webp"
+    }
+  ]
+}
