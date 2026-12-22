@@ -67,7 +67,7 @@ Text was set large enough to read from a few steps back, so the crowd behind the
 In 2016 when AI transcription wasn't an option yet, I simply asked the multimedia team for the transcripts they use for the presentations and I used Aegisub to time the lines, export to SRT and convert to VTT for web use.
 
 <figure class="shot">
-  <img src="/assets/projects/kiosk-video.webp" width="1200" height="711" loading="lazy" alt="UI concept of video player on the kiosk, showing an accessible interface with subtitles.">
+  <img src="/assets/projects/kiosk-video.webp" width="1200" height="711" loading="lazy" alt="A UI concept of the video player: the video spans the two left screens with a subtitle line and progress bar, back and full screen buttons below, and the title and description on the right.">
   <figcaption><b>Everyone can follow along. </b> All the playable videos in the kiosk featured subtitles.</figcaption>
 </figure>
 
