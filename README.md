@@ -81,6 +81,15 @@ To cut a release:
 2. Run `npm version 2.1.0 --no-git-tag-version` with the new number. This updates `package.json` and the lock file.
 3. Update the number in `src/components/ds/SiteFooter.astro`, so the footer matches.
 
+## Artwork credits
+
+I commissioned these illustrations from artist friends:
+
+- **Twitch mascot emotes** by [@SSSolfege](https://sssolfege.com), in `public/assets/global/emotes/`
+- **Heist mascots** by [@orangesupergiant](https://vgen.co/orangesupergiant/), in `public/assets/projects/` (`heist-*.webp`) and `tools/case-study-images/sources/anniversary-events/` (`mascot-*.jpg`)
+
+This artwork is **not covered by the license below** and isn't free to reuse. That includes images on the site that feature it, such as the Anniversary Events key art.
+
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE), except for the artwork credited above.
