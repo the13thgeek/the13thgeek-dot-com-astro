@@ -9,6 +9,9 @@ role: UI design & frontend development
 image: /assets/projects/300mainkiosk.webp
 tech: ["HTML5", "jQuery", "LEAP Motion"]
 notes: Retired in April 2024, after eight years in the lobby.
+highlights:
+  - { label: Three portrait screens, value: "3240 x 1920" }
+  - { label: 'In the lobby', value: "8 years" }
 ---
 
 ### The brief
@@ -19,13 +22,13 @@ We received the renderings and plans months ahead of the April 2016 announcement
 
 ### The hardware
 
-For this kiosk we picked three 16:9 borderless displays, sitting next to each other in portrait orientation, giving us a 3240 x 1920 pixel screen. The primary input utilized a LEAP motion controller. The main interaction took place in a web-based application running jQuery and its LEAP motion library running inside a Google Chrome instance in a kiosk mode. We picked an overhead directional (ultrasonic) speaker so that only the person standing in front of the input podium can hear the audio. All of this is controlled by a Windows 8.1 PC mounted and hidden behind the screens.
+For this kiosk we picked three 16:9 borderless displays, sitting next to each other in portrait orientation, giving us a 3240 x 1920 pixel screen. The primary input utilized a LEAP motion controller. The main interaction took place in a web-based application running jQuery and its LEAP motion library running inside a Google Chrome instance in a kiosk mode. We picked an overhead directional (ultrasonic) speaker so that only the person standing in front of the input podium could hear the audio. All of this is controlled by a Windows 8.1 PC mounted and hidden behind the screens.
 
 ### UI/UX
 
-We designed the whole UI to embrace the 3-screen configuration. The main design language revolved around the 3 "slices" of the main screen. The main menu always utilized the main slice, and descriptions are always positioned to the rightmost slice, so the bezels never cut through content.
+We designed the whole UI to embrace the 3-screen configuration. The main design language revolved around the 3 "slices" of the main screen. The main menu always utilized the main slice, and descriptions were always positioned to the rightmost slice, so the bezels never cut through content.
 
-The first challenge is figuring out how to let users interact with the giant screens with a motion sensor when there's no "click" event. While the LEAP motion controller can try and detect a tap-in-the-air gesture, we found it inconsistent and finicky throughout the testing. As a backup plan, we adopted the idea of the Kinect-style approach. It's where a user hovers over a button/action element, or two seconds, while a gauge fills to show it's working. Move away and it cancels.
+The first challenge is figuring out how to let users interact with the giant screens with a motion sensor when there's no "click" event. While the LEAP motion controller can try and detect a tap-in-the-air gesture, we found it inconsistent and finicky throughout the testing. As a backup plan, we adopted the idea of the Kinect-style approach. It's where a user hovers over a button/action element for two seconds, while a gauge fills to show it's working. Move away and it cancels.
 
 I added a small Easter egg in the main demo screen - there's a small box indicating the version/build number and I added a -AL suffix at the end.
 
@@ -35,7 +38,7 @@ When I was building the main presentation aspect, I took into consideration that
 
 So I asked for a looping video teaser of the contents, which will play on the main home screen, together with a small popup with basic directions for spectators. Once a hand wave is detected, the attract sequence stops, and the menu enters the screen and lets the user interact with it. Once people are done, they can simply walk away. After 10 minutes of inactivity, the menu simply closes and it restarts the demo sequence.
 
-For this history part, the building managers provided us with a compilation of news clippings related to the building, dating back from its previous owners in the 70s with its initial plans and early miniatures and mockups. We scanned about 146 pages worth of historical content and then did some minor restorative work. We're digitizing a part of Winnipeg's history!
+For this history part, the building managers provided us with a compilation of news clippings related to the building, dating back from its previous owners in the 70s with its initial plans and early miniatures and mockups. We scanned 146 pages worth of historical content and then did some minor restorative work. We were digitizing a part of Winnipeg's history!
 
 ### Accessibility
 
@@ -45,21 +48,21 @@ In 2016 when AI transcription wasn't an option yet, I simply asked the multimedi
 
 ### Basic maintenance
 
-We added a script to tell Chrome to automatically reload the page every midnight, and in the event of a power outage and the PC is forced to reboot, we wrote a startup script to boot Chrome in kiosk mode right away. For content updates, I would time it during the quiet parts of the day to update the PC via a USB stick. Its straightfoward approach allowed it to run continuously for 8 years.
+We added a script to tell Chrome to automatically reload the page every midnight, and in the event of a power outage and the PC is forced to reboot, we wrote a startup script to boot Chrome in kiosk mode right away. For content updates, I would time it during the quiet parts of the day to update the PC via a USB stick. Its straightforward approach allowed it to run continuously for 8 years.
 
 ### Preparing for the launch
 
 We had a set of temporary hoarding around the kiosk when we were initially setting up for the big press announcement. We had a few executives test it out behind the scenes, and we had a homepage hero update and a dedicated landing page all good to go.
 
-Getting ready for the press event was another experience of its own - cameras and media everywhere for this big project that's set to help revitalize Downtown Winnipeg. I get to wear a suit and a flashy name tag saying "I'm a big part of this event!"
+Getting ready for the press event was another experience of its own - cameras and media everywhere for this big project that's set to help revitalize Downtown Winnipeg. I got to wear a suit and a flashy name tag saying "I'm a big part of this event!"
 
-During the morning of the big announcement, the site buckled under the sudden surge of traffic, that it wasn't until a few hours after the press event that I was able to update our website with all the new information.
+During the morning of the big announcement, the site buckled under the sudden surge of traffic, so it wasn't until a few hours after the press event ended that I was able to update our website with all the new information.
 
 It was a fun experience showing the kiosk to visitors, affiliates and members of the press. This was their first glance into the planned renovations for 360 Main and the new 300 Main building. Some people were able to pick it up right away, and a few had to practice a bit.
 
 ### Aftermath
 
-We installed a small piece of JavaScript monitoring engagement. It begins recording when it exits out of demo mode and it tracks which sections got the most interactions and pauses when a session ends (goes back to demo) - a la Google Analytics. We used that data to figure out which sections to priotize when updating content.
+We installed a small piece of JavaScript monitoring engagement. It begins recording when it exits out of demo mode and it tracks which sections got the most interactions and pauses when a session ends (goes back to demo) - a la Google Analytics. We used that data to figure out which sections to prioritize when updating content.
 
 It stayed running for 8 years - even beyond my tenure in the company and the actual 300 Main's opening day, until April 2024 when it was dismantled for good, leaving an empty spot in the lobby that it occupied for close to a decade.
 
@@ -69,6 +72,6 @@ That was one of the most fun projects I've worked on not just because it's an in
 
 Working in web, I've been accustomed to making things work in a near-infinite amount of non-standard screen sizes. So with this project using a fixed resolution initially presenting a "limit," turns out I have a better control of things on a fixed medium. No worries about misaligning elements or rendering issues - I can easily assign something an X/Y value and they work as intended... just like print media!
 
-If I get to work on a similar project again today, what I'd do differently is probably use a newer framework - or just vanilla JS. At the time we just needed jQuery because that's one of the libraries LEAP Motion has provided for, and it was the path of least resistance. I would also probably pick a simple touchpad - while the LEAP Motion was fun experience, at some point I've observed people walk away because they got too tired of waving their hands around. Maintenance is a thing of its own - I had to regularly clean the optical sensor. Or I could repurpose an XBOX One Kinect --- that probably will have a higher-resolution sensor and could detect gestures more accurately. I would also probably let it download updates online via an endpoint.
+If I get to work on a similar project again today, what I'd do differently is probably use a newer framework - or just vanilla JS. At the time we just needed jQuery because that's one of the libraries LEAP Motion has provided for, and it was the path of least resistance. I would also probably pick a simple trackpad - while the LEAP Motion was fun experience, at some point I've observed people walk away because they got too tired of waving their hands around. Maintenance is a thing of its own - I had to regularly clean the optical sensor. Or I could repurpose a depth camera like the Kinect --- that probably will have a higher-resolution sensor and could detect gestures more accurately. I would also probably let it download updates online via an endpoint.
 
 It's been 10 years since this project, but I would do it again in a heartbeat.
