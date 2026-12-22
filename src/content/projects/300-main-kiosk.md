@@ -29,14 +29,14 @@ For this kiosk we picked three 16:9 borderless displays, sitting next to each ot
 We designed the whole UI to embrace the 3-screen configuration. The main design language revolved around the 3 "slices" of the main screen. The main menu always utilized the main slice, and descriptions were always positioned to the rightmost slice, so the bezels never cut through content.
 
 <figure class="shot">
-  <img src="/assets/projects/kiosk-menu.webp" width="1200" height="711" loading="lazy" alt="A UI concept dividing the screen into three equal slices, with the contents and a giant call-to-action button occupying the center slice.">
-  <figcaption><b>Center slice catches attention. </b> The middle slice greets the user with the first menu item after activating the motion sensor.</figcaption>
+  <img src="/assets/projects/kiosk-menu.webp" width="1200" height="711" loading="lazy" alt="A UI concept dividing the screen into three equal slices, with the contents and a giant call-to-action button occupying the center slice, with left and right arrow buttons on the outer edges.">
+  <figcaption><b>Center slice catches attention. </b> The middle slice greets the user with the first menu item after activating the motion sensor. UI concepts shown on this page were originally sketched on paper in 2016 and redrawn.</figcaption>
 </figure>
 
 The first challenge is figuring out how to let users interact with the giant screens with a motion sensor when there's no "click" event. While the LEAP motion controller can try and detect a tap-in-the-air gesture, we found it inconsistent and finicky throughout the testing. As a backup plan, we adopted the idea of the Kinect-style approach. It's where a user hovers over a button/action element for two seconds, while a gauge fills to show it's working. Move away and it cancels.
 
 <figure class="shot">
-  <img src="/assets/projects/kiosk-hover.webp" width="1200" height="407" loading="lazy" alt="An illustration of the three button states of this UI concept from hover, holding and selecting.">
+  <img src="/assets/projects/kiosk-hover.webp" width="1200" height="407" loading="lazy" alt="Three states of a back button: hover with the hand cursor on it, a blue gauge filling about halfway, and fully filled when selected.">
   <figcaption><b>Kinect-style navigation. </b> Maintain hover on an interactive element to confirm.</figcaption>
 </figure>
 
@@ -56,8 +56,8 @@ So I asked for a looping video teaser of the contents, which will play on the ma
 For this history part, the building managers provided us with a compilation of news clippings related to the building, dating back from its previous owners in the 70s with its initial plans and early miniatures and mockups. We scanned 146 pages worth of historical content and then did some minor restorative work. We were digitizing a part of Winnipeg's history!
 
 <figure class="shot">
-  <img src="/assets/projects/kiosk-history.webp" width="1200" height="760" loading="lazy" alt="UI concept of the history section of the kiosk, superimposed on top of the actual kiosk interface.">
-  <figcaption><b>From concept to reality. </b> The 3-slice design language translated nicely into a real working application; rendering the monitors' bezels nearly invisible.</figcaption>
+  <img src="/assets/projects/kiosk-history.webp" width="1200" height="760" loading="lazy" alt="A photo of the real History screen, with two scanned book pages and a description panel, overlapped by its UI concept.">
+  <figcaption><b>From concept to reality. </b> The 3-slice design language translated nicely into the real thing, and the bezels all but disappeared.</figcaption>
 </figure>
 
 ### Accessibility
@@ -68,7 +68,7 @@ In 2016 when AI transcription wasn't an option yet, I simply asked the multimedi
 
 <figure class="shot">
   <img src="/assets/projects/kiosk-video.webp" width="1200" height="711" loading="lazy" alt="UI concept of video player on the kiosk, showing an accessible interface with subtitles.">
-  <figcaption><b>Everyone can see. </b> All the playable videos in the kiosk featured subtitles.</figcaption>
+  <figcaption><b>Everyone can follow along. </b> All the playable videos in the kiosk featured subtitles.</figcaption>
 </figure>
 
 ### Basic maintenance
@@ -83,7 +83,7 @@ Getting ready for the press event was another experience of its own - cameras an
 
 <figure class="shot">
   <img src="/assets/projects/kiosk-me-badge.webp" width="1200" height="760" loading="lazy" alt="A photo of me standing in front of the kiosk installation, and an inset photo of my event name tag.">
-  <figcaption><b>It's me! </b> Posing in front of the project I helped bring to life.</figcaption>
+  <figcaption><b>It's me!</b> Posing in front of the project I helped bring to life.</figcaption>
 </figure>
 
 During the morning of the big announcement, the site buckled under the sudden surge of traffic, so it wasn't until a few hours after the press event ended that I was able to update our website with all the new information.
@@ -91,7 +91,7 @@ During the morning of the big announcement, the site buckled under the sudden su
 It was a fun experience showing the kiosk to visitors, affiliates and members of the press. This was their first glance into the planned renovations for 360 Main and the new 300 Main building. Some people were able to pick it up right away, and a few had to practice a bit.
 
 <figure class="shot">
-  <img src="/assets/projects/kiosk-visitors.webp" width="1200" height="810" loading="lazy" alt="A photo of three people standing in front of the kiosk, taking turns.">
+  <img src="/assets/projects/kiosk-visitors.webp" width="1200" height="810" loading="lazy" alt="Three guests in suits watching a video rendering on the kiosk, one gesturing at the screen.">
   <figcaption><b>UI/UX in action. </b> People are lining up to experience the kiosk!</figcaption>
 </figure>
 
