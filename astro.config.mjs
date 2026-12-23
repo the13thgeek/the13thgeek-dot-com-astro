@@ -19,11 +19,21 @@ export default defineConfig({
   site: 'https://the13thgeek.com',
   integrations: [
     react(),
+    // The design system preview lives outside src/pages so it never ships with the site.
+    // `npm run dev` still serves it at /dev/design-system; `astro build` leaves it out.
+    {
+      name: 'dev-only-pages',
+      hooks: {
+        'astro:config:setup': ({ command, injectRoute }) => {
+          if (command === 'dev') injectRoute({ pattern: '/dev/design-system', entrypoint: './src/dev/design-system.astro' });
+        },
+      },
+    },
     // Writes sitemap-index.xml (+ sitemap-0.xml) at build time from every page Astro builds,
     // so search engines find every post and project. Leave out pages nobody should land on.
     sitemap({
       filter: (page) =>
-        !page.includes('/dev/') &&      // design system preview (deleted before launch anyway)
+        !page.includes('/dev/') &&      // dev-only pages (never built, but kept here as a guard)
         !page.endsWith('/404/') &&
         !page.endsWith('/about/'),      // redirect page, not real content
     }),

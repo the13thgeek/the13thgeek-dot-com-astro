@@ -24,7 +24,7 @@ const { num, title, prevLabel = 'Previous', nextLabel = 'Next', auto = true, id,
       <button type="button" class="tg-rail__btn" aria-label={nextLabel}>&rarr;</button>
     </div>
   </div>
-  <div class="tg-rail__track" {...trackAttrs}><slot /></div>
+  <div class="tg-rail__track" tabindex="0" role="region" aria-label={title} {...trackAttrs}><slot /></div>
 </section>
 
 <script>
