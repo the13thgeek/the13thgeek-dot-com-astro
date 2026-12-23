@@ -24,7 +24,7 @@ const num = () => ++n;
   <li><span aria-current="page">{d.title}</span></li>
 </ol>
 
-<div class="tg-bento pj-hero" style="grid-auto-rows:minmax(88px, auto)">
+<div class="tg-bento tg-bento--r88 pj-hero">
   <div class="tg-tile tg-tile--light pj-head s-6 r-5">
     <Tag class="pj-head__tag">{d.type === 'wip' ? (d.stage ?? 'In progress') : `Archived${d.years ? ` · ${d.years}` : ''}`}</Tag>
     <h1>{d.title}</h1>
@@ -82,7 +82,7 @@ const num = () => ++n;
 )}
 
 <Section num={num()} title="The story" class="pj-sec">
-  <div class="tg-bento" style="grid-auto-rows:auto;align-items:start">
+  <div class="tg-bento tg-bento--auto tg-bento--top">
     <article class="tg-tile s-8 pj-story"><div class="tg-prose"><slot /></div></article>
     <aside class="pj-side s-4">
       {(d.role || d.status) && (

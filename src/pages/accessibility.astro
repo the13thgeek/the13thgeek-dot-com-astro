@@ -8,7 +8,7 @@ import Button from '../components/ds/Button.astro';
 
 // Fill these in at launch. Kept up here so they're easy to find.
 const LAST_REVIEWED = '[Launch date]';
-const REPLY_TIME = '[X business days]';
+const REPLY_TIME = '10 business days';
 
 // A small shape for the "What I've built in" tiles. The page loops over this list instead of
 // repeating the same tile markup six times.
@@ -20,7 +20,7 @@ interface Feature {
 const features: Feature[] = [
   { title: 'Colour & contrast', body: 'Text meets at least 4.5:1 against its background. I darkened the site red to get there. Colour is never the only way something is marked.' },
   { title: 'Motion', body: 'Animations switch off when your device asks for reduced motion. Video loops and the live feed have their own pause buttons.' },
-  { title: 'Keyboard & focus', body: 'Everything works with a keyboard, in a sensible order, with a visible focus ring. Buttons and links are at least 44px tall.' },
+  { title: 'Keyboard & focus', body: 'Everything works with a keyboard, in a sensible order, with a visible focus ring. Buttons are at least 24px tall, the WCAG&nbsp;2.2 minimum.' },
   { title: 'Screen readers', body: 'Pages use real headings, landmarks and lists. Decorative pieces like the section counters are hidden, and icon buttons have text labels.' },
   { title: 'Images & media', body: 'Images that carry meaning have alt text. Text over photos sits on a scrim so it stays readable.' },
   { title: 'Language & reading', body: 'Pages declare their language, and language options use names, not flags. Copy is kept plain, and text can grow to 200% without breaking the layout.' },
@@ -28,22 +28,30 @@ const features: Feature[] = [
 
 // Known gaps: [bold lead, the rest]. A tuple type: always exactly two strings, in that order.
 const gaps: [string, string][] = [
-  ['Older Field Notes.', 'Some posts from before v2 are missing alt text or captions. I\'m working back through them.'],
   ['Live snapshots.', 'Stream snapshots get a general description ("live snapshot, taken 5 minutes ago"), not what\'s on screen.'],
   ['Pixel font.', 'Doto is hard to read, so I only use it for short labels, numbers and decoration, and pair it with plain text where it matters.'],
 ];
 
-const byHand = [
-  'Keyboard only, no mouse',
-  'Screen readers: NVDA on Windows and VoiceOver on macOS and iOS',
-  'Zoom to 200% and a 320px-wide screen',
-  'Reduced motion and high-contrast settings on',
+// How I test. Only checks I've actually done show on the page: flip `done` to true after each one.
+interface Check {
+  text: string;
+  done: boolean;
+}
+const byHand: Check[] = [
+  { text: 'Keyboard only, no mouse', done: false },
+  { text: 'Screen readers: NVDA on Windows and VoiceOver on macOS and iOS', done: false },
+  { text: 'Zoom to 200%', done: false },
+  { text: 'High-contrast settings on', done: false },
 ];
-const withTools = [
-  'axe DevTools and WAVE on every page template',
-  'Lighthouse accessibility audits before each release',
-  'Contrast checks on every colour token',
+const withTools: Check[] = [
+  { text: 'axe on every page template, at desktop and phone widths', done: true },
+  { text: 'A 320px-wide screen and reduced motion, on every page template', done: true },
+  { text: 'WAVE on every page template', done: false },
+  { text: 'Lighthouse accessibility audit before each release', done: false },
+  { text: 'Contrast checks on every colour token', done: false },
 ];
+const handDone = byHand.filter((c) => c.done);
+const toolsDone = withTools.filter((c) => c.done);
 ---
 <BaseLayout
   title="Accessibility"
@@ -93,21 +101,25 @@ const withTools = [
         </div>
         <div class="tg-tile tg-tile--light s-4 a11y-card">
           <h3 class="a11y-card__title">Third-party content</h3>
-          <p>Twitch players, YouTube embeds and Discord widgets come from those services. I can't fix their controls, but I always link to the original so you can use the platform's own app or settings.</p>
+          <p>Twitch players and YouTube embeds come from those services. I can't fix their controls, but I always link to the original so you can use the platform's own app or settings.</p>
         </div>
       </div>
     </Section>
 
     <Section num={4} title="How I test" class="a11y-tight">
       <div class="tg-bento a11y-auto">
-        <div class="tg-tile s-6 a11y-card">
-          <h3 class="tg-tile__label">By hand</h3>
-          <ul class="tick">{byHand.map((t) => <li>{t}</li>)}</ul>
-        </div>
-        <div class="tg-tile s-6 a11y-card">
-          <h3 class="tg-tile__label">With tools</h3>
-          <ul class="tick">{withTools.map((t) => <li>{t}</li>)}</ul>
-        </div>
+        {handDone.length > 0 && (
+          <div class:list={['tg-tile a11y-card', toolsDone.length > 0 ? 's-6' : 's-12']}>
+            <h3 class="tg-tile__label">By hand</h3>
+            <ul class="tick">{handDone.map((c) => <li>{c.text}</li>)}</ul>
+          </div>
+        )}
+        {toolsDone.length > 0 && (
+          <div class:list={['tg-tile a11y-card', handDone.length > 0 ? 's-6' : 's-12']}>
+            <h3 class="tg-tile__label">With tools</h3>
+            <ul class="tick">{toolsDone.map((c) => <li>{c.text}</li>)}</ul>
+          </div>
+        )}
       </div>
     </Section>
 
