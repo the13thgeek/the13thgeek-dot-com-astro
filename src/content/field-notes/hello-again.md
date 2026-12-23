@@ -6,7 +6,6 @@ pubDate: 2026-12-22T12:00:00.000Z
 author: the13thgeek
 categories: ["Journal"]
 tags: ["web-dev", "astro", "react", "php"]
-tags: 
 featuredImage: "/assets/field-notes/hello-again.webp"
 featuredImageAlt: "Baby Donkey Kong plushie sitting on a laptop keyboard, facing a screen with this post open in VS Code"
 draft: true
