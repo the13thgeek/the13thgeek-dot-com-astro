@@ -1,0 +1,26 @@
+{
+ "_note": "Home page photos: type photo (no frame or tint), sRGB, never upscaled, WebP within the site-photo size budget.",
+ "slug": "home",
+ "theme": "home",
+ "out": "../out/home",
+ "assets": [
+  {
+   "src": "../sources/home/hero-profile-photo.jpg",
+   "type": "photo",
+   "name": "hero-profile-photo",
+   "outputs": [
+    "site-photo"
+   ],
+   "publish": "/assets/home/hero-profile-photo.webp"
+  },
+  {
+   "src": "../sources/home/gaming-default.jpg",
+   "type": "photo",
+   "name": "gaming-default",
+   "outputs": [
+    "site-photo"
+   ],
+   "publish": "/assets/home/gaming-default.webp"
+  }
+ ]
+}
