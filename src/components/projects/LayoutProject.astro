@@ -27,7 +27,7 @@ const num = () => ++n;
 <div class="tg-bento tg-bento--r88 pj-hero">
   <div class="tg-tile tg-tile--light pj-head s-6 r-5">
     <Tag class="pj-head__tag">{d.type === 'wip' ? (d.stage ?? 'In progress') : `Archived${d.years ? ` · ${d.years}` : ''}`}</Tag>
-    <h1>{d.title}</h1>
+    <h1 class="tg-hero__title"><span class="tg-heading__num" aria-hidden="true">01</span>{d.title}</h1>
     <hr class="tg-card__rule" />
     <p>{d.summary}</p>
     {(d.url || d.repo) && (
@@ -100,7 +100,7 @@ const num = () => ++n;
   .pj-crumbs { margin: var(--space-1) 0 var(--space-2); }
   .pj-head { justify-content: flex-end; }
   .pj-head :global(.pj-head__tag) { align-self: start; background: var(--surface); }
-  .pj-head h1 { font-size: 3.2rem; line-height: 1.05; letter-spacing: -1px; font-weight: 800; }
+  .pj-head h1 { font-size: 3.2rem; letter-spacing: -1px; font-weight: 800; --num: 0.6; --lh: 1.05; }
   .pj-acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
 
   :global(.tg-section.pj-sec) { padding-bottom: 0; }

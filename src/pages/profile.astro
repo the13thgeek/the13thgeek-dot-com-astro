@@ -30,7 +30,7 @@ const irlTabs = [
       <p class="tg-hero__sub">The story of the person behind the code</p>
     </div>
 
-    <div class="tg-bento pf-top" style="grid-auto-rows:minmax(96px, auto)">
+    <div class="tg-bento tg-bento--r96 pf-top">
       <div class="tg-tile pf-who s-8 r-4">
         <span class="pf-pill">Open to work!</span>
         <span class="pf-role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</span>
@@ -55,7 +55,7 @@ const irlTabs = [
     </div>
 
     <Section num={2} title="TL;DR" srText="Summary">
-      <div class="tg-bento" style="grid-auto-rows:auto">
+      <div class="tg-bento tg-bento--auto">
         <article class="tg-tile s-8 pf-intro">
           <div class="tg-prose">
             <p>With 15+ years in web development, I've partnered with design agencies, consultants and organizations to redesign websites, modernize legacy platforms and build interactive digital experiences. These days I focus on frontend architecture, accessibility and legacy modernization. Most recently, I fixed 300+ WCAG 2.2 AA issues across a 200+ page SaaS site using automated scans and screen-reader testing. I still love bridging the gap between design and development: turning polished mockups into fast, accessible and maintainable websites.</p>
@@ -74,7 +74,7 @@ const irlTabs = [
     </Section>
 
     <Section num={3} title="Background">
-      <div class="tg-bento pf-bg" style="grid-auto-rows:auto">
+      <div class="tg-bento pf-bg tg-bento--auto tg-bento--top">
         <div class="pf-col s-4">
           <HistoryCard fn="work" arg={'"tech"'} srTitle="Work history: tech" items={workTech} />
           <HistoryCard fn="work" arg={'"non-tech"'} srTitle="Work history: non-tech" items={workNonTech} light />
@@ -102,7 +102,7 @@ const irlTabs = [
     </Section>
 
     <Section num={4} title="I.R.L. + i18n" srText="In real life, in three languages">
-      <div class="tg-bento" style="grid-auto-rows:auto">
+      <div class="tg-bento tg-bento--auto">
         <div class="tg-tile tg-tile--media s-5 pf-irl-photo" role="img" aria-label="#Name out and about"
           style="background-image:url(/assets/about/photo-irl.webp)"></div>
         <div class="tg-tile s-7 pf-irl">
@@ -127,7 +127,7 @@ const irlTabs = [
             <p class="pf-notice">日本語はまだ勉強中なので、間違いがあるかもしれません。</p>
             <div class="tg-prose">
               <p>ぼくはパソコンの前で忙しくないときは、友達と一緒に映画を見たり、Twitchでビデオゲームを楽しんだり、コミュニティイベントを企画したり、コミコンでコスプレをしたり、J-POPやEDMなどを聞きながらトロントを散歩したりすることが多いです。また、時々ランニングや写真撮影、いろいろな新しい所を観光にも時間を割いています。今までアメリカ、日本、香港、マカオに行ったことがあるんですが、これはまだ冒険の始まりに過ぎません!</p>
-              <p>現在日本語を勉強しているので、このサイトで時々日本語で練習すると日本語の投稿が見られるかもしれません（訳するつもり、大丈夫なんです!）。</p>
+              <p>現在日本語を勉強していて、日本語能力試験の4級（今のN5）にはもう合格しました。N4も近いうちに受ける予定です。このサイトで時々日本語で練習すると日本語の投稿が見られるかもしれません（訳するつもり、大丈夫なんです!）。</p>
               <p>まだ本の虫にならないんですが、いい本を読むのが好きです。お気に入りの作家にはカイル・ヒギンズ、ダン・ブラウン、スザンヌ・コリンズなどがいます。最近ダン・ブラウンさんの「ザ・シークレット・オブ・シークレッツ」を読み終え、ハンガーゲームシリーズの「サンライズ・オン・ザ・リーピング」を読み込んでいます。</p>
             </div>
           </div>
@@ -136,7 +136,7 @@ const irlTabs = [
             <h3 class="h3">Buhay Off-screen</h3>
             <div class="tg-prose">
               <p>Kapag wala ako sa harap ng computer, madalas akong lumalabas at nanonood ng pelikula o naglalaro ng video games sa Twitch kasama ang mga kaibigan, nag-oorganize ng mga palaro sa stream tuwing may okasyon, nagko-cosplay sa mga conventions o kaya namamasyal lang sa Toronto habang nakikinig ng J-Pop at EDM. Minsan tumatakbo din ako kapag may oras, kumukuha ng litrato at pumupunta sa iba't-ibang lugar. Nakapasyal na ako sa US, bansang Hapon, Hong Kong at Macau— at madami pa akong gustong mapasyalan!</p>
-              <p>Kasalukuyan akong nag-aaral ng wikang Hapon, kaya minsan ay mapapansin ninyong nagpa-practice ako dito (may translation naman, okey lang yan!)</p>
+              <p>Kasalukuyan akong nag-aaral ng wikang Hapon. Pumasa na ako ng JLPT N5, at plano kong ituloy sa N4 kapag nagkaoras. Kaya minsan ay mapapansin ninyong nagpa-practice ako dito (may translation naman, okey lang yan!)</p>
               <p>Hindi pa naman ako masyadong nahuhumaling sa pagbabasa, pero marami akong gustong basahin. Paborito ko yung mga gawa nila Kyle Higgins, Dan Brown at Suzanne Collins. Kakatapos ko lang basahin yung <em>The Secret of Secrets</em> at kasalukuyan ko ngayong binabasa yung bagong libro ng seryeng Hunger Games na pinamagatang <em>Sunrise on the Reaping</em>.</p>
             </div>
           </div>
@@ -145,7 +145,7 @@ const irlTabs = [
     </Section>
 
     <Section num={5} title="Why the13thgeek?">
-      <div class="tg-bento" style="grid-auto-rows:minmax(96px, auto)">
+      <div class="tg-bento tg-bento--r96">
         <div class="tg-tile s-7 r-4 pf-brand">
           <div class="tg-prose">
             <p>The name <strong>the13thgeek</strong> dates back to my university days, when I shared C programming tips on our university forums. I wanted 13thgeek: &ldquo;13&rdquo; for my lucky number, &ldquo;geek&rdquo; because I was an IT student. The forum didn't allow usernames that began with a number, so it needed a prefix. I tried &ldquo;a&rdquo;, &ldquo;its&rdquo; and &ldquo;the&rdquo;, and &ldquo;the&rdquo; was the strongest.</p>
@@ -160,7 +160,9 @@ const irlTabs = [
       <div class="tg-tile tg-tile--accent tg-connect">
         <img class="tg-emote tg-emote--peek" src="/assets/global/emotes/emote-peace.webp" alt="" width="150" height="150" loading="lazy" />
         <div class="tg-connect__main">
-          <p class="h3">{emailText}</p>
+          <h3>Work I enjoy</h3>
+          <p>Frontend or full-stack roles. Remote, hybrid, or in-office in downtown Toronto.</p>
+          <p class="h3 pf-email">{emailText}</p>
           <div class="tg-connect__actions">
             <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
             <ResumeButton />
@@ -208,6 +210,7 @@ const irlTabs = [
   .pf-name small { font-size: 1rem; font-weight: 400; opacity: .8; margin-left: 8px; }
   .pf-who p { font-size: 1.15rem; line-height: 1.6; max-width: 56ch; }
   .pf-who sup { line-height: 0; }
+  .pf-email { margin-top: var(--space-1); }
   // Footnote marker: one note on the page, so a big accent asterisk rather than a number.
   // line-height 0 keeps it from pushing lines apart; the invisible ring makes the tap area 24px+ (WCAG 2.5.8).
   .pf-fn {
@@ -238,7 +241,6 @@ const irlTabs = [
   .pf-motto__sub { margin-top: 10px; max-width: 22ch; }
   .pf-lurk { position: absolute; right: 16px; bottom: 0; width: 120px; height: auto; }
 
-  .pf-bg { align-items: start; }
   .pf-col { display: flex; flex-direction: column; gap: 16px; }
   .pf-tags { margin-top: 8px; }
 
@@ -265,7 +267,7 @@ const irlTabs = [
   .tg-connect { min-height: 0; }
 
   @media (max-width: 47.99rem) {
-    .pf-top, .pf-top + * { grid-auto-rows: auto !important; }
+    .pf-top, .pf-top + * { grid-auto-rows: auto; }
     .pf-name { font-size: 2.25rem; }
     .pf-intro { padding: var(--space-2); }
     .pf-photo { min-height: 0; aspect-ratio: 1; }

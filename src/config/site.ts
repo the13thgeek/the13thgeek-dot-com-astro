@@ -26,9 +26,7 @@ export const site: SiteConfig = {
   tagline: 'Full-stack developer & designer in Toronto. Streams on Twitch, writes Field Notes, still afraid of blue shells.',
   since: 2011,
   email,
-  // Résumé link. Leave it commented out until the PDF exists: every Résumé button hides itself
-  // while this is missing. Set it once and the header, Let's Connect, hero pill and Profile all follow.
-  // resume: '/resume.pdf',
+  resume: '/docs/Aldreich-Aguilar-Resume.pdf',
 };
 
 // Main navigation. `hue` is each section's colour dot; `theme` matches data-theme on <body>.
