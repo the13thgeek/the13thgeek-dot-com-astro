@@ -72,6 +72,7 @@ picture element. Don't publish AVIF or PNG.
 | Glance tile `image.style: bleed-right` (`.cs-timg--bleed-right`, `image.height` -> `--img-h`) | tile width + right padding | `right<cols>[x<h>]`, or a wider fixed-height strip for text |
 | Story `figure.shot` | ~791px wide, CSS rounds 8px | `shot` 1200 wide |
 | Story `figure.shot--side` | fixed 260px column on a deep panel | `shot-side` 520 wide |
+| Plain site photo (Home hero, Home Twitch tile, Profile) | CSS `background-image`, cover | `site-photo`: up to 1600 wide, 200 KB budget |
 
 `.cs-figure` hard-codes `width="1200" height="675"` on its img, so a glance
 figure must be 16:9. Story img tags carry their own width and height: keep
@@ -153,6 +154,15 @@ Optional: `--title`, `--rank` (leaderboards only), `--theme` (LV colour, default
 `card` preset). Needs Playwright with Chromium (`npm i -D playwright`,
 `npx playwright install chromium`) plus the repo's npm packages. If `.tw-op`
 changes in `twitch.astro`, update the CSS in the script to match.
+
+### Site photo (`site-photo`, up to 1600 wide, 200 KB)
+A photo the site shows as it is: the Home hero portrait, the Home Twitch tile, Profile
+photos. Asset `type: "photo"`: no frame, tint, corners or shadow. The colour profile is
+converted to sRGB (phone and camera JPEGs often carry one), EXIF rotation is applied, an
+optional `crop` is honoured, and the photo is scaled down to the preset width, never up.
+The WebP quality starts at the usual 82 and steps down (not below 60) until the file fits
+`max_kb`; the tool warns if it still doesn't, which means: crop it or use a smaller width.
+Keep the original JPEG in `sources/<slug>/`, not in `public/`. Recipe: `recipes/home.json`.
 
 ### Story side shot (`shot-side`, 520 wide)
 One phone screen beside its caption in the story (`figure.shot--side`). Type

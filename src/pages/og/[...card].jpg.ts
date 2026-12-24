@@ -12,7 +12,7 @@ export const getStaticPaths = (async () => {
     { card: 'default', data: { theme: 'home', variant: 'portrait', kicker: '@the13thgeek', title: 'Full-Stack Developer', highlight: '& Designer', url: 'the13thgeek.com' } },
     { card: 'projects', data: { theme: 'projects', kicker: 'Projects', title: 'Things I build, for work and for fun', url: 'the13thgeek.com/projects', image: '/assets/projects/themainframe.webp', imagePosition: 'left' } },
     { card: 'field-notes', data: { theme: 'field-notes', kicker: 'Field Notes', title: 'Notes from the field: code, games and life', url: 'the13thgeek.com/field-notes', image: '/assets/field-notes/twitch-overlay-update-featured.webp' } },
-    { card: 'twitch', data: { theme: 'twitch', kicker: 'Twitch · Variety streams', title: 'Come hang out on stream', url: 'the13thgeek.com/twitch', image: '/assets/home/gaming-default.jpg' } },
+    { card: 'twitch', data: { theme: 'twitch', kicker: 'Twitch · Variety streams', title: 'Come hang out on stream', url: 'the13thgeek.com/twitch', image: '/assets/home/gaming-default.webp' } },
   ];
 
   const notes = (await getAllFieldNotes()).map((note) => ({

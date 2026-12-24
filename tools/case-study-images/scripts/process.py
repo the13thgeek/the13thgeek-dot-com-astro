@@ -24,14 +24,16 @@ import re
 import shutil
 import sys
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, features
+import io
+
+from PIL import Image, ImageCms, ImageDraw, ImageFilter, ImageFont, ImageOps, features
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_CONFIG = os.path.join(HERE, "..", "config", "presets.json")
 PUBLIC_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "..", "public"))
 SS = 3  # supersample factor for antialiased masks
 
-ASSET_TYPES = ("full", "viewport", "mobile", "logo", "detail")
+ASSET_TYPES = ("full", "viewport", "mobile", "logo", "detail", "photo")
 
 
 def apply_crop(img, crop):
@@ -527,6 +529,8 @@ def build(src, asset, out_key, cfg):
     if layout == "fill":
         layout = "bleed"
     atype = asset["type"]
+    if atype == "photo":
+        return site_photo(src, asset, W, H)
     original = src
     src = apply_crop(src, asset.get("crop"))
     frame = asset.get("frame", spec.get("frame", True))
@@ -653,8 +657,24 @@ def new_canvas(W, H, asset, cfg):
     return Image.new("RGBA", (W, H), rgb(bg) + (255,))
 
 
+def site_photo(src, asset, W, H):
+    """A plain photo for the site (Home tiles, Profile): no frame, tint or shadow. Colour profile
+    converted to sRGB, cropped if the asset has "crop", then scaled to the output width. Never upscaled."""
+    icc = src.info.get("icc_profile")
+    img = src.convert("RGB")
+    if icc:
+        img = ImageCms.profileToProfile(img, ImageCms.ImageCmsProfile(io.BytesIO(icc)),
+                                        ImageCms.createProfile("sRGB"), outputMode="RGB")
+    img = apply_crop(img, asset.get("crop"))
+    if H:  # fixed size: cover-crop, centred vertically unless focus_y says otherwise
+        return ImageOps.fit(img, (W, H), Image.LANCZOS, centering=(0.5, asset.get("focus_y", 0.5))).convert("RGBA")
+    if img.width > W:
+        img = img.resize((W, round(img.height * W / img.width)), Image.LANCZOS)
+    return img.convert("RGBA")
+
+
 # ---------------------------------------------------------------- export
-def export(img, base, cfg, formats=None):
+def export(img, base, cfg, formats=None, max_kb=None):
     ex = cfg["export"]
     formats = formats or ex["formats"]
     transparent = img.getextrema()[3][0] < 255
@@ -663,7 +683,15 @@ def export(img, base, cfg, formats=None):
     for fmt in formats:
         path = f"{base}.{fmt}"
         if fmt == "webp":
-            im.save(path, "WEBP", quality=ex["webp_quality"], method=6)
+            q = ex["webp_quality"]
+            im.save(path, "WEBP", quality=q, method=6)
+            # Size budget (e.g. site-photo): step the quality down until the file fits, but not below 60
+            while max_kb and os.path.getsize(path) > max_kb * 1024 and q > 60:
+                q -= 6
+                im.save(path, "WEBP", quality=q, method=6)
+            if max_kb and os.path.getsize(path) > max_kb * 1024:
+                print(f"  ! {os.path.basename(path)} is {os.path.getsize(path) // 1024} KB, over the {max_kb} KB budget even at q{q}: "
+                      "crop it or use a smaller width", file=sys.stderr)
         elif fmt == "avif":
             if not features.check("avif"):
                 print("  ! AVIF not supported by this Pillow build; skipping (pip install -U pillow)", file=sys.stderr)
@@ -729,7 +757,7 @@ def process_asset(asset, out_dir, cfg, base_dir=".", publish=False):
         else:
             img = build(src, asset, out_key, cfg)
         base = os.path.join(out_dir, f"{slug}-{name}-{out_key}")
-        files = export(img, base, cfg, asset.get("formats"))
+        files = export(img, base, cfg, asset.get("formats"), output_spec(out_key, cfg).get("max_kb"))
         print(f"  {name} -> {out_key} {img.width}x{img.height}: " + ", ".join(os.path.basename(f) for f in files))
         target = publish_path(asset, out_key)
         if target:

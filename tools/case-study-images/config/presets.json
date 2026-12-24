@@ -103,6 +103,16 @@
       "frame": false,
       "_note": "story figure.shot--side: fixed 260px column on a deep panel, so 520 = 2x. Plain screen, no device frame"
     },
+    "site-photo": {
+      "width": 1600,
+      "height": null,
+      "padding": 0,
+      "layout": "fill",
+      "rounded": false,
+      "shadow": false,
+      "max_kb": 200,
+      "_note": "Plain photos the site shows as-is (Home hero, Home Twitch tile, Profile): type photo. Scaled to this width, never upscaled; WebP quality steps down to fit max_kb. For a smaller slot, add another preset with its own width and max_kb."
+    },
     "showcase": {
       "width": 2400,
       "height": 1350,
