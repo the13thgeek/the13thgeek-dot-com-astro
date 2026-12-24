@@ -162,7 +162,7 @@ const irlTabs = [
         <div class="tg-connect__main">
           <h3>Work I enjoy</h3>
           <p>Frontend or full-stack roles. Remote, hybrid, or in-office in downtown Toronto.</p>
-          <p class="h3">{emailText}</p>
+          <p class="h3 pf-email">{emailText}</p>
           <div class="tg-connect__actions">
             <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
             <ResumeButton />
@@ -210,6 +210,7 @@ const irlTabs = [
   .pf-name small { font-size: 1rem; font-weight: 400; opacity: .8; margin-left: 8px; }
   .pf-who p { font-size: 1.15rem; line-height: 1.6; max-width: 56ch; }
   .pf-who sup { line-height: 0; }
+  .pf-email { margin-top: var(--space-1); }
   // Footnote marker: one note on the page, so a big accent asterisk rather than a number.
   // line-height 0 keeps it from pushing lines apart; the invisible ring makes the tap area 24px+ (WCAG 2.5.8).
   .pf-fn {
