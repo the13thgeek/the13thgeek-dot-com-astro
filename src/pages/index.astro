@@ -145,7 +145,7 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
 
   .tg-connect { min-height: 0; }
 
-  div[data-twitch] { animation: fadeIn 200ms ease-in-out; }
+  [data-twitch="live"] { animation: fadeIn 200ms ease-in-out; }
 
   // Phones: let tiles size to their content instead of fixed bento rows
   @media (max-width: 47.99rem) {
