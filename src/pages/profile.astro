@@ -74,7 +74,7 @@ const irlTabs = [
     </Section>
 
     <Section num={3} title="Background">
-      <div class="tg-bento pf-bg tg-bento--auto">
+      <div class="tg-bento pf-bg tg-bento--auto tg-bento--top">
         <div class="pf-col s-4">
           <HistoryCard fn="work" arg={'"tech"'} srTitle="Work history: tech" items={workTech} />
           <HistoryCard fn="work" arg={'"non-tech"'} srTitle="Work history: non-tech" items={workNonTech} light />
@@ -160,6 +160,8 @@ const irlTabs = [
       <div class="tg-tile tg-tile--accent tg-connect">
         <img class="tg-emote tg-emote--peek" src="/assets/global/emotes/emote-peace.webp" alt="" width="150" height="150" loading="lazy" />
         <div class="tg-connect__main">
+          <h3>Work I enjoy</h3>
+          <p>Frontend or full-stack roles. Remote, hybrid, or in-office in downtown Toronto.</p>
           <p class="h3">{emailText}</p>
           <div class="tg-connect__actions">
             <Button href="#" variant="secondary" icon="email" data-email>Email me</Button>
@@ -238,7 +240,6 @@ const irlTabs = [
   .pf-motto__sub { margin-top: 10px; max-width: 22ch; }
   .pf-lurk { position: absolute; right: 16px; bottom: 0; width: 120px; height: auto; }
 
-  .pf-bg { align-items: start; }
   .pf-col { display: flex; flex-direction: column; gap: 16px; }
   .pf-tags { margin-top: 8px; }
 
@@ -265,7 +266,7 @@ const irlTabs = [
   .tg-connect { min-height: 0; }
 
   @media (max-width: 47.99rem) {
-    .pf-top, .pf-top + * { grid-auto-rows: auto !important; }
+    .pf-top, .pf-top + * { grid-auto-rows: auto; }
     .pf-name { font-size: 2.25rem; }
     .pf-intro { padding: var(--space-2); }
     .pf-photo { min-height: 0; aspect-ratio: 1; }
