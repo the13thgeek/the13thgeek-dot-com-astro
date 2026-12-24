@@ -39,6 +39,7 @@ const image = new URL(ogImage, siteURL + '/').toString();
   <link rel="canonical" href={canonical} />
   {(noindex || import.meta.env.PUBLIC_NOINDEX === 'true') && <meta name="robots" content="noindex" />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
   <!-- Share cards -->
   <meta property="og:type" content="website" />
