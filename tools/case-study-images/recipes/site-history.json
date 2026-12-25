@@ -50,6 +50,18 @@
    "_site": "Site idea: no slider, timeline or then-vs-now block on the site yet (see SKILL.md, Site ideas)"
   },
   {
+   "src": "../sources/site-history/2026.png",
+   "type": "full",
+   "name": "retrospect-2026",
+   "url": "the13thgeek.com",
+   "outputs": [
+    "800x450"
+   ],
+   "_site": "Retrospect timeline card for v2: Kizuna (the13thgeek.md timeline image)",
+   "layout": "fill",
+   "publish": "/assets/projects/site-2026.webp"
+  },
+  {
    "name": "stack",
    "outputs": [
     "hero"
