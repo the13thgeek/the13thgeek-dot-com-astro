@@ -34,7 +34,7 @@ export const getStaticPaths = (async () => {
       title: p.data.title,
       url: 'the13thgeek.com/projects',
       image: p.data.image,
-      imagePosition: 'left',
+      imagePosition: 'center',
     } satisfies CardData,
   }));
 
