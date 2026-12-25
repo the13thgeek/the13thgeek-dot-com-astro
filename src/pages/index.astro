@@ -119,6 +119,8 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
 </script>
 
 <style lang="scss">
+  @keyframes fadeIn { from { opacity: 0; } }
+
   :global(.tg-section.home-tight) { padding-top: 0; }
   .home-small-title { font-size: 1.2rem; margin: 0; }
 
@@ -142,6 +144,8 @@ const [leadNote, ...otherNotes] = await getLatestFieldNotes(3);
   .home-preview-thumb { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 
   .tg-connect { min-height: 0; }
+
+  [data-twitch="live"] { animation: fadeIn 200ms ease-in-out; }
 
   // Phones: let tiles size to their content instead of fixed bento rows
   @media (max-width: 47.99rem) {
