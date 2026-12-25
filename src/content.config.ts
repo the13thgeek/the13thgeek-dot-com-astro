@@ -13,7 +13,7 @@ const fieldNotesCollection = defineCollection({
     author: z.string().default('Your Name'), // Change this to your name
     categories: z.array(z.string()).default([]),
     tags: z.array(z.string()).default([]),
-    featuredImage: z.string().optional(),
+    featuredImage: z.string().default('/assets/field-notes/default.webp'),
     featuredImageAlt: z.string().optional(),
     draft: z.boolean().default(false),
     readingTime: z.number().optional(),
