@@ -1,6 +1,6 @@
 ---
 // Home hero: dictionary-entry intro, the "peek" photo, and the two definitions ticket.
-// {#Name} is a placeholder on purpose (LAUNCH CHECKLIST: swap in the real name and IPA).
+// {Aldreich} is a placeholder on purpose (LAUNCH CHECKLIST: swap in the real name and IPA).
 import { site } from '../../config/site';
 // A résumé hosted elsewhere (full URL) opens in a new tab, same as ResumeButton
 const resumeExternal = site.resume?.startsWith('http') ?? false;
@@ -15,16 +15,16 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
   <div class="tg-hero tg-hero--home s-8 r-3">
     <h1 class="tg-hero__title">
       <span class="tg-heading__num" aria-hidden="true">01</span>
-      <span>Hello,<br />I'm <em class="tg-text-gradient"><span aria-hidden="true">&#123;</span>#Name<span aria-hidden="true">&#125;</span></em>.</span>
+      <span>Hello,<br />I'm <em class="tg-text-gradient"><span aria-hidden="true">&#123;</span>Aldreich<span aria-hidden="true">&#125;</span></em>.</span>
     </h1>
     <p class="tg-hero__sub">Web experience creator, a.k.a. <span class="tg-text-gradient">@the13thgeek</span></p>
     <p class="home-hero__role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</p>
     <!-- Goes straight to the résumé once site.resume is set (local or hosted); until then, to the Profile page. The label follows the link. -->
     <a class="home-hero__avail" href={site.resume ?? '/profile'}
-      {...(resumeExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>Open to work &middot; {site.resume ? 'Résumé' : 'Profile'}</a>
+      {...(resumeExternal ? { target: '_blank', rel: 'nooener noreferrer' } : {})}>Open to work &middot; {site.resume ? 'Resume' : 'Profile'}</a>
   </div>
 
-  <div class="tg-tile tg-tile--media home-peek s-4 r-5" role="img" aria-label="Photo of #Name, revealed as you play with the tiles"
+  <div class="tg-tile tg-tile--media home-peek s-4 r-5" role="img" aria-label="Photo of Aldreich, revealed as you play with the tiles"
     style="background-image:url(/assets/home/hero-profile-photo.webp)">
     <div class="home-peek__grid" aria-hidden="true">
       {peekCells.map((c) => <i style={`opacity:${c.opacity};animation-delay:${c.delay}s`}></i>)}
@@ -33,8 +33,8 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
 
   <div class="tg-ticket tg-ticket--duo home-defs s-8 r-2" role="group" aria-label="Definitions">
     <div class="tg-ticket__half">
-      <h2 class="h3">#Name</h2>
-      <span class="meta">[ˈ#neɪm] &middot; <i>noun</i></span>
+      <h2 class="h3">Aldreich</h2>
+      <span class="meta">[ˈæl.drɪtʃ] &middot; <i>noun</i></span>
       <p>A versatile full-stack developer who blends design and code, building cohesive, user-friendly experiences from the database to the interface.</p>
     </div>
     <div class="tg-ticket__half">
