@@ -164,9 +164,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
   /* 44px hit area, small visible pill inside */
   .np__dot { width: 24px; height: 44px; border: 0; background: none; padding: 0; display: grid; place-items: center; cursor: pointer; }
   .np__dot i { display: block; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--ink-muted); opacity: .5; transition: width .3s; position: relative; overflow: hidden; }
+  @media (forced-colors: active) { .np__dot i { background: CanvasText; } }
   .np__dot[aria-current="true"] { width: 56px; }
   .np__dot[aria-current="true"] i { width: 44px; opacity: 1; background: var(--line); }
   .np__dot[aria-current="true"] i::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(var(--np-progress, 0)); }
+  @media (forced-colors: active) { .np__dot[aria-current="true"] i::after { background: Highlight; } }
   .np.is-paused .np__dot[aria-current="true"] i::after { transform: scaleX(1); }
   .np__pause { width: 44px; height: 44px; border-radius: var(--radius-pill); border: 0; background: var(--surface-sunken); color: var(--ink); font: 700 .8rem/1 var(--font-sans); cursor: pointer; }
 

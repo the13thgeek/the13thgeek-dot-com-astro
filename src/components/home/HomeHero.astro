@@ -74,6 +74,7 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
   .home-peek { overflow: hidden; background-position: center; background-size: cover; }
   .home-peek__grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(10, 1fr); }
   .home-peek__grid i { background: var(--accent); transition: transform .5s; animation: peek-sparkle 8s ease-in-out infinite; }
+  @media (forced-colors: active) { .home-peek__grid i { display: none; } }
   .home-peek__grid i:global(.off) { transform: scaleX(.0001); }
   @keyframes peek-sparkle { 0%, 100% { background-color: var(--accent); } 4% { background-color: #fff; } 10% { background-color: var(--accent); } }
   @media (prefers-reduced-motion: reduce) { .home-peek__grid i { animation: none; transition: none; } }

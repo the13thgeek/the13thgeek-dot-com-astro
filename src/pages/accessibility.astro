@@ -38,10 +38,10 @@ interface Check {
   done: boolean;
 }
 const byHand: Check[] = [
-  { text: 'Keyboard only, no mouse', done: false },
-  { text: 'Screen readers: NVDA on Windows and VoiceOver on macOS and iOS', done: false },
-  { text: 'Zoom to 200%', done: false },
-  { text: 'High-contrast settings on', done: false },
+  { text: 'Keyboard only, no mouse', done: true },
+  { text: 'Screen readers: NVDA on Windows and TalkBack on Android', done: true },
+  { text: 'Zoom to 200%', done: true },
+  { text: 'High-contrast settings on', done: true },
 ];
 const withTools: Check[] = [
   { text: 'axe on every page template, at desktop and phone widths', done: true },
