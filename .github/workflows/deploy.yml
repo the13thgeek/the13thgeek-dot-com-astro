@@ -32,7 +32,7 @@ jobs:
           # Analytics.astro only loads it on the13thgeek.com, so beta never counts visits.
           PUBLIC_GA_ID: ${{ secrets.VITE_ANALYTICS_ID || vars.VITE_ANALYTICS_ID }}
           # Preview build: keep it out of search results. LAUNCH CHECKLIST: remove this line.
-          PUBLIC_NOINDEX: 'true'
+          # PUBLIC_NOINDEX: 'true'
 
   deploy:
     needs: build
