@@ -2,7 +2,7 @@
 title: Hello again.
 excerpt: "My website grew alongside me all this time. So why stop now?"
 readingTime: 6
-pubDate: 2026-12-22T12:00:00.000Z
+pubDate: 2026-12-28T11:03:31-05:00
 author: the13thgeek
 categories: ["Journal"]
 tags: ["web-dev", "astro", "react", "php"]

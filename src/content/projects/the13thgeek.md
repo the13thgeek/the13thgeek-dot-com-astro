@@ -32,7 +32,7 @@ features:
   - { title: Bento layouts, body: "on a 12-column grid that folds down to one column on phones." }
   - { title: Accessible by default, body: "AA contrast, keyboard-friendly tabs, reduced-motion support and screen reader text." }
   - { title: Real URLs, body: "instead of /#/ links, with old links redirected so nothing breaks." }
-  - { title: Field Notes in Markdown, body: "moved over from WordPress, with built-in RSS feed." }
+  - { title: Field Notes in Markdown, body: "moved over from WordPress, with a built-in RSS feed." }
   - { title: Light on bandwidth, body: "static HTML, and images served as WebP at about twice their display size." }
 
 role: Design, content, front end
