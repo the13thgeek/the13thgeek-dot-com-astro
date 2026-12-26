@@ -26,7 +26,7 @@ const {
 
 const siteURL = String(import.meta.env.VITE_SITE_URL || Astro.site || site.url).replace(/\/$/, '');
 const canonical = siteURL + Astro.url.pathname;
-const fullTitle = title === 'Home' ? 'the13thgeek' : `${title} | the13thgeek`;
+const fullTitle = title === 'Home' ? 'the13thgeek™' : `${title} | the13thgeek`;
 const image = new URL(ogImage, siteURL + '/').toString();
 const personLd = {
   "@context": "https://schema.org",
