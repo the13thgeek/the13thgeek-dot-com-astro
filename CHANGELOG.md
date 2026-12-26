@@ -7,6 +7,11 @@ and version numbers follow the [release rules in the README](README.md#releases)
 
 Versions 1.0 to 1.6 were the React site, which kept its own changelog.
 
+## [2.0.1] - 2026-12-25
+
+### Fixed
+- [Home] The resume link in the hero opens in a new tab
+
 ## [2.0.0] - 2026-12-25
 **Project Kizuna.** A full rebuild in Astro, on a new design system.
 
