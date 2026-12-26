@@ -9,7 +9,7 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
   delay: (((i * 53) % 62) / 10 + 0.9).toFixed(1),
 }));
 ---
-<!-- minmax: rows are 96px, but grow when the text needs more room (narrow screens) instead of clipping it -->
+{/* minmax: rows are 96px, but grow when the text needs more room (narrow screens) instead of clipping it */}
 <div class="tg-bento tg-bento--r96 home-hero">
   <div class="tg-hero tg-hero--home s-8 r-3">
     <h1 class="tg-hero__title">
@@ -18,7 +18,7 @@ const peekCells = Array.from({ length: 30 }, (_, i) => ({
     </h1>
     <p class="tg-hero__sub">Web experience creator, a.k.a. <span class="tg-text-gradient">@the13thgeek</span></p>
     <p class="home-hero__role">Full-Stack Developer &amp; Designer &middot; UI, accessibility &amp; modernization</p>
-    <!-- Goes straight to the résumé once site.resume is set (local or hosted); until then, to the Profile page. The label follows the link. -->
+    {/* Goes straight to the résumé once site.resume is set (local or hosted); until then, to the Profile page. The label follows the link. */}
     <a class="home-hero__avail" href={site.resume ?? '/profile'}
       {...resumeAttrs}>Open to work &middot; {site.resume ? 'Resume' : 'Profile'}{site.resume && <span class="tg-sr"> (opens in a new tab)</span>}
     </a>
