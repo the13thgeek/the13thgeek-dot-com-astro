@@ -34,7 +34,7 @@ const personLd = {
   "name": site.ownerName,
   "jobTitle": site.role,
   "url": site.url,
-  "sameAs": socials.map((s) => s.href),
+  "sameAs": socials.filter((s) => s.internal !== true).map((s) => s.href),
 }
 
 ---
@@ -83,8 +83,8 @@ const personLd = {
       location.replace(p === '/' ? '/' : p + '/'); // trailing slash = the final address, no extra hop
     })();
   </script>
-  <script type="application/ld+json" is:inline>
-    {JSON.stringify(personLd)}
+  <script type="application/ld+json">
+    set:html={JSON.stringify(personLd)}
   </script>
   <Analytics />
 </head>
