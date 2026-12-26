@@ -48,5 +48,5 @@ export default defineConfig({
   base: '/',
   // Keep the built HTML formatted so View Source is readable (Astro squashes it onto a few
   // long lines by default). GitHub Pages gzips responses, so the extra whitespace costs little.
-  compressHTML: false,
+  compressHTML: true,
 });
