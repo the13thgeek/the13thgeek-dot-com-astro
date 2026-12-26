@@ -3,11 +3,11 @@ title: the13thgeek.com
 summary: "This site: my portfolio, Field Notes and Twitch home base. Version 2 is a rebuild in Astro, on a design system built from the ground up."
 type: wip
 order: 4
-stage: In beta
+stage: Live
 image: /assets/projects/the13thgeek.webp
 imageAlt: "the13thgeek.com home page"
 repo: https://github.com/the13thgeek/the13thgeek-dot-com-astro
-tech: ["Astro", "TypeScript", "SCSS", "React islands", "Markdown", "GitHub Actions", "GitHub Pages"]
+tech: ["Astro", "TypeScript", "SCSS", "Markdown", "GitHub Actions", "GitHub Pages"]
 versions:
   - { codename: 'v2: Kizuna', years: "2026", image: /assets/projects/site-2026.webp, note: "Rebuilt in Astro with a design-first approach, accessibility built in and integration with multiple services." }
   - { codename: 'v1', years: "2024", image: /assets/projects/site-2024.webp, note: "Rebuilt as a React SPA, modern CSS and using a headless CMS (Sanity) as a backend for blog entries." }
@@ -36,7 +36,7 @@ features:
   - { title: Light on bandwidth, body: "static HTML, and images served as WebP at about twice their display size." }
 
 role: Design, content, front end
-status: "v2 in beta, launching soon"
+status: "Live; launched Dec 2026"
 ---
 
 This website and its former iterations have been my corner of the internet since 2005: part portfolio, part blog, part home base for my Twitch channel.
