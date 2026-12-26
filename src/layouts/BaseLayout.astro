@@ -6,7 +6,7 @@ import '../styles/ds/index.scss';
 import SiteHeader from '../components/ds/SiteHeader.astro';
 import SiteFooter from '../components/ds/SiteFooter.astro';
 import Analytics from '../components/ds/Analytics.astro';
-import { site, type Theme } from '../config/site';
+import { site, socials, type Theme } from '../config/site';
 
 interface Props {
   title: string;            // page title, without the site name
@@ -28,6 +28,15 @@ const siteURL = String(import.meta.env.VITE_SITE_URL || Astro.site || site.url).
 const canonical = siteURL + Astro.url.pathname;
 const fullTitle = title === 'Home' ? 'the13thgeek' : `${title} | the13thgeek`;
 const image = new URL(ogImage, siteURL + '/').toString();
+const personLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": site.ownerName,
+  "jobTitle": site.role,
+  "url": site.url,
+  "sameAs": socials.map((s) => s.href),
+}
+
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -74,7 +83,9 @@ const image = new URL(ogImage, siteURL + '/').toString();
       location.replace(p === '/' ? '/' : p + '/'); // trailing slash = the final address, no extra hop
     })();
   </script>
-
+  <script type="application/ld+json" is:inline>
+    {JSON.stringify(personLd)}
+  </script>
   <Analytics />
 </head>
 <body data-theme={theme}>
