@@ -11,6 +11,7 @@ Versions 1.0 to 1.6 were the React site, which kept its own changelog.
 
 ### Fixed
 - [Home] The resume link in the hero opens in a new tab
+- [Projects] the13thgeek.com is marked as live, and its tech list no longer mentions React
 
 ## [2.0.0] - 2026-12-25
 **Project Kizuna.** A full rebuild in Astro, on a new design system.
